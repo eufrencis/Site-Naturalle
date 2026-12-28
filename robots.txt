@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eufrencis.github.io/Site-Naturalle/sitemap.xml
+Sitemap: https://naturallehortifruti.com.br/sitemap.xml
