@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eufrencis.github.io/Site-Naturalle/sitemap.xml

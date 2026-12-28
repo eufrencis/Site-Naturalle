@@ -1,0 +1,26 @@
+Site Naturalle Hortifruti
+
+O que tem nesta pasta
+  index.html       a página do site
+  img/             logo, foto, ícone da aba e imagem de compartilhamento
+  robots.txt       avisa o Google que ele pode ler o site
+  sitemap.xml      lista de páginas para o Google
+  LEIA-ME.txt      este arquivo (não precisa subir)
+
+Como subir no GitHub (repositório Site-Naturalle)
+  1. Apague o arquivo antigo Index.html (com I maiúsculo), se ele ainda estiver lá.
+  2. Clique em Add file, depois Upload files.
+  3. Arraste index.html, robots.txt, sitemap.xml e a pasta img inteira.
+  4. Clique em Commit changes.
+  5. Espere 1 ou 2 minutos e abra https://eufrencis.github.io/Site-Naturalle/
+
+Quando o domínio estiver pronto (ex.: naturallehortifruti.com.br)
+  Troque o endereço https://eufrencis.github.io/Site-Naturalle/ pelo novo em três arquivos:
+  index.html, robots.txt e sitemap.xml. No index.html aparece várias vezes.
+
+Para aparecer no Google
+  1. Google Search Console (search.google.com/search-console): adicione o site,
+     confirme que é seu e envie o endereço do sitemap.xml.
+  2. Perfil da Empresa no Google (google.com/business): cadastre a Naturalle com
+     o telefone, o endereço da CEASA-GO e o link do site. É o que faz aparecer no Maps.
+  3. Coloque o link do site na bio do Instagram.
