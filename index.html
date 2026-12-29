@@ -40,7 +40,8 @@ img{max-width:100%}
 .ver .fecha,.tg:checked~.ver .abre{display:none}.tg:checked~.ver .fecha{display:inline}
 .tg:focus-visible~.ver{outline:2px solid #B8F36A;outline-offset:2px;border-radius:6px}
 .so-cel{display:none}
-.cx{position:relative;background:#04140A;height:190vh}
+@media (min-width:960px){.hero-foto{aspect-ratio:auto!important;height:100%;max-height:640px;flex:1}}
+.cx{position:relative;background:#04140A;height:220vh}
 .cx-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 24px;box-sizing:border-box;overflow:hidden}
 .cx-cv{width:min(100%,900px);aspect-ratio:16/9}
 .cx-frases{position:relative;width:100%;max-width:900px;height:2.4em;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:clamp(26px,4.6vw,46px);line-height:1.1;color:#fff;text-align:center}
@@ -75,15 +76,11 @@ img{max-width:100%}
 </header>
 
 <section id="topo" class="hero" style="padding: 56px 24px 80px">
-<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: stretch; gap: 56px">
 <div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-top: 24px">
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; color: #FFFFFF; display: flex; flex-direction: column; gap: 10px"><span style="font-size: clamp(40px, 7.4vw, 72px); line-height: 1.04; letter-spacing: -0.015em">Hortifruti selecionado.</span><span style="font-size: clamp(26px, 4.2vw, 40px); line-height: 1.15; letter-spacing: -0.01em; color: #EAF2E6">Você manda a lista, a gente entrega <span style="color: #B8F36A">pronto</span>.</span></h1>
 <p style="margin: 0; font-size: 19px; color: #B4C7AF; max-width: 540px">Frutas, verduras e legumes para quem compra na <span style="white-space: nowrap">CEASA-GO</span>, tudo separado e conferido.</p>
-</div>
-
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<img src="img/foto-produtos.jpg" alt="Caixas de pimentão, cenoura, vagem e quiabo" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; display: block">
-<div style="background: #0B2213; border: 1px solid #1C3D26; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #0B2213; border: 1px solid #1C3D26; border-radius: 22px; padding: 22px; margin-top: 6px; display: flex; flex-direction: column; gap: 16px">
 <span style="font-weight: 600; color: #FFFFFF; font-size: 17px">Como cuidamos do seu pedido</span>
 <div style="display: flex; gap: 14px; align-items: flex-start">
 <span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #B8F36A; color: #04140A; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">1</span>
@@ -98,6 +95,11 @@ img{max-width:100%}
 <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600; color: #FFFFFF">Entregue na CEASA</span><span style="font-size: 14px; color: #B4C7AF">No seu box ou veículo, dentro da CEASA-GO.</span></span>
 </div>
 </div>
+</div>
+
+<div class="hero-dir" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<picture style="display: contents"><source media="(min-width: 960px)" srcset="img/foto-produtos-pc.jpg"><img src="img/foto-produtos.jpg" alt="Caixas de pimentão, cenoura, vagem e quiabo" class="hero-foto" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; display: block"></picture>
+
 </div>
 </div>
 </section>
@@ -271,13 +273,13 @@ function naturalleCaixa(quadros) {
   // a rolagem define o alvo; a animação vai até ele aos poucos, para não dar trancos
   var alvo = 0, mostrado = 0, rodando = false;
   function lerRolagem() {
-    // a caixa começa a encher quando a seção aparece embaixo, segura no meio da tela
-    // por um trecho curto (o tempo de encher) e termina cheia quando a seção solta
+    // a caixa chega vazia com a primeira frase; quando a seção prende na tela, ela enche
+    // e termina cheia na hora em que a seção solta
     var r = sec.getBoundingClientRect(), vh = window.innerHeight;
-    var ini = vh * 0.55, fim = -(r.height - vh); // fim: quando a seção solta a tela
-    if (fim > vh * 0.08) fim = vh * 0.08;
+    var ini = 0, fim = -(r.height - vh); // enche só enquanto a seção está presa na tela // fim: quando a seção solta a tela
+    if (fim > -vh * 0.3) fim = -vh * 0.3;
     alvo = Math.min(1, Math.max(0, (ini - r.top) / (ini - fim)));
-    mostrarFrase(alvo < 0.3 ? 0 : alvo < 0.8 ? 1 : 2);
+    mostrarFrase(alvo < 0.18 ? 0 : alvo < 0.75 ? 1 : 2);
     if (!rodando) { rodando = true; requestAnimationFrame(passo); }
   }
   function passo() {
