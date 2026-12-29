@@ -41,6 +41,50 @@ img{max-width:100%}
 .tg:focus-visible~.ver{outline:2px solid #B8F36A;outline-offset:2px;border-radius:6px}
 .so-cel{display:none}
 @media (min-width:960px){.hero-foto{aspect-ratio:auto!important;height:100%;max-height:640px;flex:1}}
+.zap-previa,.zap-flut{display:none}
+@media (min-width:960px){
+.hero-dir{min-height:0}
+.hero-moldura{flex:1;max-height:640px;overflow:hidden;border-radius:22px;position:relative}
+.hero-moldura .hero-foto{height:100%;max-height:none;border-radius:0!important;will-change:transform}
+.fx section{scroll-margin-top:72px}
+.fx .topo{position:sticky;top:0;z-index:50;background:rgba(4,20,10,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:padding .3s,background .3s}
+.fx .topo.fino{padding-top:10px!important;padding-bottom:10px!important;background:rgba(4,20,10,.92)}
+.fx .topo .logo{transition:height .3s}.fx .topo.fino .logo{height:38px!important}
+.fx .nl{position:relative;transition:color .2s}.fx .nl:hover,.fx .nl.ativo{color:#fff!important}
+.fx .nl::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:#B8F36A;transform:scaleX(0);transition:transform .25s}
+.fx .nl.ativo::after{transform:scaleX(1)}
+.fx .cta,.fx .grp-btn,.fx #fCot button{transition:transform .2s,background .2s}.fx .cta:hover,.fx .grp-btn:hover,.fx #fCot button:hover{transform:translateY(-2px);background:#C9F88A!important}
+.card-i{position:relative;overflow:hidden;transition:transform .3s,border-color .3s,opacity .6s,translate .6s}
+.card-i::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(184,243,106,.12),transparent 70%)}
+.card-i>*{position:relative}
+.card-i:hover{transform:translateY(-4px);border-color:#3F7A4C!important}.card-i:hover::before{opacity:1}
+.rv{opacity:0;translate:0 24px;transition:opacity .6s ease,translate .6s ease,transform .3s,border-color .3s}
+.rv.vis{opacity:1;translate:0 0}
+.zap-previa{display:flex;flex-direction:column;gap:10px;margin-top:18px;max-width:420px}
+.zp-t{margin:0;font-size:14px;color:#B4C7AF}
+.zp-balao{position:relative;background:#144D2C;border-radius:14px 14px 14px 4px;padding:14px 16px 24px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.zp-balao pre{margin:0;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;color:#EAF2E6;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto}
+.zp-vazio{color:#8FB39A;font-style:italic}
+.zp-hora{position:absolute;right:12px;bottom:6px;font-size:12px;color:#9CC4A8}
+.zap-flut{display:flex;position:fixed;right:24px;bottom:24px;z-index:60;align-items:center;gap:10px;background:#B8F36A;color:#04140A!important;text-decoration:none;font-weight:600;font-size:16px;padding:14px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+.zap-flut.on{opacity:1;transform:none;pointer-events:auto}.zap-flut:hover{background:#C9F88A}
+}
+@media (min-width:960px) and (prefers-reduced-motion:reduce){.card-i,.card-i:hover,.zap-flut{transform:none!important;transition:none}}
+@media (max-width:959px){
+.fx-cel section{scroll-margin-top:64px}
+.fx-cel .topo{position:sticky;top:0;z-index:50;background:rgba(4,20,10,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:padding .3s}
+.fx-cel .topo.fino{padding-top:8px!important;padding-bottom:8px!important}
+.fx-cel .topo .logo{transition:height .3s}.fx-cel .topo.fino .logo{height:32px!important}
+.fx-cel .card-i{transition:transform .15s,opacity .45s,translate .45s}
+.fx-cel .card-i:active{transform:scale(.97)}
+.fx-cel .rv{opacity:0;translate:0 16px;transition:opacity .45s ease,translate .45s ease,transform .15s}
+.fx-cel .rv.vis{opacity:1;translate:0 0}
+.fx-cel .zap-flut{display:flex;position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;align-items:center;justify-content:center;background:#B8F36A;color:#04140A!important;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .25s,transform .25s}
+.fx-cel .zap-flut span{display:none}
+.fx-cel .zap-flut svg{width:26px;height:26px}
+.fx-cel .zap-flut.on{opacity:1;transform:none;pointer-events:auto}
+}
+@media (max-width:959px) and (prefers-reduced-motion:reduce){.fx-cel .rv{opacity:1;translate:none}.fx-cel .zap-flut{transition:none}}
 .cx{position:relative;background:#04140A;height:220vh}
 .cx-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 24px;box-sizing:border-box;overflow:hidden}
 .cx-cv{width:min(100%,900px);aspect-ratio:16/9}
@@ -98,7 +142,7 @@ img{max-width:100%}
 </div>
 
 <div class="hero-dir" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<picture style="display: contents"><source media="(min-width: 960px)" srcset="img/foto-produtos-pc.jpg"><img src="img/foto-produtos.jpg" alt="Caixas de pimentão, cenoura, vagem e quiabo" class="hero-foto" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; display: block"></picture>
+<div class="hero-moldura"><picture style="display: contents"><source media="(min-width: 960px)" srcset="img/foto-produtos-pc.jpg"><img src="img/foto-produtos.jpg" alt="Caixas de pimentão, cenoura, vagem e quiabo" class="hero-foto" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; display: block"></picture></div>
 
 </div>
 </div>
@@ -120,7 +164,7 @@ img{max-width:100%}
 <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B8F36A">Por que a Naturalle</p>
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: clamp(32px, 6vw, 48px); line-height: 1.08; letter-spacing: -0.01em; color: #FFFFFF">Você sabe exatamente o que pediu e o que vai chegar</h2>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<div class="grid-c" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
 <div style="background: #0B2213; border: 1px solid #1C3D26; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg>
 <h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #FFFFFF">Pedido registrado</h3>
@@ -194,6 +238,7 @@ Mandar minha lista no WhatsApp</a>
 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>
 <span style="display: flex; flex-direction: column"><span style="font-size: 13px; color: #B4C7AF">Prefere escrever do seu jeito?</span><span style="font-size: 20px; font-weight: 600">(62) 99920-8054</span></span>
 </a>
+<div class="zap-previa" aria-hidden="true"><p class="zp-t">Assim sua mensagem chega para a gente</p><div class="zp-balao"><pre id="zpTexto"></pre><span class="zp-hora">Agora</span></div></div>
 </div>
 <form id="fCot" novalidate="novalidate" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div><label for="fNome" style="display: block; font-size: 14px; color: #C5D6C0; margin-bottom: 6px">Seu nome</label><input id="fNome" name="nome" autocomplete="name" placeholder="Ex.: João" aria-describedby="eNome" style="width: 100%; box-sizing: border-box; background: #0B2213; border: 1px solid #2C5537; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 16px; font-family: inherit"><div id="eNome" aria-live="polite" style="font-size: 13px; color: #F7A8A8; margin-top: 4px"></div></div>
@@ -222,6 +267,7 @@ Enviar pelo WhatsApp</button>
 <div class="ft-copy" style="border-top: 1px solid #14301D; padding-top: 20px; font-size: 13px; color: #8FAA8A">© 2026 Naturalle Hortifruti</div>
 </div>
 </footer>
+<a class="zap-flut" href="https://wa.me/5562999208054?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20uma%20cota%C3%A7%C3%A3o." aria-label="Pedir cotação pelo WhatsApp"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg><span>Pedir cotação</span></a>
 
 </div>
 <script>
@@ -239,7 +285,10 @@ function naturalleForm(){
     if(!ok) return;
     itens=itens.split('\n').map(function(x){return x.trim()}).filter(Boolean).join('\n');
     var t='Olá! Cotação pelo site.\n\nNome: '+nome+(com?'\nComércio: '+com:'')+'\nPara: '+$('fQuando').value+'\n\nItens:\n'+itens;
-    window.location.href='https://wa.me/5562999208054?text='+encodeURIComponent(t);
+    var url='https://wa.me/5562999208054?text='+encodeURIComponent(t);
+    // No computador abre em outra aba e o site continua aberto; no celular abre o app direto
+    if(window.matchMedia('(min-width:960px)').matches){ var w=window.open(url,'_blank'); if(w){ w.opener=null; return; } }
+    window.location.href=url;
   });
 }
 // Animação da caixa enchendo, ligada à rolagem da página.
@@ -327,7 +376,101 @@ function naturalleCaixa(quadros) {
     io.observe(sec);
   } else iniciar();
 }
+// Efeitos do site no computador (telas a partir de 960 px).
+// No celular e para quem pede menos movimento no sistema, nada disso roda.
+function naturalleInterativo(){
+  var pc = window.matchMedia('(min-width:960px)').matches;
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s, el){ return (el || document).querySelector(s); };
+  var $$ = function(s, el){ return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  // Prévia da mensagem do WhatsApp (só aparece no computador, pelo CSS)
+  var previa = $('#zpTexto');
+  if (previa) {
+    var esc = function(t){ return t.replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); };
+    var vazio = function(t){ return '<span class="zp-vazio">' + t + '</span>'; };
+    var atualizar = function(){
+      var nome = $('#fNome').value.trim(), com = $('#fCom').value.trim(), itens = $('#fItens').value.trim();
+      var linhas = itens ? itens.split('\n').map(function(x){ return x.trim(); }).filter(Boolean).map(esc).join('\n') : vazio('Seus itens aparecem aqui');
+      previa.innerHTML = 'Olá! Cotação pelo site.\n\nNome: ' + (nome ? esc(nome) : vazio('Seu nome')) +
+        (com ? '\nComércio: ' + esc(com) : '') + '\nPara: ' + esc($('#fQuando').value) + '\n\nItens:\n' + linhas;
+    };
+    ['#fNome', '#fCom', '#fItens', '#fQuando'].forEach(function(s){
+      $(s).addEventListener('input', atualizar); $(s).addEventListener('change', atualizar);
+    });
+    atualizar();
+  }
+
+  // Computador ganha a classe fx; celular e tablet ganham fx-cel
+  document.documentElement.classList.add(pc ? 'fx' : 'fx-cel');
+
+  // No computador, links do WhatsApp abrem em outra aba para o site continuar aberto
+  if (pc) $$('a[href^="https://wa.me/"]').forEach(function(a){ a.target = '_blank'; a.rel = 'noopener'; });
+
+  // Menu do topo: fica fixo, mais fino ao descer, e marca a seção atual
+  var topo = $('.topo');
+  var links = $$('.nl');
+  var secoes = links.map(function(a){ return $(a.getAttribute('href')); });
+
+  // Botão do WhatsApp fixo no canto
+  var flut = $('.zap-flut');
+  var hero = $('#topo'), contato = $('#contato2');
+
+  // Foto do topo com profundidade
+  var foto = pc ? $('.hero-moldura img') : null;
+
+  var agendado = false;
+  function aoRolar(){
+    agendado = false;
+    var y = window.scrollY, vh = window.innerHeight;
+    topo.classList.toggle('fino', y > 40);
+
+    var atual = -1;
+    secoes.forEach(function(s, i){ if (s && s.getBoundingClientRect().top < vh * 0.4) atual = i; });
+    links.forEach(function(a, i){ a.classList.toggle('ativo', i === atual); });
+
+    if (flut) {
+      var passouTopo = hero.getBoundingClientRect().bottom < 0;
+      var noContato = contato.getBoundingClientRect().top < vh * 0.85;
+      flut.classList.toggle('on', passouTopo && !noContato);
+    }
+
+    if (foto && !calmo) {
+      var r = foto.parentNode.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) foto.style.transform = 'translateY(' + (r.top * -0.08).toFixed(1) + 'px) scale(1.1)';
+    }
+  }
+  window.addEventListener('scroll', function(){ if (!agendado) { agendado = true; requestAnimationFrame(aoRolar); } }, {passive: true});
+  aoRolar();
+
+  // Brilho que segue o mouse nos cards (no celular, só o efeito de toque pelo CSS)
+  $$('#confianca .grid-c > div, .grp > div').forEach(function(c){
+    c.classList.add('card-i');
+    if (pc) c.addEventListener('mousemove', function(e){
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Seções aparecendo ao descer
+  if (calmo || !('IntersectionObserver' in window)) return;
+  var grupos = [
+    $$('#confianca .grid-c > div'), $$('.grp > div'),
+    [$('#confianca h2')], [$('#produtos2 h2')], [$('#produtos2 .grp-btn')], [$('#contato2 > div')]
+  ];
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){ if (en.isIntersecting) { var el = en.target; el.classList.add('vis'); io.unobserve(el); setTimeout(function(){ el.style.transitionDelay = ''; }, 1000); } });
+  }, {threshold: 0.15});
+  grupos.forEach(function(g){
+    g.forEach(function(el, i){
+      if (!el || el.getBoundingClientRect().top < window.innerHeight) return; // já visível ao abrir
+      el.classList.add('rv'); el.style.transitionDelay = (pc ? i * 70 : (i % 2) * 60) + 'ms'; io.observe(el);
+    });
+  });
+}
 naturalleForm();
+naturalleInterativo();
 naturalleCaixa({"pc": ["img/caixa/pc/000.webp", "img/caixa/pc/001.webp", "img/caixa/pc/002.webp", "img/caixa/pc/003.webp", "img/caixa/pc/004.webp", "img/caixa/pc/005.webp", "img/caixa/pc/006.webp", "img/caixa/pc/007.webp", "img/caixa/pc/008.webp", "img/caixa/pc/009.webp", "img/caixa/pc/010.webp", "img/caixa/pc/011.webp", "img/caixa/pc/012.webp", "img/caixa/pc/013.webp", "img/caixa/pc/014.webp", "img/caixa/pc/015.webp", "img/caixa/pc/016.webp", "img/caixa/pc/017.webp", "img/caixa/pc/018.webp", "img/caixa/pc/019.webp", "img/caixa/pc/020.webp", "img/caixa/pc/021.webp", "img/caixa/pc/022.webp", "img/caixa/pc/023.webp", "img/caixa/pc/024.webp", "img/caixa/pc/025.webp", "img/caixa/pc/026.webp", "img/caixa/pc/027.webp", "img/caixa/pc/028.webp", "img/caixa/pc/029.webp", "img/caixa/pc/030.webp", "img/caixa/pc/031.webp", "img/caixa/pc/032.webp", "img/caixa/pc/033.webp", "img/caixa/pc/034.webp", "img/caixa/pc/035.webp", "img/caixa/pc/036.webp", "img/caixa/pc/037.webp", "img/caixa/pc/038.webp", "img/caixa/pc/039.webp", "img/caixa/pc/040.webp", "img/caixa/pc/041.webp", "img/caixa/pc/042.webp", "img/caixa/pc/043.webp", "img/caixa/pc/044.webp", "img/caixa/pc/045.webp", "img/caixa/pc/046.webp", "img/caixa/pc/047.webp", "img/caixa/pc/048.webp", "img/caixa/pc/049.webp", "img/caixa/pc/050.webp", "img/caixa/pc/051.webp", "img/caixa/pc/052.webp", "img/caixa/pc/053.webp", "img/caixa/pc/054.webp", "img/caixa/pc/055.webp", "img/caixa/pc/056.webp", "img/caixa/pc/057.webp", "img/caixa/pc/058.webp", "img/caixa/pc/059.webp", "img/caixa/pc/060.webp", "img/caixa/pc/061.webp", "img/caixa/pc/062.webp", "img/caixa/pc/063.webp", "img/caixa/pc/064.webp", "img/caixa/pc/065.webp", "img/caixa/pc/066.webp", "img/caixa/pc/067.webp", "img/caixa/pc/068.webp", "img/caixa/pc/069.webp", "img/caixa/pc/070.webp", "img/caixa/pc/071.webp", "img/caixa/pc/072.webp", "img/caixa/pc/073.webp", "img/caixa/pc/074.webp", "img/caixa/pc/075.webp", "img/caixa/pc/076.webp", "img/caixa/pc/077.webp", "img/caixa/pc/078.webp", "img/caixa/pc/079.webp", "img/caixa/pc/080.webp"], "cel": ["img/caixa/cel/000.webp", "img/caixa/cel/001.webp", "img/caixa/cel/002.webp", "img/caixa/cel/003.webp", "img/caixa/cel/004.webp", "img/caixa/cel/005.webp", "img/caixa/cel/006.webp", "img/caixa/cel/007.webp", "img/caixa/cel/008.webp", "img/caixa/cel/009.webp", "img/caixa/cel/010.webp", "img/caixa/cel/011.webp", "img/caixa/cel/012.webp", "img/caixa/cel/013.webp", "img/caixa/cel/014.webp", "img/caixa/cel/015.webp", "img/caixa/cel/016.webp", "img/caixa/cel/017.webp", "img/caixa/cel/018.webp", "img/caixa/cel/019.webp", "img/caixa/cel/020.webp", "img/caixa/cel/021.webp", "img/caixa/cel/022.webp", "img/caixa/cel/023.webp", "img/caixa/cel/024.webp", "img/caixa/cel/025.webp", "img/caixa/cel/026.webp", "img/caixa/cel/027.webp", "img/caixa/cel/028.webp", "img/caixa/cel/029.webp", "img/caixa/cel/030.webp", "img/caixa/cel/031.webp", "img/caixa/cel/032.webp", "img/caixa/cel/033.webp", "img/caixa/cel/034.webp", "img/caixa/cel/035.webp", "img/caixa/cel/036.webp", "img/caixa/cel/037.webp", "img/caixa/cel/038.webp", "img/caixa/cel/039.webp", "img/caixa/cel/040.webp", "img/caixa/cel/041.webp", "img/caixa/cel/042.webp", "img/caixa/cel/043.webp", "img/caixa/cel/044.webp", "img/caixa/cel/045.webp", "img/caixa/cel/046.webp", "img/caixa/cel/047.webp", "img/caixa/cel/048.webp", "img/caixa/cel/049.webp", "img/caixa/cel/050.webp", "img/caixa/cel/051.webp", "img/caixa/cel/052.webp", "img/caixa/cel/053.webp", "img/caixa/cel/054.webp", "img/caixa/cel/055.webp", "img/caixa/cel/056.webp", "img/caixa/cel/057.webp", "img/caixa/cel/058.webp", "img/caixa/cel/059.webp", "img/caixa/cel/060.webp", "img/caixa/cel/061.webp", "img/caixa/cel/062.webp", "img/caixa/cel/063.webp", "img/caixa/cel/064.webp", "img/caixa/cel/065.webp", "img/caixa/cel/066.webp", "img/caixa/cel/067.webp", "img/caixa/cel/068.webp", "img/caixa/cel/069.webp", "img/caixa/cel/070.webp", "img/caixa/cel/071.webp", "img/caixa/cel/072.webp", "img/caixa/cel/073.webp", "img/caixa/cel/074.webp", "img/caixa/cel/075.webp", "img/caixa/cel/076.webp", "img/caixa/cel/077.webp", "img/caixa/cel/078.webp", "img/caixa/cel/079.webp", "img/caixa/cel/080.webp"]});
 </script>
 </body>
