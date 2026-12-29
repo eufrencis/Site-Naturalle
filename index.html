@@ -40,6 +40,15 @@ img{max-width:100%}
 .ver .fecha,.tg:checked~.ver .abre{display:none}.tg:checked~.ver .fecha{display:inline}
 .tg:focus-visible~.ver{outline:2px solid #B8F36A;outline-offset:2px;border-radius:6px}
 .so-cel{display:none}
+.cx{position:relative;background:#04140A;height:190vh}
+.cx-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 24px;box-sizing:border-box;overflow:hidden}
+.cx-cv{width:min(100%,900px);aspect-ratio:16/9}
+.cx-frases{position:relative;width:100%;max-width:900px;height:2.4em;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:clamp(26px,4.6vw,46px);line-height:1.1;color:#fff;text-align:center}
+.cx-f{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(12px);transition:opacity .45s,transform .45s}
+.cx-f.on{opacity:1;transform:none}
+.cx-parado{height:auto}.cx-parado .cx-sticky{position:static;height:auto;padding:40px 24px}.cx-parado .cx-frases{height:auto;display:flex;flex-direction:column;gap:8px}.cx-parado .cx-f{position:static;opacity:1;transform:none}
+@media (max-width:700px){.cx{display:none}.cx-x{height:180vh}.cx-sticky{padding:0}.cx-cv{aspect-ratio:5/4;width:100%}.cx-frases{height:2.4em;padding:0 24px;box-sizing:border-box}}
+@media (prefers-reduced-motion:reduce){.cx-f{transition:none}}
 @media (max-width:700px){.ft{flex-direction:column;align-items:center!important;text-align:center}.ft-marca{align-items:center}.ft-marca img{align-self:center!important}.ft nav{align-items:center}.ft-copy{text-align:center}}
 .grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:700px){.grp{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grp>div{padding:14px!important;border-radius:14px!important}.grp h3{font-size:17px!important}.gex{font-size:13px!important}.grp-btn{align-self:stretch!important;font-size:15px!important;padding:15px 16px!important;white-space:nowrap}}
@@ -93,6 +102,16 @@ img{max-width:100%}
 </div>
 </section>
 
+<section id="caixa" class="cx" aria-label="Como funciona">
+<div class="cx-sticky">
+<canvas id="cxCanvas" class="cx-cv" role="img" aria-label="Caixa de hortifruti sendo enchida com tomate, cenoura, brócolis, pimentão, abobrinha e quiabo"></canvas>
+<div class="cx-frases">
+<p class="cx-f on">Você manda a lista</p>
+<p class="cx-f">A gente busca o melhor da CEASA</p>
+<p class="cx-f">Separado, conferido e pronto pra você</p>
+</div>
+</div>
+</section>
 <section id="confianca" style="padding: 72px 24px; background: #071B0E; border-top: 1px solid #14301D; border-bottom: 1px solid #14301D">
 <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px">
@@ -194,8 +213,8 @@ Enviar pelo WhatsApp</button>
 <span>Frutas, verduras e legumes selecionados.</span>
 </div>
 <nav aria-label="Contato" style="display: flex; flex-direction: column; gap: 4px">
-<a href="https://instagram.com/naturallehortifrut" style="color: #EAF2E6; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg>@naturallehortifrut</a>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=CEASA%20Goi%C3%A2nia%2C%20BR-153%20KM%205%2C5%2C%20Jardim%20Guanabara%2C%20Goi%C3%A2nia%20-%20GO" aria-label="Abrir a CEASA-GO no mapa" style="color: #EAF2E6; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>CEASA-GO, Goiânia</a>
+<a href="https://instagram.com/naturallehortifrut" target="_blank" rel="noopener" style="color: #EAF2E6; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg>@naturallehortifrut</a>
+<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=CEASA%20Goi%C3%A2nia%2C%20BR-153%20KM%205%2C5%2C%20Jardim%20Guanabara%2C%20Goi%C3%A2nia%20-%20GO" aria-label="Abrir a CEASA-GO no mapa" style="color: #EAF2E6; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>CEASA-GO, Goiânia</a>
 </nav>
 </div>
 <div class="ft-copy" style="border-top: 1px solid #14301D; padding-top: 20px; font-size: 13px; color: #8FAA8A">© 2026 Naturalle Hortifruti</div>
@@ -221,7 +240,93 @@ function naturalleForm(){
     window.location.href='https://wa.me/5562999208054?text='+encodeURIComponent(t);
   });
 }
+// Animação da caixa enchendo, ligada à rolagem da página.
+// Os quadros só começam a carregar quando a seção está chegando perto da tela.
+function naturalleCaixa(quadros) {
+  var sec = document.getElementById('caixa');
+  var cv = document.getElementById('cxCanvas');
+  if (!sec || !cv || sec.dataset.ok) return;
+  sec.dataset.ok = '1';
+  var ctx = cv.getContext('2d');
+  var frases = sec.querySelectorAll('.cx-f');
+  var parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cel = window.matchMedia('(max-width: 700px)').matches;
+  if (cel) return; // no celular a seção fica escondida e nada é baixado
+  var lista = cel ? quadros.cel : quadros.pc;
+  var N = lista.length, imgs = new Array(N), atual = -1;
+  cv.width = cel ? 900 : 1280;
+  cv.height = 720;
+
+  // desenha o quadro i, ou o mais próximo que já carregou
+  function desenhar(i) {
+    for (var d = 0; d < N; d++) {
+      var a = imgs[i - d], b = imgs[i + d];
+      var im = (a && a.complete && a.naturalWidth) ? a : (b && b.complete && b.naturalWidth) ? b : null;
+      if (im) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height); return; }
+    }
+  }
+  function mostrarFrase(k) {
+    for (var j = 0; j < frases.length; j++) frases[j].classList.toggle('on', j === k);
+  }
+  // a rolagem define o alvo; a animação vai até ele aos poucos, para não dar trancos
+  var alvo = 0, mostrado = 0, rodando = false;
+  function lerRolagem() {
+    // a caixa começa a encher quando a seção aparece embaixo, segura no meio da tela
+    // por um trecho curto (o tempo de encher) e termina cheia quando a seção solta
+    var r = sec.getBoundingClientRect(), vh = window.innerHeight;
+    var ini = vh * 0.55, fim = -(r.height - vh); // fim: quando a seção solta a tela
+    if (fim > vh * 0.08) fim = vh * 0.08;
+    alvo = Math.min(1, Math.max(0, (ini - r.top) / (ini - fim)));
+    mostrarFrase(alvo < 0.3 ? 0 : alvo < 0.8 ? 1 : 2);
+    if (!rodando) { rodando = true; requestAnimationFrame(passo); }
+  }
+  function passo() {
+    mostrado += (alvo - mostrado) * 0.16;
+    if (Math.abs(alvo - mostrado) < 0.002) mostrado = alvo;
+    var i = Math.round(mostrado * (N - 1));
+    if (i !== atual) { atual = i; desenhar(i); }
+    if (mostrado !== alvo) requestAnimationFrame(passo); else rodando = false;
+  }
+  function carregar(ordem) {
+    ordem.forEach(function (i) {
+      if (imgs[i]) return;
+      var im = new Image();
+      im.onload = function () { if (Math.abs(i - Math.max(atual, 0)) < 3) desenhar(Math.max(atual, 0)); };
+      im.src = lista[i];
+      imgs[i] = im;
+    });
+  }
+
+  if (parado) {
+    // quem desativou animações vê a caixa cheia, parada, com as três frases
+    sec.classList.add('cx-parado');
+    carregar([N - 1]);
+    imgs[N - 1].onload = function () { desenhar(N - 1); };
+    return;
+  }
+
+  // primeiro e último quadros na frente, depois um a cada 4, depois o resto
+  var ordem = [0, N - 1];
+  for (var s = 4; s >= 1; s = s === 4 ? 2 : s === 2 ? 1 : 0) {
+    for (var k = 0; k < N; k += s) ordem.push(k);
+    if (s === 1) break;
+  }
+  function iniciar() {
+    carregar(ordem);
+    window.addEventListener('scroll', lerRolagem, { passive: true });
+    window.addEventListener('resize', lerRolagem);
+    lerRolagem();
+    mostrado = alvo; desenhar(Math.round(alvo * (N - 1)));
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); iniciar(); }
+    }, { rootMargin: '1200px 0px' });
+    io.observe(sec);
+  } else iniciar();
+}
 naturalleForm();
+naturalleCaixa({"pc": ["img/caixa/pc/000.webp", "img/caixa/pc/001.webp", "img/caixa/pc/002.webp", "img/caixa/pc/003.webp", "img/caixa/pc/004.webp", "img/caixa/pc/005.webp", "img/caixa/pc/006.webp", "img/caixa/pc/007.webp", "img/caixa/pc/008.webp", "img/caixa/pc/009.webp", "img/caixa/pc/010.webp", "img/caixa/pc/011.webp", "img/caixa/pc/012.webp", "img/caixa/pc/013.webp", "img/caixa/pc/014.webp", "img/caixa/pc/015.webp", "img/caixa/pc/016.webp", "img/caixa/pc/017.webp", "img/caixa/pc/018.webp", "img/caixa/pc/019.webp", "img/caixa/pc/020.webp", "img/caixa/pc/021.webp", "img/caixa/pc/022.webp", "img/caixa/pc/023.webp", "img/caixa/pc/024.webp", "img/caixa/pc/025.webp", "img/caixa/pc/026.webp", "img/caixa/pc/027.webp", "img/caixa/pc/028.webp", "img/caixa/pc/029.webp", "img/caixa/pc/030.webp", "img/caixa/pc/031.webp", "img/caixa/pc/032.webp", "img/caixa/pc/033.webp", "img/caixa/pc/034.webp", "img/caixa/pc/035.webp", "img/caixa/pc/036.webp", "img/caixa/pc/037.webp", "img/caixa/pc/038.webp", "img/caixa/pc/039.webp", "img/caixa/pc/040.webp", "img/caixa/pc/041.webp", "img/caixa/pc/042.webp", "img/caixa/pc/043.webp", "img/caixa/pc/044.webp", "img/caixa/pc/045.webp", "img/caixa/pc/046.webp", "img/caixa/pc/047.webp", "img/caixa/pc/048.webp", "img/caixa/pc/049.webp", "img/caixa/pc/050.webp", "img/caixa/pc/051.webp", "img/caixa/pc/052.webp", "img/caixa/pc/053.webp", "img/caixa/pc/054.webp", "img/caixa/pc/055.webp", "img/caixa/pc/056.webp", "img/caixa/pc/057.webp", "img/caixa/pc/058.webp", "img/caixa/pc/059.webp", "img/caixa/pc/060.webp", "img/caixa/pc/061.webp", "img/caixa/pc/062.webp", "img/caixa/pc/063.webp", "img/caixa/pc/064.webp", "img/caixa/pc/065.webp", "img/caixa/pc/066.webp", "img/caixa/pc/067.webp", "img/caixa/pc/068.webp", "img/caixa/pc/069.webp", "img/caixa/pc/070.webp", "img/caixa/pc/071.webp", "img/caixa/pc/072.webp", "img/caixa/pc/073.webp", "img/caixa/pc/074.webp", "img/caixa/pc/075.webp", "img/caixa/pc/076.webp", "img/caixa/pc/077.webp", "img/caixa/pc/078.webp", "img/caixa/pc/079.webp", "img/caixa/pc/080.webp"], "cel": ["img/caixa/cel/000.webp", "img/caixa/cel/001.webp", "img/caixa/cel/002.webp", "img/caixa/cel/003.webp", "img/caixa/cel/004.webp", "img/caixa/cel/005.webp", "img/caixa/cel/006.webp", "img/caixa/cel/007.webp", "img/caixa/cel/008.webp", "img/caixa/cel/009.webp", "img/caixa/cel/010.webp", "img/caixa/cel/011.webp", "img/caixa/cel/012.webp", "img/caixa/cel/013.webp", "img/caixa/cel/014.webp", "img/caixa/cel/015.webp", "img/caixa/cel/016.webp", "img/caixa/cel/017.webp", "img/caixa/cel/018.webp", "img/caixa/cel/019.webp", "img/caixa/cel/020.webp", "img/caixa/cel/021.webp", "img/caixa/cel/022.webp", "img/caixa/cel/023.webp", "img/caixa/cel/024.webp", "img/caixa/cel/025.webp", "img/caixa/cel/026.webp", "img/caixa/cel/027.webp", "img/caixa/cel/028.webp", "img/caixa/cel/029.webp", "img/caixa/cel/030.webp", "img/caixa/cel/031.webp", "img/caixa/cel/032.webp", "img/caixa/cel/033.webp", "img/caixa/cel/034.webp", "img/caixa/cel/035.webp", "img/caixa/cel/036.webp", "img/caixa/cel/037.webp", "img/caixa/cel/038.webp", "img/caixa/cel/039.webp", "img/caixa/cel/040.webp", "img/caixa/cel/041.webp", "img/caixa/cel/042.webp", "img/caixa/cel/043.webp", "img/caixa/cel/044.webp", "img/caixa/cel/045.webp", "img/caixa/cel/046.webp", "img/caixa/cel/047.webp", "img/caixa/cel/048.webp", "img/caixa/cel/049.webp", "img/caixa/cel/050.webp", "img/caixa/cel/051.webp", "img/caixa/cel/052.webp", "img/caixa/cel/053.webp", "img/caixa/cel/054.webp", "img/caixa/cel/055.webp", "img/caixa/cel/056.webp", "img/caixa/cel/057.webp", "img/caixa/cel/058.webp", "img/caixa/cel/059.webp", "img/caixa/cel/060.webp", "img/caixa/cel/061.webp", "img/caixa/cel/062.webp", "img/caixa/cel/063.webp", "img/caixa/cel/064.webp", "img/caixa/cel/065.webp", "img/caixa/cel/066.webp", "img/caixa/cel/067.webp", "img/caixa/cel/068.webp", "img/caixa/cel/069.webp", "img/caixa/cel/070.webp", "img/caixa/cel/071.webp", "img/caixa/cel/072.webp", "img/caixa/cel/073.webp", "img/caixa/cel/074.webp", "img/caixa/cel/075.webp", "img/caixa/cel/076.webp", "img/caixa/cel/077.webp", "img/caixa/cel/078.webp", "img/caixa/cel/079.webp", "img/caixa/cel/080.webp"]});
 </script>
 </body>
 </html>
