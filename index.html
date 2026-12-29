@@ -42,6 +42,22 @@ img{max-width:100%}
 .so-cel{display:none}
 @media (min-width:960px){.hero-foto{aspect-ratio:auto!important;height:100%;max-height:640px;flex:1}}
 .zap-previa,.zap-flut{display:none}
+@media (max-width:700px){
+#contato2{padding-bottom:48px!important}
+#contato2>div{flex-direction:column;flex-wrap:nowrap!important;gap:12px!important;padding:20px 18px!important;border-radius:22px!important}
+#contato2>div>div:first-child{display:contents!important}
+#contato2 h2{font-size:28px!important}
+#contato2 h2+p{font-size:16px!important;line-height:1.45;margin-top:-4px!important}
+#contato2>div>div:first-child>a{order:3;align-self:stretch!important;margin-top:4px!important;padding:10px 14px!important;gap:12px!important;border-radius:14px!important}
+#contato2>div>div:first-child>a svg{width:22px;height:22px}
+#contato2>div>div:first-child>a span span:last-child{font-size:17px!important}
+#fCot{flex:none!important;gap:10px!important;margin-top:4px}
+#fCot label{font-size:13px!important;margin-bottom:4px!important}
+#fCot input,#fCot select,#fCot textarea{padding:10px 12px!important;border-radius:10px!important}
+#fCot textarea{min-height:92px!important}
+#fCot button{padding:14px!important;margin-top:2px}
+#eNome:empty,#eItens:empty{display:none}
+}
 @media (min-width:960px){
 .hero-dir{min-height:0}
 .hero-moldura{flex:1;max-height:640px;overflow:hidden;border-radius:22px;position:relative}
@@ -243,7 +259,7 @@ Mandar minha lista no WhatsApp</a>
 <form id="fCot" novalidate="novalidate" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div><label for="fNome" style="display: block; font-size: 14px; color: #C5D6C0; margin-bottom: 6px">Seu nome</label><input id="fNome" name="nome" autocomplete="name" placeholder="Ex.: João" aria-describedby="eNome" style="width: 100%; box-sizing: border-box; background: #0B2213; border: 1px solid #2C5537; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 16px; font-family: inherit"><div id="eNome" aria-live="polite" style="font-size: 13px; color: #F7A8A8; margin-top: 4px"></div></div>
 <div><label for="fCom" style="display: block; font-size: 14px; color: #C5D6C0; margin-bottom: 6px">Comércio (se tiver)</label><input id="fCom" name="comercio" autocomplete="organization" placeholder="Ex.: Sacolão" style="width: 100%; box-sizing: border-box; background: #0B2213; border: 1px solid #2C5537; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 16px; font-family: inherit"></div>
-<div><label for="fItens" style="display: block; font-size: 14px; color: #C5D6C0; margin-bottom: 6px">O que você precisa</label><textarea id="fItens" name="itens" rows="5" placeholder="Um item por linha&#10;Ex.: 5 cx tomate" aria-describedby="eItens" style="width: 100%; box-sizing: border-box; background: #0B2213; border: 1px solid #2C5537; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 16px; font-family: inherit; resize: vertical; min-height: 130px"></textarea><div id="eItens" aria-live="polite" style="font-size: 13px; color: #F7A8A8; margin-top: 4px"></div></div>
+<div><label for="fItens" style="display: block; font-size: 14px; color: #C5D6C0; margin-bottom: 6px">O que você precisa</label><textarea id="fItens" name="itens" rows="3" placeholder="Um item por linha&#10;Ex.: 5 cx tomate" aria-describedby="eItens" style="width: 100%; box-sizing: border-box; background: #0B2213; border: 1px solid #2C5537; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 16px; font-family: inherit; resize: vertical; min-height: 130px"></textarea><div id="eItens" aria-live="polite" style="font-size: 13px; color: #F7A8A8; margin-top: 4px"></div></div>
 <div><label for="fQuando" style="display: block; font-size: 14px; color: #C5D6C0; margin-bottom: 6px">Para quando</label><select id="fQuando" name="quando" style="width: 100%; box-sizing: border-box; background: #0B2213; border: 1px solid #2C5537; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 16px; font-family: inherit"><option>Hoje</option><option>Amanhã cedo</option><option>Outro dia, a combinar</option></select></div>
 <button type="submit" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #B8F36A; color: #04140A; border: none; border-radius: 14px; padding: 16px; font-size: 17px; font-weight: 600; font-family: inherit; cursor: pointer">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>
