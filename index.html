@@ -95,7 +95,8 @@ img{max-width:100%}
 .cena .prato.arrastando{z-index:6}
 .cena .prato img{-webkit-user-drag:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
 @media (min-width:960px){.cena .prato img{cursor:grab;transition:scale .25s}.cena .prato img:hover{scale:1.02}.cena .prato img.pegando{cursor:grabbing;scale:1.06}}
-@media (prefers-reduced-motion:reduce){.cena .peca i{animation:none}}
+@keyframes cnFlutuaSuave{from{transform:translateY(-4px) rotate(-3deg)}to{transform:translateY(5px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.cena .peca i{animation-name:cnFlutuaSuave;animation-duration:calc(var(--d,6s) * 1.6)}}
 .zap-previa,.zap-flut{display:none}
 @media (max-width:700px){
 #contato2{padding-bottom:48px!important}
@@ -353,7 +354,7 @@ function naturalleCaixa(quadros) {
   var cv = document.getElementById('cxCanvas');
   if (!sec || !cv || sec.dataset.ok) return;
   sec.dataset.ok = '1';
-  var ctx = cv.getContext('2d');
+  var ctx = cv.getContext('2d', { alpha: false });
   var frases = sec.querySelectorAll('.cx-f');
   // A animação acompanha a rolagem (quem controla é a pessoa), então roda também
   // com "reduzir movimento" ligado no sistema, como no Mac.
@@ -365,12 +366,20 @@ function naturalleCaixa(quadros) {
   cv.width = cel ? 900 : 1280;
   cv.height = 720;
 
-  // desenha o quadro i, ou o mais próximo que já carregou
-  function desenhar(i) {
-    for (var d = 0; d < N; d++) {
-      var a = imgs[i - d], b = imgs[i + d];
-      var im = (a && a.complete && a.naturalWidth) ? a : (b && b.complete && b.naturalWidth) ? b : null;
-      if (im) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height); return; }
+  function pronto(im) { return im && im.complete && im.naturalWidth; }
+  // Desenha a posição f (pode ser fracionada, ex.: 12,4). Mistura o quadro 12 com 40% do 13,
+  // assim a animação fica lisa mesmo com só 81 quadros. Se faltar quadro, usa o mais próximo.
+  function desenhar(f) {
+    var i = Math.floor(f), t = f - i, base = null;
+    for (var d = 0; d < N && !base; d++) {
+      if (pronto(imgs[i - d])) base = imgs[i - d]; else if (pronto(imgs[i + d])) base = imgs[i + d];
+    }
+    if (!base) return;
+    ctx.globalAlpha = 1;
+    ctx.drawImage(base, 0, 0, cv.width, cv.height);
+    var prox = imgs[i + 1];
+    if (base === imgs[i] && t > 0.02 && pronto(prox)) {
+      ctx.globalAlpha = t; ctx.drawImage(prox, 0, 0, cv.width, cv.height); ctx.globalAlpha = 1;
     }
   }
   function mostrarFrase(k) {
@@ -391,8 +400,8 @@ function naturalleCaixa(quadros) {
   function passo() {
     mostrado += (alvo - mostrado) * 0.16;
     if (Math.abs(alvo - mostrado) < 0.002) mostrado = alvo;
-    var i = Math.round(mostrado * (N - 1));
-    if (i !== atual) { atual = i; desenhar(i); }
+    var f = mostrado * (N - 1);
+    if (Math.abs(f - atual) > 0.01) { atual = f; desenhar(f); }
     if (mostrado !== alvo) requestAnimationFrame(passo); else rodando = false;
   }
   function carregar(ordem) {
@@ -426,7 +435,7 @@ function naturalleCaixa(quadros) {
     window.addEventListener('scroll', lerRolagem, { passive: true });
     window.addEventListener('resize', lerRolagem);
     lerRolagem();
-    mostrado = alvo; desenhar(Math.round(alvo * (N - 1)));
+    mostrado = alvo; atual = alvo * (N - 1); desenhar(atual);
   }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
@@ -680,13 +689,15 @@ function naturalleCenas(CENAS){
   });
 
   // Profundidade com o mouse (só no computador)
-  if (pc && !calmo) {
+  // Com "reduzir movimento" ligado (comum no Mac) o efeito continua, só que mais suave
+  var forcaMouse = calmo ? 0.5 : 1;
+  if (pc) {
     cena.addEventListener('mousemove', function(e){
       var r = cena.getBoundingClientRect(), mx = (e.clientX - r.left) / r.width - .5, my = (e.clientY - r.top) / r.height - .5;
       requestAnimationFrame(function(){
-        [].forEach.call($('cnPecas').children, function(p){ var k = +p.dataset.prof * 36; p.firstChild.style.translate = (mx * k) + 'px ' + (my * k) + 'px'; });
-        $('cnCaixa').style.transform = 'translate(' + (mx * -10) + 'px,' + (my * -10) + 'px)';
-        $('cnPalavra').style.translate = (mx * 14) + 'px 0';
+        [].forEach.call($('cnPecas').children, function(p){ var k = +p.dataset.prof * 36 * forcaMouse; p.firstChild.style.translate = (mx * k) + 'px ' + (my * k) + 'px'; });
+        $('cnCaixa').style.transform = 'translate(' + (mx * -10 * forcaMouse) + 'px,' + (my * -10 * forcaMouse) + 'px)';
+        $('cnPalavra').style.translate = (mx * 14 * forcaMouse) + 'px 0';
       });
     });
   }
