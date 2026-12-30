@@ -53,11 +53,13 @@ img{max-width:100%}
 .cena .palavra{position:absolute;left:0;right:0;top:27%;transform:translateY(-50%);text-align:center;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:200px;line-height:.9;letter-spacing:-.02em;color:var(--palavra,#FFD49A);white-space:nowrap;pointer-events:none}
 .cena .palavra span{display:inline-block}
 .cena .prato{position:absolute;left:63%;top:54%;width:min(48vw,580px);aspect-ratio:1;margin:calc(min(48vw,580px)/-2) 0 0 calc(min(48vw,580px)/-2);z-index:1}
-.cena .prato img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 34px 40px rgba(0,0,0,.5))}
-.cena .prato::after{content:"";position:absolute;left:14%;right:14%;bottom:2%;height:8%;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(18px);z-index:-1}
+.cena .prato img{width:100%;height:100%;object-fit:contain;display:block}
+.cena .prato::after{content:"";position:absolute;left:8%;right:8%;bottom:-2%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);z-index:-1}
 .cena .peca{position:absolute;width:var(--t);aspect-ratio:1;left:var(--x);top:var(--y);margin:calc(var(--t)/-2) 0 0 calc(var(--t)/-2);pointer-events:none}
 .cena .peca i{display:block;width:100%;height:100%;animation:cnFlutua var(--d,6s) ease-in-out infinite alternate}
-.cena .peca img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.cena .peca img{width:100%;height:100%;object-fit:contain;display:block;position:relative}
+.cena .peca i{position:relative}
+.cena .peca i::before{content:"";position:absolute;left:18%;right:18%;bottom:-10%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),transparent);transition:transform .2s,opacity .2s}
 @keyframes cnFlutua{from{transform:translateY(-8px) rotate(-6deg)}to{transform:translateY(10px) rotate(8deg)}}
 .cena .texto{position:absolute;left:24px;top:62%;transform:translateY(-50%);width:min(36%,400px);display:flex;flex-direction:column;gap:14px;z-index:3}
 .cena .num{font-size:14px;font-weight:600;letter-spacing:.12em;color:rgba(255,255,255,.75)}
@@ -89,10 +91,10 @@ img{max-width:100%}
 .cena .pecas.arrastando{z-index:6!important}
 .cena .peca{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cena .peca img{-webkit-user-drag:none;user-select:none}
-@media (min-width:960px){.cena .peca{cursor:grab;transition:scale .2s}.cena .peca:hover{scale:1.06}.cena .peca.pegando{cursor:grabbing;scale:1.14;z-index:5}.cena .peca.pegando img{filter:drop-shadow(0 30px 34px rgba(0,0,0,.55))}}
+@media (min-width:960px){.cena .peca{cursor:grab;transition:scale .2s}.cena .peca:hover{scale:1.06}.cena .peca.pegando{cursor:grabbing;scale:1.14;z-index:5}.cena .peca.pegando i::before{transform:translateY(30px) scale(1.25);opacity:.8}}
 .cena .prato.arrastando{z-index:6}
 .cena .prato img{-webkit-user-drag:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
-@media (min-width:960px){.cena .prato img{cursor:grab;transition:scale .25s}.cena .prato img:hover{scale:1.02}.cena .prato img.pegando{cursor:grabbing;scale:1.06;filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))}}
+@media (min-width:960px){.cena .prato img{cursor:grab;transition:scale .25s}.cena .prato img:hover{scale:1.02}.cena .prato img.pegando{cursor:grabbing;scale:1.06}}
 @media (prefers-reduced-motion:reduce){.cena .peca i{animation:none}}
 .zap-previa,.zap-flut{display:none}
 @media (max-width:700px){
@@ -353,7 +355,9 @@ function naturalleCaixa(quadros) {
   sec.dataset.ok = '1';
   var ctx = cv.getContext('2d');
   var frases = sec.querySelectorAll('.cx-f');
-  var parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // A animação acompanha a rolagem (quem controla é a pessoa), então roda também
+  // com "reduzir movimento" ligado no sistema, como no Mac.
+  var parado = false;
   var cel = window.matchMedia('(max-width: 700px)').matches;
   if (cel) return; // no celular a seção fica escondida e nada é baixado
   var lista = cel ? quadros.cel : quadros.pc;
@@ -397,6 +401,8 @@ function naturalleCaixa(quadros) {
       var im = new Image();
       im.onload = function () { if (Math.abs(i - Math.max(atual, 0)) < 3) desenhar(Math.max(atual, 0)); };
       im.src = lista[i];
+      // Prepara a imagem antes de desenhar: evita engasgos no Safari e em notebooks
+      if (im.decode) im.decode().catch(function () {});
       imgs[i] = im;
     });
   }
@@ -546,7 +552,8 @@ function naturalleCenas(CENAS){
   });
 
   function anima(el, kf, ms, atraso){
-    if (calmo) { ms = 1; atraso = 0; }
+    // Com "reduzir movimento" ligado: só troca com um esmaecer suave, sem voar nem girar
+    if (calmo) { kf = kf.map(function(k){ return {opacity: k.opacity === undefined ? 1 : k.opacity, offset: k.offset}; }); ms = 400; atraso = Math.min(atraso || 0, 150); }
     return el.animate(kf, {duration: ms, delay: atraso || 0, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both'}).finished;
   }
 
@@ -657,7 +664,7 @@ function naturalleCenas(CENAS){
   }
   function reiniciar(){
     clearInterval(timer);
-    if (!calmo && visivel) timer = setInterval(function(){ ir((atual + 1) % CENAS.length, 1); }, 6000);
+    if (visivel) timer = setInterval(function(){ ir((atual + 1) % CENAS.length, 1); }, 6000);
   }
   $('cnProx').onclick = function(){ ir((atual + 1) % CENAS.length, 1); };
   $('cnAnt').onclick = function(){ ir((atual - 1 + CENAS.length) % CENAS.length, -1); };
