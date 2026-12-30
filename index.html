@@ -41,6 +41,58 @@ img{max-width:100%}
 .tg:focus-visible~.ver{outline:2px solid #B8F36A;outline-offset:2px;border-radius:6px}
 .so-cel{display:none}
 @media (min-width:960px){.hero-foto{aspect-ratio:auto!important;height:100%;max-height:640px;flex:1}}
+@media (min-width:960px){
+#contato2>div>div:first-child>.zap-previa{flex:1 1 0;min-height:180px}
+.zp-balao{flex:1;min-height:0;display:flex;flex-direction:column}
+.zp-balao pre{flex:1;min-height:0;max-height:none!important;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#3F7A4C transparent}
+.zp-balao pre::-webkit-scrollbar{width:6px}.zp-balao pre::-webkit-scrollbar-thumb{background:#3F7A4C;border-radius:6px}.zp-balao pre::-webkit-scrollbar-track{background:transparent}
+}
+.cena{position:relative;overflow:hidden;margin:40px -24px 72px;min-height:640px;height:min(88vh,760px);background:#3A1F08;transition:background-color .9s ease;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.cena::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 62% 50%,rgba(255,255,255,.10),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.35));pointer-events:none}
+.cena .palco{position:relative;max-width:1160px;height:100%;margin:0 auto;padding:0 24px}
+.cena .palavra{position:absolute;left:0;right:0;top:27%;transform:translateY(-50%);text-align:center;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:200px;line-height:.9;letter-spacing:-.02em;color:var(--palavra,#FFD49A);white-space:nowrap;pointer-events:none}
+.cena .palavra span{display:inline-block}
+.cena .prato{position:absolute;left:63%;top:54%;width:min(48vw,580px);aspect-ratio:1;margin:calc(min(48vw,580px)/-2) 0 0 calc(min(48vw,580px)/-2);z-index:1}
+.cena .prato img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 34px 40px rgba(0,0,0,.5))}
+.cena .prato::after{content:"";position:absolute;left:14%;right:14%;bottom:2%;height:8%;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(18px);z-index:-1}
+.cena .peca{position:absolute;width:var(--t);aspect-ratio:1;left:var(--x);top:var(--y);margin:calc(var(--t)/-2) 0 0 calc(var(--t)/-2);pointer-events:none}
+.cena .peca i{display:block;width:100%;height:100%;animation:cnFlutua var(--d,6s) ease-in-out infinite alternate}
+.cena .peca img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+@keyframes cnFlutua{from{transform:translateY(-8px) rotate(-6deg)}to{transform:translateY(10px) rotate(8deg)}}
+.cena .texto{position:absolute;left:24px;top:62%;transform:translateY(-50%);width:min(36%,400px);display:flex;flex-direction:column;gap:14px;z-index:3}
+.cena .num{font-size:14px;font-weight:600;letter-spacing:.12em;color:rgba(255,255,255,.75)}
+.cena h3{margin:0;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,46px);line-height:1.02;color:#fff}
+.cena .texto p{margin:0;font-size:17px;line-height:1.5;color:rgba(255,255,255,.88)}
+.cena .btn{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:10px;background:#B8F36A;color:#04140A!important;text-decoration:none;font-weight:600;font-size:16px;padding:14px 22px;border-radius:14px;transition:transform .2s}
+.cena .btn:hover{transform:translateY(-2px)}
+.cena .ctrl{position:absolute;left:max(24px,calc(50% - 556px));bottom:34px;display:flex;align-items:center;gap:14px;z-index:4}
+.cena .seta{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:background .2s;font-family:inherit}
+.cena .seta:hover{background:rgba(255,255,255,.14)}
+.cena .pontos{display:flex;gap:8px}
+.cena .pontos button{width:28px;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,.3);padding:0;cursor:pointer;transition:background .3s,width .3s}
+.cena .pontos button.on{background:#fff;width:44px}
+@media (max-width:760px){
+.cena{height:auto;min-height:0;padding:28px 0 96px;margin-top:28px}
+.cena .palco{display:flex;flex-direction:column;align-items:center;height:auto}
+.cena .palavra{position:relative;top:auto;transform:none;margin-bottom:-30px;z-index:0}
+.cena .prato{position:relative;left:auto;top:auto;margin:0;width:min(86vw,360px)}
+.cena .pecas{position:absolute;left:50%;top:0;width:min(92vw,380px);height:min(92vw,380px);transform:translateX(-50%);margin-top:70px;z-index:2}
+.cena .texto{position:relative;left:auto;top:auto;transform:none;width:100%;margin-top:34px;gap:10px}
+.cena .texto p{font-size:16px}
+.cena .btn{align-self:stretch;justify-content:center}
+.cena .ctrl{left:24px;right:24px;bottom:28px;justify-content:space-between}
+}
+@media (min-width:761px) and (max-width:1100px){.cena .peca:nth-child(4){display:none}.cena .texto{width:40%}}
+@media (max-width:760px){.cena{margin-bottom:56px}}
+.cena .pecas{pointer-events:none}
+.cena .pecas.arrastando{z-index:6!important}
+.cena .peca{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cena .peca img{-webkit-user-drag:none;user-select:none}
+@media (min-width:960px){.cena .peca{cursor:grab;transition:scale .2s}.cena .peca:hover{scale:1.06}.cena .peca.pegando{cursor:grabbing;scale:1.14;z-index:5}.cena .peca.pegando img{filter:drop-shadow(0 30px 34px rgba(0,0,0,.55))}}
+.cena .prato.arrastando{z-index:6}
+.cena .prato img{-webkit-user-drag:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+@media (min-width:960px){.cena .prato img{cursor:grab;transition:scale .25s}.cena .prato img:hover{scale:1.02}.cena .prato img.pegando{cursor:grabbing;scale:1.06;filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))}}
+@media (prefers-reduced-motion:reduce){.cena .peca i{animation:none}}
 .zap-previa,.zap-flut{display:none}
 @media (max-width:700px){
 #contato2{padding-bottom:48px!important}
@@ -125,7 +177,7 @@ img{max-width:100%}
 
 <header class="topo" style="padding: 18px 24px; border-bottom: 1px solid #14301D">
 <div class="topo-in" style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#topo" style="display: block; line-height: 0"><img src="img/logo-compacta.png" alt="Naturalle Hortifruti" class="logo" style="height: 46px; width: auto; display: block"></a>
+<a href="#topo" style="display: block; line-height: 0"><img src="img/logo-compacta.webp" alt="Naturalle Hortifruti" class="logo" style="height: 46px; width: auto; display: block"></a>
 <nav aria-label="Menu" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
 <a class="nl" href="#confianca" style="color: #C5D6C0; text-decoration: none; font-size: 15px">Por que a Naturalle</a>
 <a class="nl" href="#produtos2" style="color: #C5D6C0; text-decoration: none; font-size: 15px">Produtos</a>
@@ -158,7 +210,7 @@ img{max-width:100%}
 </div>
 
 <div class="hero-dir" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div class="hero-moldura"><picture style="display: contents"><source media="(min-width: 960px)" srcset="img/foto-produtos-pc.jpg"><img src="img/foto-produtos.jpg" alt="Caixas de pimentão, cenoura, vagem e quiabo" class="hero-foto" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; display: block"></picture></div>
+<div class="hero-moldura"><picture style="display: contents"><source media="(min-width: 960px)" srcset="img/foto-produtos-pc.webp"><img src="img/foto-produtos.webp" alt="Caixas de pimentão, cenoura, vagem e quiabo" class="hero-foto" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; display: block"></picture></div>
 
 </div>
 </div>
@@ -205,42 +257,26 @@ img{max-width:100%}
 </div>
 </section>
 
-<section id="produtos2" style="padding: 72px 24px">
+<section id="produtos2" style="padding: 72px 24px 0">
 <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
 <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B8F36A">Produtos</p>
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: clamp(30px, 6vw, 48px); line-height: 1.08; letter-spacing: -0.01em; color: #FFFFFF">Se tem na CEASA, a gente consegue pra você</h2>
 <p style="margin: 0; color: #B4C7AF; font-size: 17px">Você manda a lista do que precisa e a gente busca, separa e confere. Não importa se é um item do dia a dia ou algo difícil de achar.</p>
 </div>
-<div class="grp">
-<div style="background: #0B2213; border: 1px solid #1C3D26; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px; min-width: 0">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">Frutas</h3>
-<p class="gex" style="margin: 0; color: #B4C7AF; font-size: 15px">Laranja, banana, abacaxi, melão e outras</p>
 </div>
-<div style="background: #0B2213; border: 1px solid #1C3D26; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px; min-width: 0">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">Verduras</h3>
-<p class="gex" style="margin: 0; color: #B4C7AF; font-size: 15px">Repolho, couve-flor, brócolis e outras</p>
+<div class="cena" id="cena" aria-roledescription="carrossel" aria-label="Categorias de produtos">
+<div class="palco">
+<div class="palavra" id="cnPalavra" aria-hidden="true"></div>
+<div class="pecas" id="cnPecas"></div>
+<div class="prato" id="cnCaixa"></div>
+<div class="texto" id="cnTexto" aria-live="polite"></div>
 </div>
-<div style="background: #0B2213; border: 1px solid #1C3D26; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px; min-width: 0">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">Legumes</h3>
-<p class="gex" style="margin: 0; color: #B4C7AF; font-size: 15px">Tomate, abóbora cabotiá, milho verde, chuchu e outros</p>
+<div class="ctrl">
+<button class="seta" id="cnAnt" aria-label="Categoria anterior">&#8592;</button>
+<div class="pontos" id="cnPontos"></div>
+<button class="seta" id="cnProx" aria-label="Próxima categoria">&#8594;</button>
 </div>
-<div style="background: #0B2213; border: 1px solid #1C3D26; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px; min-width: 0">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">Raízes</h3>
-<p class="gex" style="margin: 0; color: #B4C7AF; font-size: 15px">Batata, cebola, mandioca, batata-doce e outras</p>
-</div>
-<div style="background: #0B2213; border: 1px solid #1C3D26; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px; min-width: 0">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">Temperos</h3>
-<p class="gex" style="margin: 0; color: #B4C7AF; font-size: 15px">Cebolinha, salsa, hortelã e outros</p>
-</div>
-<div style="background: #0B2213; border: 1px solid #1C3D26; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px; min-width: 0">
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">Pimentas</h3>
-<p class="gex" style="margin: 0; color: #B4C7AF; font-size: 15px">De cheiro, bode, biquinho e outras</p>
-</div>
-</div>
-<a href="https://wa.me/5562999208054?text=Ol%C3%A1!%20Quero%20mandar%20minha%20lista%20de%20pedidos." class="grp-btn" style="align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #B8F36A; color: #04140A; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 14px">
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>
-Mandar minha lista no WhatsApp</a>
 </div>
 </section>
 
@@ -272,7 +308,7 @@ Enviar pelo WhatsApp</button>
 <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
 <div class="ft" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px">
 <div class="ft-marca" style="display: flex; flex-direction: column; gap: 12px; max-width: 360px">
-<img src="img/logo.png" alt="Naturalle Hortifruti" style="height: 84px; width: auto; display: block; align-self: flex-start">
+<img loading="lazy" decoding="async" src="img/logo.webp" alt="Naturalle Hortifruti" style="height: 84px; width: auto; display: block; align-self: flex-start">
 <span>Frutas, verduras e legumes selecionados.</span>
 </div>
 <nav aria-label="Contato" style="display: flex; flex-direction: column; gap: 4px">
@@ -410,6 +446,7 @@ function naturalleInterativo(){
       var linhas = itens ? itens.split('\n').map(function(x){ return x.trim(); }).filter(Boolean).map(esc).join('\n') : vazio('Seus itens aparecem aqui');
       previa.innerHTML = 'Olá! Cotação pelo site.\n\nNome: ' + (nome ? esc(nome) : vazio('Seu nome')) +
         (com ? '\nComércio: ' + esc(com) : '') + '\nPara: ' + esc($('#fQuando').value) + '\n\nItens:\n' + linhas;
+      previa.scrollTop = previa.scrollHeight;
     };
     ['#fNome', '#fCom', '#fItens', '#fQuando'].forEach(function(s){
       $(s).addEventListener('input', atualizar); $(s).addEventListener('change', atualizar);
@@ -485,8 +522,179 @@ function naturalleInterativo(){
     });
   });
 }
+// Cenas de produtos: cada categoria com sua cor, palavra gigante, caixa e peças soltas.
+// As imagens só baixam quando a pessoa chega perto da seção.
+function naturalleCenas(CENAS){
+  var $ = function(i){ return document.getElementById(i); };
+  var cena = $('cena'); if (!cena) return;
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pc = matchMedia('(min-width:960px)').matches;
+  var cel = matchMedia('(max-width:760px)').matches;
+  var atual = -1, timer = null, ocupado = false, visivel = false, iniciado = false;
+  var WA = 'https://wa.me/5562999208054?text=';
+  // No celular as imagens aparecem menores, então usa as versões leves (-p.webp)
+  var src = function(s){ return cel ? s.replace(/\.webp$/, '-p.webp') : s; };
+
+  CENAS.forEach(function(c, i){
+    var b = document.createElement('button'); b.type = 'button';
+    b.setAttribute('aria-label', c.titulo); b.onclick = function(){ ir(i); };
+    $('cnPontos').appendChild(b);
+  });
+
+  function anima(el, kf, ms, atraso){
+    if (calmo) { ms = 1; atraso = 0; }
+    return el.animate(kf, {duration: ms, delay: atraso || 0, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both'}).finished;
+  }
+
+  function montar(c, dir){
+    cena.style.backgroundColor = c.bg; cena.style.setProperty('--palavra', c.cor);
+    // Palavra gigante, letra por letra, no tamanho que cabe na tela
+    var pal = $('cnPalavra');
+    pal.style.fontSize = Math.min(cel ? 120 : 250, cena.clientWidth * 1.3 / c.palavra.length) + 'px';
+    pal.innerHTML = c.palavra.split('').map(function(l){ return '<span>' + l + '</span>'; }).join('');
+    [].forEach.call(pal.children, function(s, k){ anima(s, [{transform:'translateY(60%)', opacity:0}, {transform:'none', opacity:1}], 700, k * 35); });
+    // Caixa caindo com um leve giro
+    var im = document.createElement('img'); im.src = src(c.caixa); im.alt = 'Caixa de ' + c.titulo.toLowerCase(); im.decoding = 'async';
+    im.draggable = false; $('cnCaixa').innerHTML = ''; $('cnCaixa').appendChild(im); interagir(im, true);
+    anima(im, [{transform:'translate(' + (dir * 30) + '%,-25%) rotate(' + (dir * -18) + 'deg) scale(.75)', opacity:0},
+               {transform:'translate(0,3%) rotate(' + (dir * 2) + 'deg) scale(1.02)', opacity:1, offset:.7},
+               {transform:'none', opacity:1}], 950, 80);
+    // Peças soltas
+    var pecas = $('cnPecas'); pecas.innerHTML = '';
+    c.pecas.forEach(function(p, k){
+      var d = document.createElement('div'); d.className = 'peca'; d.dataset.prof = p[4];
+      var x = p[1], y = p[2]; if (!cel && k === 3) { x = '104%'; y = '46%'; } // no PC a 4ª peça vai para a direita, longe das setas
+      d.style.cssText = '--x:' + x + ';--y:' + y + ';--t:' + (cel ? parseInt(p[3]) * 0.55 + 'px' : p[3]) + ';--d:' + p[5] + 's';
+      d.innerHTML = '<i><img src="' + src(p[0]) + '" alt="" draggable="false"></i>'; pecas.appendChild(d);
+      interagir(d);
+      anima(d, [{transform:'scale(0) rotate(-90deg)', opacity:0}, {transform:'none', opacity:1}], 800, 260 + k * 110);
+    });
+    if (!cel) {
+      var cx = $('cnCaixa'), w = cx.offsetWidth;
+      pecas.style.cssText = 'position:absolute;left:' + (cx.offsetLeft - w * 0.15) + 'px;top:' + (cx.offsetTop - w * 0.1) + 'px;width:' + (w * 1.3) + 'px;height:' + (w * 1.2) + 'px;z-index:2';
+    }
+    // Texto e botão
+    var msg = encodeURIComponent('Olá! Quero pedir ' + c.titulo.toLowerCase() + '. Segue minha lista:');
+    $('cnTexto').innerHTML = '<span class="num">0' + (atual + 1) + ' / 0' + CENAS.length + '</span><h3>' + c.titulo + '</h3><p>' + c.texto +
+      '</p><a class="btn" href="' + WA + msg + '"' + (pc ? ' target="_blank" rel="noopener"' : '') + '>Pedir ' + c.titulo.toLowerCase() + ' no WhatsApp</a>';
+    [].forEach.call($('cnTexto').children, function(e, k){ anima(e, [{transform:'translateY(18px)', opacity:0}, {transform:'none', opacity:1}], 600, 200 + k * 80); });
+    [].forEach.call($('cnPontos').children, function(b, k){ b.classList.toggle('on', k === atual); b.setAttribute('aria-current', k === atual ? 'true' : 'false'); });
+  }
+
+
+  // Peças interativas: no PC dá para arrastar e jogar (volta para o lugar como um elástico);
+  // no celular, um toque faz a peça dar um pulinho.
+  var arrastando = false;
+  function interagir(d, caixa){
+    var img = caixa ? d : d.querySelector('img');
+    var camada = caixa ? $('cnCaixa') : $('cnPecas'); // quem sobe por cima do texto enquanto arrasta
+    var giro = caixa ? 0.5 : 1.6, forca = caixa ? 0.012 : 0.018;
+    if (!pc) {
+      d.addEventListener('click', function(){
+        if (calmo) return;
+        var k = caixa ? .4 : 1;
+        (caixa ? img.parentNode : img).animate([{transform:'none'}, {transform:'translateY(' + (-22 * k) + 'px) rotate(' + (16 * k) + 'deg) scale(' + (1 + .12 * k) + ')', offset:.4}, {transform:'translateY(' + (4 * k) + 'px) rotate(' + (-4 * k) + 'deg) scale(' + (1 - .03 * k) + ')', offset:.75}, {transform:'none'}], {duration:550, easing:'ease-out'});
+      });
+      return;
+    }
+    var x = 0, y = 0, vx = 0, vy = 0, segurando = false, anim = null, ult = null, ox = 0, oy = 0;
+    function aplicar(){
+      d.style.translate = x + 'px ' + y + 'px';
+      d.style.rotate = Math.max(-35, Math.min(35, vx * giro)) + 'deg';
+    }
+    function mola(){
+      // Mola amortecida: puxa a peça de volta para o lugar dela
+      if (segurando) return;
+      vx += -x * forca; vy += -y * forca; vx *= 0.9; vy *= 0.9;
+      // Bate nas bordas da seção e volta
+      var r = cena.getBoundingClientRect(), b = d.getBoundingClientRect();
+      if (b.left < r.left && vx < 0 || b.right > r.right && vx > 0) vx = -vx * 0.6;
+      if (b.top < r.top && vy < 0 || b.bottom > r.bottom && vy > 0) vy = -vy * 0.6;
+      x += vx; y += vy; aplicar();
+      if (Math.abs(x) + Math.abs(y) + Math.abs(vx) + Math.abs(vy) > 0.3) anim = requestAnimationFrame(mola);
+      else { x = y = vx = vy = 0; aplicar(); d.classList.remove('solta'); anim = null; }
+    }
+    d.addEventListener('pointerdown', function(e){
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      e.preventDefault(); d.setPointerCapture(e.pointerId);
+      segurando = arrastando = true; cancelAnimationFrame(anim); clearInterval(timer);
+      ox = e.clientX - x; oy = e.clientY - y; ult = {x: e.clientX, y: e.clientY, t: performance.now()};
+      d.classList.add('pegando', 'solta'); camada.classList.add('arrastando');
+    });
+    d.addEventListener('pointermove', function(e){
+      if (!segurando) return;
+      var t = performance.now(), dt = Math.max(1, t - ult.t) / 16.7;
+      vx = (e.clientX - ult.x) / dt; vy = (e.clientY - ult.y) / dt; ult = {x: e.clientX, y: e.clientY, t: t};
+      x = e.clientX - ox; y = e.clientY - oy; aplicar();
+    });
+    function soltar(){
+      if (!segurando) return;
+      segurando = arrastando = false; d.classList.remove('pegando');
+      if (performance.now() - ult.t > 80) { vx = 0; vy = 0; } // parou antes de soltar: não joga
+      vx = Math.max(-60, Math.min(60, vx)); vy = Math.max(-60, Math.min(60, vy));
+      anim = requestAnimationFrame(mola);
+      setTimeout(function(){ if (!arrastando) camada.classList.remove('arrastando'); }, 900);
+    }
+    d.addEventListener('pointerup', soltar); d.addEventListener('pointercancel', soltar);
+  }
+
+  function ir(i, dir){
+    if (ocupado || i === atual || arrastando) return;
+    dir = dir || (i > atual ? 1 : -1); ocupado = true;
+    var velho = $('cnCaixa').firstChild, saidas = [];
+    if (velho) {
+      saidas.push(anima(velho, [{transform:'none', opacity:1}, {transform:'translate(' + (dir * -45) + '%,10%) rotate(' + (dir * 16) + 'deg) scale(.8)', opacity:0}], 550));
+      [].forEach.call($('cnPecas').children, function(p){ saidas.push(anima(p, [{opacity:1}, {transform:'scale(.2)', opacity:0}], 380)); });
+      [].forEach.call($('cnPalavra').children, function(s, k){ saidas.push(anima(s, [{transform:'none', opacity:1}, {transform:'translateY(-50%)', opacity:0}], 380, k * 20)); });
+      [].forEach.call($('cnTexto').children, function(e){ saidas.push(anima(e, [{opacity:1}, {opacity:0}], 250)); });
+    }
+    atual = i;
+    Promise.all(saidas).then(function(){ montar(CENAS[i], dir); setTimeout(function(){ ocupado = false; }, 700); });
+    reiniciar();
+  }
+  function reiniciar(){
+    clearInterval(timer);
+    if (!calmo && visivel) timer = setInterval(function(){ ir((atual + 1) % CENAS.length, 1); }, 6000);
+  }
+  $('cnProx').onclick = function(){ ir((atual + 1) % CENAS.length, 1); };
+  $('cnAnt').onclick = function(){ ir((atual - 1 + CENAS.length) % CENAS.length, -1); };
+  cena.addEventListener('mouseenter', function(){ clearInterval(timer); });
+  cena.addEventListener('mouseleave', reiniciar);
+
+  // Arrastar para o lado no celular
+  var x0 = null;
+  cena.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive: true});
+  cena.addEventListener('touchend', function(e){
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) (dx < 0 ? $('cnProx') : $('cnAnt')).onclick();
+  });
+
+  // Profundidade com o mouse (só no computador)
+  if (pc && !calmo) {
+    cena.addEventListener('mousemove', function(e){
+      var r = cena.getBoundingClientRect(), mx = (e.clientX - r.left) / r.width - .5, my = (e.clientY - r.top) / r.height - .5;
+      requestAnimationFrame(function(){
+        [].forEach.call($('cnPecas').children, function(p){ var k = +p.dataset.prof * 36; p.firstChild.style.translate = (mx * k) + 'px ' + (my * k) + 'px'; });
+        $('cnCaixa').style.transform = 'translate(' + (mx * -10) + 'px,' + (my * -10) + 'px)';
+        $('cnPalavra').style.translate = (mx * 14) + 'px 0';
+      });
+    });
+  }
+
+  // Só começa quando a seção chega perto; para de trocar quando sai da tela
+  function iniciar(){
+    if (iniciado) return; iniciado = true;
+    CENAS.forEach(function(c){ [c.caixa].concat(c.pecas.map(function(p){ return p[0]; })).forEach(function(s){ var i = new Image(); i.src = src(s); }); });
+    ir(0, 1);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(en){ if (en[0].isIntersecting) iniciar(); }, {rootMargin: '600px 0px'}).observe(cena);
+    new IntersectionObserver(function(en){ visivel = en[0].isIntersecting; if (visivel) reiniciar(); else clearInterval(timer); }, {threshold: 0.3}).observe(cena);
+  } else { visivel = true; iniciar(); }
+}
 naturalleForm();
 naturalleInterativo();
+naturalleCenas([{"palavra": "FRUTAS", "bg": "#3A1F08", "cor": "#FFD49A", "caixa": "img/cenas/caixa-frutas.webp", "titulo": "Frutas", "texto": "Laranja, banana, abacaxi, melão e o que mais tiver de bom na CEASA no dia.", "pecas": [["img/cenas/peca-frutas-1.webp", "4%", "16%", "150px", 1.3, 5], ["img/cenas/peca-frutas-2.webp", "92%", "8%", "120px", 0.8, 7], ["img/cenas/peca-frutas-3.webp", "98%", "78%", "140px", 1.5, 6], ["img/cenas/peca-frutas-4.webp", "2%", "82%", "110px", 0.6, 8]]}, {"palavra": "VERDURAS", "bg": "#0C2C16", "cor": "#BFE6A6", "caixa": "img/cenas/caixa-verduras.webp", "titulo": "Verduras", "texto": "Brócolis, couve-flor, repolho, alface e outras, escolhidas no dia da entrega.", "pecas": [["img/cenas/peca-verduras-1.webp", "4%", "16%", "150px", 1.3, 5], ["img/cenas/peca-verduras-2.webp", "92%", "8%", "120px", 0.8, 7], ["img/cenas/peca-verduras-3.webp", "98%", "78%", "140px", 1.5, 6], ["img/cenas/peca-verduras-4.webp", "2%", "82%", "110px", 0.6, 8]]}, {"palavra": "LEGUMES", "bg": "#33100B", "cor": "#F6B39A", "caixa": "img/cenas/caixa-legumes.webp", "titulo": "Legumes", "texto": "Tomate, abóbora cabotiá, milho verde, chuchu e tudo que tiver na CEASA no dia.", "pecas": [["img/cenas/peca-legumes-1.webp", "4%", "16%", "150px", 1.3, 5], ["img/cenas/peca-legumes-2.webp", "92%", "8%", "120px", 0.8, 7], ["img/cenas/peca-legumes-3.webp", "98%", "78%", "140px", 1.5, 6], ["img/cenas/peca-legumes-4.webp", "2%", "82%", "110px", 0.6, 8]]}, {"palavra": "RAÍZES", "bg": "#2B1E13", "cor": "#E8C9A0", "caixa": "img/cenas/caixa-raizes.webp", "titulo": "Raízes", "texto": "Batata, cebola, mandioca, batata-doce e outras, selecionadas uma por uma.", "pecas": [["img/cenas/peca-raizes-1.webp", "4%", "16%", "150px", 1.3, 5], ["img/cenas/peca-raizes-2.webp", "92%", "8%", "120px", 0.8, 7], ["img/cenas/peca-raizes-3.webp", "98%", "78%", "140px", 1.5, 6], ["img/cenas/peca-raizes-4.webp", "2%", "82%", "110px", 0.6, 8]]}, {"palavra": "TEMPEROS", "bg": "#082824", "cor": "#A9E3D3", "caixa": "img/cenas/caixa-temperos.webp", "titulo": "Temperos", "texto": "Cebolinha, salsa, hortelã, louro e outros, sempre fresquinhos.", "pecas": [["img/cenas/peca-temperos-1.webp", "4%", "16%", "150px", 1.3, 5], ["img/cenas/peca-temperos-2.webp", "92%", "8%", "120px", 0.8, 7], ["img/cenas/peca-temperos-3.webp", "98%", "78%", "140px", 1.5, 6], ["img/cenas/peca-temperos-4.webp", "2%", "82%", "110px", 0.6, 8]]}, {"palavra": "PIMENTAS", "bg": "#2C0811", "cor": "#FFB0A8", "caixa": "img/cenas/caixa-pimentas.webp", "titulo": "Pimentas", "texto": "De cheiro, bode, biquinho, dedo-de-moça e outras.", "pecas": [["img/cenas/peca-pimentas-1.webp", "4%", "16%", "150px", 1.3, 5], ["img/cenas/peca-pimentas-2.webp", "92%", "8%", "120px", 0.8, 7], ["img/cenas/peca-pimentas-3.webp", "98%", "78%", "140px", 1.5, 6], ["img/cenas/peca-pimentas-4.webp", "2%", "82%", "110px", 0.6, 8]]}]);
 naturalleCaixa({"pc": ["img/caixa/pc/000.webp", "img/caixa/pc/001.webp", "img/caixa/pc/002.webp", "img/caixa/pc/003.webp", "img/caixa/pc/004.webp", "img/caixa/pc/005.webp", "img/caixa/pc/006.webp", "img/caixa/pc/007.webp", "img/caixa/pc/008.webp", "img/caixa/pc/009.webp", "img/caixa/pc/010.webp", "img/caixa/pc/011.webp", "img/caixa/pc/012.webp", "img/caixa/pc/013.webp", "img/caixa/pc/014.webp", "img/caixa/pc/015.webp", "img/caixa/pc/016.webp", "img/caixa/pc/017.webp", "img/caixa/pc/018.webp", "img/caixa/pc/019.webp", "img/caixa/pc/020.webp", "img/caixa/pc/021.webp", "img/caixa/pc/022.webp", "img/caixa/pc/023.webp", "img/caixa/pc/024.webp", "img/caixa/pc/025.webp", "img/caixa/pc/026.webp", "img/caixa/pc/027.webp", "img/caixa/pc/028.webp", "img/caixa/pc/029.webp", "img/caixa/pc/030.webp", "img/caixa/pc/031.webp", "img/caixa/pc/032.webp", "img/caixa/pc/033.webp", "img/caixa/pc/034.webp", "img/caixa/pc/035.webp", "img/caixa/pc/036.webp", "img/caixa/pc/037.webp", "img/caixa/pc/038.webp", "img/caixa/pc/039.webp", "img/caixa/pc/040.webp", "img/caixa/pc/041.webp", "img/caixa/pc/042.webp", "img/caixa/pc/043.webp", "img/caixa/pc/044.webp", "img/caixa/pc/045.webp", "img/caixa/pc/046.webp", "img/caixa/pc/047.webp", "img/caixa/pc/048.webp", "img/caixa/pc/049.webp", "img/caixa/pc/050.webp", "img/caixa/pc/051.webp", "img/caixa/pc/052.webp", "img/caixa/pc/053.webp", "img/caixa/pc/054.webp", "img/caixa/pc/055.webp", "img/caixa/pc/056.webp", "img/caixa/pc/057.webp", "img/caixa/pc/058.webp", "img/caixa/pc/059.webp", "img/caixa/pc/060.webp", "img/caixa/pc/061.webp", "img/caixa/pc/062.webp", "img/caixa/pc/063.webp", "img/caixa/pc/064.webp", "img/caixa/pc/065.webp", "img/caixa/pc/066.webp", "img/caixa/pc/067.webp", "img/caixa/pc/068.webp", "img/caixa/pc/069.webp", "img/caixa/pc/070.webp", "img/caixa/pc/071.webp", "img/caixa/pc/072.webp", "img/caixa/pc/073.webp", "img/caixa/pc/074.webp", "img/caixa/pc/075.webp", "img/caixa/pc/076.webp", "img/caixa/pc/077.webp", "img/caixa/pc/078.webp", "img/caixa/pc/079.webp", "img/caixa/pc/080.webp"], "cel": ["img/caixa/cel/000.webp", "img/caixa/cel/001.webp", "img/caixa/cel/002.webp", "img/caixa/cel/003.webp", "img/caixa/cel/004.webp", "img/caixa/cel/005.webp", "img/caixa/cel/006.webp", "img/caixa/cel/007.webp", "img/caixa/cel/008.webp", "img/caixa/cel/009.webp", "img/caixa/cel/010.webp", "img/caixa/cel/011.webp", "img/caixa/cel/012.webp", "img/caixa/cel/013.webp", "img/caixa/cel/014.webp", "img/caixa/cel/015.webp", "img/caixa/cel/016.webp", "img/caixa/cel/017.webp", "img/caixa/cel/018.webp", "img/caixa/cel/019.webp", "img/caixa/cel/020.webp", "img/caixa/cel/021.webp", "img/caixa/cel/022.webp", "img/caixa/cel/023.webp", "img/caixa/cel/024.webp", "img/caixa/cel/025.webp", "img/caixa/cel/026.webp", "img/caixa/cel/027.webp", "img/caixa/cel/028.webp", "img/caixa/cel/029.webp", "img/caixa/cel/030.webp", "img/caixa/cel/031.webp", "img/caixa/cel/032.webp", "img/caixa/cel/033.webp", "img/caixa/cel/034.webp", "img/caixa/cel/035.webp", "img/caixa/cel/036.webp", "img/caixa/cel/037.webp", "img/caixa/cel/038.webp", "img/caixa/cel/039.webp", "img/caixa/cel/040.webp", "img/caixa/cel/041.webp", "img/caixa/cel/042.webp", "img/caixa/cel/043.webp", "img/caixa/cel/044.webp", "img/caixa/cel/045.webp", "img/caixa/cel/046.webp", "img/caixa/cel/047.webp", "img/caixa/cel/048.webp", "img/caixa/cel/049.webp", "img/caixa/cel/050.webp", "img/caixa/cel/051.webp", "img/caixa/cel/052.webp", "img/caixa/cel/053.webp", "img/caixa/cel/054.webp", "img/caixa/cel/055.webp", "img/caixa/cel/056.webp", "img/caixa/cel/057.webp", "img/caixa/cel/058.webp", "img/caixa/cel/059.webp", "img/caixa/cel/060.webp", "img/caixa/cel/061.webp", "img/caixa/cel/062.webp", "img/caixa/cel/063.webp", "img/caixa/cel/064.webp", "img/caixa/cel/065.webp", "img/caixa/cel/066.webp", "img/caixa/cel/067.webp", "img/caixa/cel/068.webp", "img/caixa/cel/069.webp", "img/caixa/cel/070.webp", "img/caixa/cel/071.webp", "img/caixa/cel/072.webp", "img/caixa/cel/073.webp", "img/caixa/cel/074.webp", "img/caixa/cel/075.webp", "img/caixa/cel/076.webp", "img/caixa/cel/077.webp", "img/caixa/cel/078.webp", "img/caixa/cel/079.webp", "img/caixa/cel/080.webp"]});
 </script>
 </body>
