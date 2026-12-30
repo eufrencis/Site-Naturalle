@@ -72,15 +72,16 @@ img{max-width:100%}
 .cena .pontos button{width:28px;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,.3);padding:0;cursor:pointer;transition:background .3s,width .3s}
 .cena .pontos button.on{background:#fff;width:44px}
 @media (max-width:760px){
-.cena{height:auto;min-height:0;padding:28px 0 96px;margin-top:28px}
+.cena{height:auto;min-height:0;padding:22px 0 80px;margin-top:28px}
 .cena .palco{display:flex;flex-direction:column;align-items:center;height:auto}
-.cena .palavra{position:relative;top:auto;transform:none;margin-bottom:-30px;z-index:0}
-.cena .prato{position:relative;left:auto;top:auto;margin:0;width:min(86vw,360px)}
-.cena .pecas{position:absolute;left:50%;top:0;width:min(92vw,380px);height:min(92vw,380px);transform:translateX(-50%);margin-top:70px;z-index:2}
-.cena .texto{position:relative;left:auto;top:auto;transform:none;width:100%;margin-top:34px;gap:10px}
-.cena .texto p{font-size:16px}
-.cena .btn{align-self:stretch;justify-content:center}
-.cena .ctrl{left:24px;right:24px;bottom:28px;justify-content:space-between}
+.cena .palavra{position:relative;top:auto;transform:none;margin-bottom:-26px;z-index:0}
+.cena .prato{position:relative;left:auto;top:auto;margin:0;width:min(64vw,300px)}
+.cena .pecas{position:absolute;z-index:2}
+.cena .texto{position:relative;left:auto;top:auto;transform:none;width:100%;margin-top:14px;gap:8px}
+.cena h3{font-size:28px}
+.cena .texto p{font-size:15px;line-height:1.45}
+.cena .btn{align-self:stretch;justify-content:center;padding:13px 18px;margin-top:4px}
+.cena .ctrl{left:24px;right:24px;bottom:18px;justify-content:space-between}
 }
 @media (min-width:761px) and (max-width:1100px){.cena .peca:nth-child(4){display:none}.cena .texto{width:40%}}
 @media (max-width:760px){.cena{margin-bottom:56px}}
@@ -485,7 +486,10 @@ function naturalleInterativo(){
     if (flut) {
       var passouTopo = hero.getBoundingClientRect().bottom < 0;
       var noContato = contato.getBoundingClientRect().top < vh * 0.85;
-      flut.classList.toggle('on', passouTopo && !noContato);
+      // Some também enquanto a cena de produtos está na tela (ela já tem botão próprio)
+      var cn = document.getElementById('cena'), naCena = false;
+      if (cn) { var rc = cn.getBoundingClientRect(); naCena = rc.top < vh * 0.6 && rc.bottom > vh * 0.4; }
+      flut.classList.toggle('on', passouTopo && !noContato && !naCena);
     }
 
     if (foto && !calmo) {
@@ -564,15 +568,14 @@ function naturalleCenas(CENAS){
     c.pecas.forEach(function(p, k){
       var d = document.createElement('div'); d.className = 'peca'; d.dataset.prof = p[4];
       var x = p[1], y = p[2]; if (!cel && k === 3) { x = '104%'; y = '46%'; } // no PC a 4ª peça vai para a direita, longe das setas
-      d.style.cssText = '--x:' + x + ';--y:' + y + ';--t:' + (cel ? parseInt(p[3]) * 0.55 + 'px' : p[3]) + ';--d:' + p[5] + 's';
+      d.style.cssText = '--x:' + x + ';--y:' + y + ';--t:' + (cel ? parseInt(p[3]) * 0.48 + 'px' : p[3]) + ';--d:' + p[5] + 's';
       d.innerHTML = '<i><img src="' + src(p[0]) + '" alt="" draggable="false"></i>'; pecas.appendChild(d);
       interagir(d);
       anima(d, [{transform:'scale(0) rotate(-90deg)', opacity:0}, {transform:'none', opacity:1}], 800, 260 + k * 110);
     });
-    if (!cel) {
-      var cx = $('cnCaixa'), w = cx.offsetWidth;
-      pecas.style.cssText = 'position:absolute;left:' + (cx.offsetLeft - w * 0.15) + 'px;top:' + (cx.offsetTop - w * 0.1) + 'px;width:' + (w * 1.3) + 'px;height:' + (w * 1.2) + 'px;z-index:2';
-    }
+    // Área das peças em volta da caixa (no celular, mais justa para nada sair da tela)
+    var cx = $('cnCaixa'), w = cx.offsetWidth, f = cel ? 0.12 : 0.15;
+    pecas.style.cssText = 'position:absolute;left:' + (cx.offsetLeft - w * f) + 'px;top:' + (cx.offsetTop - w * 0.1) + 'px;width:' + (w * (1 + 2 * f)) + 'px;height:' + (w * 1.2) + 'px;z-index:2';
     // Texto e botão
     var msg = encodeURIComponent('Olá! Quero pedir ' + c.titulo.toLowerCase() + '. Segue minha lista:');
     $('cnTexto').innerHTML = '<span class="num">0' + (atual + 1) + ' / 0' + CENAS.length + '</span><h3>' + c.titulo + '</h3><p>' + c.texto +
