@@ -78,6 +78,13 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
 @keyframes sobe{to{transform:translateY(-40px);opacity:0}}
 
 .modo{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+/* Seletor de nível (vale para o jogo livre) */
+.niveis{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:4px}
+.niveis>span{font-size:14px;color:#B4C7AF}
+.niveis>div{display:inline-flex;border:1px solid #2C5537;border-radius:12px;padding:3px;gap:3px;background:#0B2213}
+.niveis button{border:0;background:transparent;color:#C5D6C0;font:600 14px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:9px;cursor:pointer;min-width:78px}
+.niveis button[aria-checked="true"]{background:#B8F36A;color:#04140A}
+.niveis button:focus-visible{outline:2px solid #B8F36A;outline-offset:2px}
 .medalha{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font:700 14px Inter,system-ui,sans-serif;letter-spacing:.06em;color:#04140A;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.4)}
 .medalha.bronze{background:radial-gradient(circle at 35% 30%,#F0C08A,#A8652C)}
 .medalha.prata{background:radial-gradient(circle at 35% 30%,#FFFFFF,#9FA9AE)}
@@ -113,16 +120,42 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
   .topo{padding:12px 16px}.topo img{height:34px}
 }
 @media (prefers-reduced-motion:reduce){.mesa .cx.pula{animation:none}}
+/* Marca na página */
+.topo-bts{display:flex;gap:10px;align-items:center}
+.topo a.pedir{font-size:15px;font-weight:600;color:#04140A;background:#B8F36A;text-decoration:none;border-radius:12px;padding:11px 16px;white-space:nowrap}
+.topo a.pedir:hover{background:#CBF78F}
+.marca-agua{position:absolute;left:50%;top:50%;width:min(56%,420px);transform:translate(-50%,-10%);opacity:.07;pointer-events:none}
+.tela .logo-fim{height:34px;width:auto;display:block;margin:0 auto 4px;opacity:.95}
+.tela .medalha{flex:none}
+@media (max-width:700px){.tela{gap:10px}.tela .logo-fim{height:26px}.tela .medalha{width:72px;height:72px;font-size:12px}.tela .frase-fim{font-size:13px}}
+.tela .frase-fim{font-size:14px;color:#B8F36A;margin:0}
+.quem{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;border:1px solid #1C3D26;border-radius:28px;padding:32px 36px;background:radial-gradient(120% 160% at 0% 0%,#0F2E1A 0%,#071B0E 60%)}
+.quem h2{margin:0 0 10px;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:clamp(26px,3.6vw,36px);line-height:1.1}
+.quem p{margin:0;color:#C5D6C0;font-size:17px;line-height:1.55;max-width:600px}
+.quem .bts{display:flex;gap:10px;flex-wrap:wrap}
+.rodape{border-top:1px solid #14301D;padding:44px 24px 28px;color:#B4C7AF;font-size:15px}
+.rodape-in{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.rodape img{height:72px;width:auto;display:block;margin-bottom:10px}
+.rodape nav{display:flex;flex-direction:column;gap:4px}
+.rodape nav a{color:#EAF2E6;text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.rodape nav a:hover{color:#fff}
+.rodape .copy{max-width:1160px;margin:24px auto 0;border-top:1px solid #14301D;padding-top:18px;font-size:13px;color:#8FAA8A}
+@media (max-width:700px){
+  .topo-bts{gap:8px}.topo a.volta{font-size:13px;padding:9px 10px}.topo a.pedir{font-size:13px;padding:10px 12px}
+  .quem{grid-template-columns:1fr;padding:26px 22px;text-align:center}.quem p{margin:0 auto;font-size:16px}.quem .bts{justify-content:center}.quem .bts .btn{flex:1 1 100%}
+  .rodape-in{flex-direction:column;text-align:center}.rodape img{margin:0 auto 10px}.rodape nav{align-items:center}.rodape .copy{text-align:center}
+}
+@media (max-width:380px){.topo img{height:28px}.topo a.volta{display:none}}
 </style>
 </head>
 <body>
 <header class="topo">
-  <img src="/img/logo-compacta.webp" alt="Naturalle Hortifruti">
-  <a class="volta" href="/">Voltar para o site</a>
+  <a href="https://naturallehortifruti.com.br/" aria-label="Ir para o site da Naturalle"><img src="/img/logo-compacta.webp" alt="Naturalle Hortifruti"></a>
+  <div class="topo-bts"><a class="volta" href="/">Voltar para o site</a><a class="pedir" href="https://wa.me/5562999208054?text=Ol%C3%A1!%20Vim%20pelos%20jogos%20do%20site%20e%20quero%20uma%20cota%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir cotação</a></div>
 </header>
 <main>
   <h1 class="tit">Jogue com a Naturalle</h1>
-  <p class="sub">Dois joguinhos rápidos com os nossos produtos. Quando terminar, é só pedir o de verdade.</p>
+  <p class="sub">Hortifrúti da CEASA-GO, em Goiânia. Jogue com os nossos produtos, desafie os amigos e, quando quiser, peça o de verdade pelo WhatsApp.</p>
   <div class="abas" role="tablist">
     <button role="tab" aria-selected="true" aria-controls="pn1" id="ab1">Enche a Caixa</button>
     <button role="tab" aria-selected="false" aria-controls="pn2" id="ab2">Confere o Pedido</button>
@@ -132,6 +165,7 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
 
     <div class="quadra" id="quadra" style="margin-top:18px">
       <canvas id="cv"></canvas>
+      <img class="marca-agua" src="/img/logo.webp" alt="">
       <div class="hud"><span>Pontos: <b id="hPts">0</b></span><span class="mult" id="hMult">x1</span><span>Tempo: <b id="hTempo">30</b>s</span><button class="pausa" id="hPausa" type="button" aria-label="Pausar" hidden>II</button></div>
       <div class="fase" id="fase"></div>
       <div class="tela" id="tIni">
@@ -142,6 +176,7 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
           <li>Fuja dos estragados: tiram 3 pontos e zeram a sequência.</li>
         </ul>
         <p class="rec" id="recIni"></p>
+        <div class="niveis" id="jNiveis"><span>Nível do jogo livre</span><div role="radiogroup" aria-label="Nível do jogo livre"><button type="button" role="radio" data-n="0">Fácil</button><button type="button" role="radio" data-n="1">Médio</button><button type="button" role="radio" data-n="2">Difícil</button></div></div>
         <div class="bts modo"><button class="btn" id="jDesafio" type="button">Desafio de hoje</button><button class="btn sec" id="jLivre" type="button">Jogo livre</button></div>
       </div>
       <div class="tela" id="hTelaPausa" hidden>
@@ -149,10 +184,12 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
         <div class="bts"><button class="btn" id="hContinuar" type="button">Continuar</button><button class="btn sec" id="hSair" type="button">Sair do jogo</button></div>
       </div>
       <div class="tela" id="tFim" hidden>
+        <img class="logo-fim" src="/img/logo-compacta.webp" alt="Naturalle">
         <div class="medalha" id="medalha" hidden></div>
         <h3 id="fimTit"></h3>
         <p id="fimFalta"></p>
         <p class="rec" id="recFim"></p>
+        <p class="frase-fim">Na Naturalle a caixa chega cheia de verdade.</p>
         <div class="bts"><button class="btn" id="compartilhar" type="button" hidden>Desafiar alguém</button><a class="btn sec" id="fimPedir" href="#" target="_blank" rel="noopener">Fazer meu pedido</a></div>
         <div class="bts"><button class="btn sec" id="denovo" type="button">Jogar de novo</button></div>
       </div>
@@ -163,6 +200,7 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
     <div class="cab"><div><h2>Confere o Pedido</h2><p>Os produtos passam na esteira. Toque só no que está no pedido do cliente. São 40 segundos.</p></div></div>
     <div class="quadra" id="cQuadra" style="margin-top:18px">
       <canvas id="cCv"></canvas>
+      <img class="marca-agua" src="/img/logo.webp" alt="">
       <div class="hud"><span>Pontos: <b id="cPts">0</b></span><span class="mult" id="cNum">Pedido 1</span><span>Tempo: <b id="cTempo">40</b>s</span><button class="pausa" id="cPausa" type="button" aria-label="Pausar" hidden>II</button></div>
       <div class="ticket" id="cTicket" aria-live="polite"></div>
       <div class="fase" id="cAviso"></div>
@@ -174,6 +212,7 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
           <li>Produto fora do pedido tira 2. Estragado tira 3.</li>
         </ul>
         <p class="rec" id="cRecIni"></p>
+        <div class="niveis" id="cNiveis"><span>Nível do jogo livre</span><div role="radiogroup" aria-label="Nível do jogo livre"><button type="button" role="radio" data-n="0">Fácil</button><button type="button" role="radio" data-n="1">Médio</button><button type="button" role="radio" data-n="2">Difícil</button></div></div>
         <div class="bts modo"><button class="btn" id="cDesafio" type="button">Desafio de hoje</button><button class="btn sec" id="cLivre" type="button">Jogo livre</button></div>
       </div>
       <div class="tela" id="cTelaPausa" hidden>
@@ -181,16 +220,35 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
         <div class="bts"><button class="btn" id="cContinuar" type="button">Continuar</button><button class="btn sec" id="cSair" type="button">Sair do jogo</button></div>
       </div>
       <div class="tela" id="cFim" hidden>
+        <img class="logo-fim" src="/img/logo-compacta.webp" alt="Naturalle">
         <div class="medalha" id="cMedalha" hidden></div>
         <h3 id="cFimTit"></h3>
         <p id="cFimFalta"></p>
         <p class="rec" id="cRecFim"></p>
+        <p class="frase-fim">Na Naturalle todo pedido é conferido assim, item por item.</p>
         <div class="bts"><button class="btn" id="cCompartilhar" type="button" hidden>Desafiar alguém</button><a class="btn sec" id="cPedir" href="#" target="_blank" rel="noopener">Fazer meu pedido</a></div>
         <div class="bts"><button class="btn sec" id="cDenovo" type="button">Jogar de novo</button></div>
       </div>
     </div>
   </section>
+  <section class="quem" aria-labelledby="quemTit">
+    <div>
+      <h2 id="quemTit">Quem é a Naturalle</h2>
+      <p>Frutas, verduras e legumes selecionados na CEASA-GO, em Goiânia. Você manda a sua lista pelo WhatsApp e recebe tudo separado e conferido.</p>
+    </div>
+    <div class="bts"><a class="btn" href="https://wa.me/5562999208054?text=Ol%C3%A1!%20Vim%20pelos%20jogos%20do%20site%20e%20quero%20uma%20cota%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir pelo WhatsApp</a><a class="btn sec" href="https://naturallehortifruti.com.br/">Ver o site</a></div>
+  </section>
 </main>
+<footer class="rodape">
+  <div class="rodape-in">
+    <div><img src="/img/logo.webp" alt="Naturalle Hortifruti" loading="lazy"><span>Frutas, verduras e legumes selecionados.</span></div>
+    <nav aria-label="Contato">
+      <a href="https://instagram.com/naturallehortifrut" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg>@naturallehortifrut</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=CEASA%20Goi%C3%A2nia%2C%20BR-153%20KM%205%2C5%2C%20Jardim%20Guanabara%2C%20Goi%C3%A2nia%20-%20GO" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>CEASA-GO, Goiânia</a>
+    </nav>
+  </div>
+  <div class="copy">© 2026 Naturalle Hortifruti</div>
+</footer>
 
 <script>
 // Imagens dos produtos (as mesmas das cenas do site)
@@ -221,6 +279,19 @@ function compartilhar(txt){
   var w = window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); if (w) w.opener = null;
 }
 function link(msg){ return WA + encodeURIComponent(msg); }
+// Níveis do jogo livre. O desafio de hoje é sempre no Médio, para todo mundo competir igual.
+var NIVEIS = ['Fácil', 'Médio', 'Difícil'];
+function seletorNivel(id, chave, aoMudar){
+  var caixa = document.getElementById(id), bts = caixa.querySelectorAll('button'), atual = ler(chave + '-nivel') - 1; // guardado como 1, 2 ou 3
+  if (atual !== 0 && atual !== 2) atual = 1;
+  function marcar(n){ atual = n; bts.forEach(function(b){ b.setAttribute('aria-checked', String(+b.dataset.n === n)); b.tabIndex = +b.dataset.n === n ? 0 : -1; }); }
+  bts.forEach(function(b){ b.onclick = function(){ marcar(+b.dataset.n); gravar(chave + '-nivel', atual + 1); if (aoMudar) aoMudar(); }; });
+  caixa.addEventListener('keydown', function(e){ var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); var n = (atual + d + 3) % 3; bts[n].click(); bts[n].focus(); });
+  marcar(atual);
+  return function(){ return atual; };
+}
+// Recorde do jogo livre separado por nível (o Médio usa a chave antiga)
+function chaveNivel(base, n){ return n === 1 ? base : base + '-' + n; }
 function prepararLink(a){ if (!matchMedia('(min-width:960px)').matches) a.removeAttribute('target'); }
 
 function estragar(im){
@@ -277,9 +348,12 @@ function estragar(im){
 
   // Recordes guardados no navegador (se não der, o jogo funciona igual)
   var K_LIVRE = 'naturalle-pegue-recorde', K_DIA = 'naturalle-pegue-dia-' + hoje();
+  // Fácil: cai devagar, quase sem estragado, caixa maior. Difícil: o contrário.
+  var AJUSTE = [{vel: 0.75, intervalo: 1.25, podre: 0.35, caixa: 1.18}, {vel: 1, intervalo: 1, podre: 1, caixa: 1}, {vel: 1.25, intervalo: 0.8, podre: 1.6, caixa: 0.86}];
+  var nivelEscolhido = seletorNivel('jNiveis', 'naturalle-pegue', function(){ mostrarRecordes(); }), nv = 1;
   function mostrarRecordes(){
-    var a = ler(K_DIA), b = ler(K_LIVRE), t = [];
-    if (a) t.push('Hoje no desafio: ' + a); if (b) t.push('Recorde no jogo livre: ' + b);
+    var n = nivelEscolhido(), a = ler(K_DIA), b = ler(chaveNivel(K_LIVRE, n)), t = [];
+    if (a) t.push('Hoje no desafio: ' + a); if (b) t.push('Recorde no ' + NIVEIS[n] + ': ' + b);
     $('recIni').textContent = t.join('  |  ');
   }
   mostrarRecordes();
@@ -292,7 +366,7 @@ function estragar(im){
   function medir(){
     var r = quadra.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
     W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    caixa.w = Math.min(190, Math.max(120, W * 0.24)); caixa.h = caixa.w * 0.9;
+    caixa.w = Math.min(190, Math.max(120, W * 0.24)) * AJUSTE[nv].caixa; caixa.h = caixa.w * 0.9;
     if (!caixa.x) caixa.x = caixa.alvo = W / 2;
     desenhar(performance.now());
   }
@@ -331,6 +405,7 @@ function estragar(im){
   function jogar(m){
     $('hPausa').hidden = false; $('hTelaPausa').hidden = true;
     modo = m; rnd = m === 'desafio' ? gerador(hoje()) : Math.random;
+    nv = m === 'desafio' ? 1 : nivelEscolhido(); medir();
     $('tIni').hidden = true; $('tFim').hidden = true; quadra.classList.add('jogando');
     estado = 'jogando'; pts = 0; seq = 0; mult = 1; itens = []; faiscas = []; textos = []; faseAtual = -1;
     inicio = ultimo = performance.now(); proxQueda = 0;
@@ -360,9 +435,9 @@ function estragar(im){
     if (passou * 1000 >= proxQueda && resta > 0.6) {
       var cats = FASES[fi].cats, lista = porCat[cats[Math.floor(rnd() * cats.length)]];
       var im = lista[Math.floor(rnd() * lista.length)], tam = Math.min(74, Math.max(48, W * 0.085));
-      var sorte = rnd(), dourado = sorte < 0.05, podre = !dourado && sorte < 0.05 + (0.06 + passou * 0.003);
-      itens.push({im: im, podre: podre && !!im.podre, dourado: dourado, xr: rnd(), y: -tam, v: (160 + rnd() * 80) * nivel, r: rnd() * 6, vr: (rnd() - .5) * 3, tam: tam});
-      proxQueda = passou * 1000 + Math.max(260, 900 / nivel) * (0.7 + rnd() * 0.6);
+      var sorte = rnd(), dourado = sorte < 0.05, podre = !dourado && sorte < 0.05 + (0.06 + passou * 0.003) * AJUSTE[nv].podre;
+      itens.push({im: im, podre: podre && !!im.podre, dourado: dourado, xr: rnd(), y: -tam, v: (160 + rnd() * 80) * nivel * AJUSTE[nv].vel, r: rnd() * 6, vr: (rnd() - .5) * 3, tam: tam});
+      proxQueda = passou * 1000 + Math.max(260, 900 / nivel) * AJUSTE[nv].intervalo * (0.7 + rnd() * 0.6);
     }
 
     if (teclas.ArrowLeft) caixa.alvo -= 520 * dt; if (teclas.ArrowRight) caixa.alvo += 520 * dt;
@@ -405,21 +480,21 @@ function estragar(im){
 
   function fim(){
     estado = 'fim'; quadra.classList.remove('jogando'); $('hPausa').hidden = true;
-    var chave = modo === 'desafio' ? K_DIA : K_LIVRE, rec = ler(chave), novo = pts > rec; if (novo) gravar(chave, pts);
+    var chave = modo === 'desafio' ? K_DIA : chaveNivel(K_LIVRE, nv), rec = ler(chave), novo = pts > rec; if (novo) gravar(chave, pts);
     var med = null; for (var i = 0; i < MEDALHAS.length; i++) if (pts >= MEDALHAS[i][0]) { med = MEDALHAS[i]; break; }
     var el = $('medalha'); el.hidden = !med; if (med) { el.className = 'medalha ' + med[1]; el.textContent = med[2].toUpperCase(); }
     $('fimTit').textContent = pts === 0 ? 'Não pegou nenhum, tenta de novo!' : 'Você fez ' + pts + (pts === 1 ? ' ponto!' : ' pontos!');
     // Quanto falta para a próxima medalha
     var prox = null; for (var j = MEDALHAS.length - 1; j >= 0; j--) if (pts < MEDALHAS[j][0]) { prox = MEDALHAS[j]; break; }
     $('fimFalta').textContent = prox ? 'Faltaram ' + (prox[0] - pts) + (prox[0] - pts === 1 ? ' ponto' : ' pontos') + ' para a medalha de ' + prox[2].toLowerCase() + '.' : 'Medalha de ouro! Agora deixa a gente encher a sua caixa de verdade.';
-    $('recFim').textContent = novo && rec ? 'Novo recorde! O anterior era ' + rec + '.' : (novo ? '' : 'Seu recorde' + (modo === 'desafio' ? ' hoje' : '') + ': ' + rec);
-    $('compartilhar').hidden = modo !== 'desafio';
+    $('recFim').textContent = novo && rec ? 'Novo recorde! O anterior era ' + rec + '.' : (novo ? '' : 'Seu recorde' + (modo === 'desafio' ? ' hoje' : ' no ' + NIVEIS[nv]) + ': ' + rec);
+    $('compartilhar').hidden = pts === 0;
     var a = $('fimPedir'); a.href = link('Olá! Fiz ' + pts + ' pontos no Enche a Caixa do site. Agora quero fazer um pedido:'); prepararLink(a);
     $('tFim').hidden = false;
   }
 
   // Compartilhar o desafio do dia (no celular usa o compartilhar do sistema; senão, WhatsApp)
-  $('compartilhar').onclick = function(){ compartilhar('Fiz ' + pts + ' pontos no desafio de hoje do Enche a Caixa da Naturalle. Duvido você passar: ' + LINK_JOGO); };
+  $('compartilhar').onclick = function(){ compartilhar('Fiz ' + pts + ' pontos ' + (modo === 'desafio' ? 'no desafio de hoje' : 'no nível ' + NIVEIS[nv]) + ' do Enche a Caixa da Naturalle. Duvido você passar: ' + LINK_JOGO); };
 
   function desenhar(t){
     ctx.save(); ctx.clearRect(0, 0, W, H);
@@ -479,9 +554,12 @@ function estragar(im){
   }); });
   var MEDALHAS = [[50, 'ouro', 'Ouro'], [30, 'prata', 'Prata'], [15, 'bronze', 'Bronze']];
   var K_LIVRE = 'naturalle-confere-recorde', K_DIA = 'naturalle-confere-dia-' + hoje();
+  // vel: rapidez da esteira; espaco: distância entre produtos; certos: chance de vir algo do pedido
+  var AJUSTE = [{vel: 0.8, espaco: 1.0, certos: 0.8, podre: 0.03, extra: 0}, {vel: 1, espaco: 1.05, certos: 0.65, podre: 0.07, extra: 0}, {vel: 1.3, espaco: 0.95, certos: 0.5, podre: 0.11, extra: 1}];
+  var nivelEscolhido = seletorNivel('cNiveis', 'naturalle-confere', function(){ mostrarRecordes(); }), nv = 1;
   function mostrarRecordes(){
-    var a = ler(K_DIA), b = ler(K_LIVRE), t = [];
-    if (a) t.push('Hoje no desafio: ' + a); if (b) t.push('Recorde no jogo livre: ' + b);
+    var n = nivelEscolhido(), a = ler(K_DIA), b = ler(chaveNivel(K_LIVRE, n)), t = [];
+    if (a) t.push('Hoje no desafio: ' + a); if (b) t.push('Recorde no ' + NIVEIS[n] + ': ' + b);
     $('cRecIni').textContent = t.join('  |  ');
   }
   mostrarRecordes();
@@ -503,7 +581,7 @@ function estragar(im){
   // Monta um pedido novo; cada pedido vem um pouco maior
   function novoPedido(){
     numPedido++; $('cNum').textContent = 'Pedido ' + numPedido;
-    var tipos = Math.min(4, 1 + Math.ceil(numPedido / 2)), usados = {};
+    var tipos = Math.min(4, 1 + Math.ceil(numPedido / 2) + AJUSTE[nv].extra), usados = {};
     pedido = [];
     while (pedido.length < tipos) {
       var p = PRODUTOS[Math.floor(rnd() * PRODUTOS.length)];
@@ -571,6 +649,7 @@ function estragar(im){
   function jogar(m){
     $('cPausa').hidden = false; $('cTelaPausa').hidden = true;
     modo = m; rnd = m === 'desafio' ? gerador(hoje() * 7 + 3) : Math.random;
+    nv = m === 'desafio' ? 1 : nivelEscolhido();
     $('cIni').hidden = true; $('cFim').hidden = true; $('cTicket').hidden = false;
     estado = 'jogando'; pts = 0; numPedido = 0; itens = []; voando = []; textos = []; tremer = 0;
     $('cPts').textContent = '0'; $('cTempo').textContent = TEMPO;
@@ -584,16 +663,16 @@ function estragar(im){
     var passou = Math.max(0, (t - inicio) / 1000), resta = Math.max(0, TEMPO - passou);
     $('cTempo').textContent = Math.ceil(resta);
     // A esteira acelera com o tempo e a cada pedido
-    var vel = W * (0.16 + passou * 0.004 + numPedido * 0.012), tam = tamanho();
+    var vel = W * (0.2 + passou * 0.004 + numPedido * 0.012) * AJUSTE[nv].vel, tam = tamanho();
     desloc = (desloc + vel * dt) % 40;
     if (passou * 1000 >= proxItem && resta > 0.5) {
-      // Metade das vezes vem algo que o pedido ainda precisa
+      // Na maioria das vezes vem algo que o pedido ainda precisa (depende do nível)
       var faltando = pedido.filter(function(l){ return l.tem < l.quer; }), p;
-      if (faltando.length && rnd() < 0.5) p = faltando[Math.floor(rnd() * faltando.length)].p;
+      if (faltando.length && rnd() < AJUSTE[nv].certos) p = faltando[Math.floor(rnd() * faltando.length)].p;
       else p = PRODUTOS[Math.floor(rnd() * PRODUTOS.length)];
-      var podre = !!p.im.podre && rnd() < 0.07;
+      var podre = !!p.im.podre && rnd() < AJUSTE[nv].podre;
       itens.push({p: p, podre: podre, x: W + tam, y: yEsteira() - tam * 0.35, tam: tam, bal: rnd() * 6});
-      proxItem = passou * 1000 + (tam * 1.35 / vel) * 1000 * (1 + rnd() * 0.8);
+      proxItem = passou * 1000 + (tam * AJUSTE[nv].espaco / vel) * 1000 * (1 + rnd() * 0.5);
     }
     itens.forEach(function(it){ it.x -= vel * dt; it.bal += dt * 3; });
     itens = itens.filter(function(it){ return it.x > -it.tam; });
@@ -608,19 +687,19 @@ function estragar(im){
 
   function fim(){
     estado = 'fim'; $('cTicket').hidden = true; $('cPausa').hidden = true;
-    var chave = modo === 'desafio' ? K_DIA : K_LIVRE, rec = ler(chave), novo = pts > rec; if (novo) gravar(chave, pts);
+    var chave = modo === 'desafio' ? K_DIA : chaveNivel(K_LIVRE, nv), rec = ler(chave), novo = pts > rec; if (novo) gravar(chave, pts);
     var med = null; for (var i = 0; i < MEDALHAS.length; i++) if (pts >= MEDALHAS[i][0]) { med = MEDALHAS[i]; break; }
     var el = $('cMedalha'); el.hidden = !med; if (med) { el.className = 'medalha ' + med[1]; el.textContent = med[2].toUpperCase(); }
     var conf = numPedido - (completo() ? 0 : 1);
     $('cFimTit').textContent = 'Você fez ' + pts + (pts === 1 ? ' ponto' : ' pontos') + ' e conferiu ' + conf + (conf === 1 ? ' pedido!' : ' pedidos!');
     var prox = null; for (var j = MEDALHAS.length - 1; j >= 0; j--) if (pts < MEDALHAS[j][0]) { prox = MEDALHAS[j]; break; }
     $('cFimFalta').textContent = prox ? 'Faltaram ' + (prox[0] - pts) + (prox[0] - pts === 1 ? ' ponto' : ' pontos') + ' para a medalha de ' + prox[2].toLowerCase() + '.' : 'Medalha de ouro! Confere igual a gente.';
-    $('cRecFim').textContent = novo && rec ? 'Novo recorde! O anterior era ' + rec + '.' : (novo ? '' : 'Seu recorde' + (modo === 'desafio' ? ' hoje' : '') + ': ' + rec);
-    $('cCompartilhar').hidden = modo !== 'desafio';
+    $('cRecFim').textContent = novo && rec ? 'Novo recorde! O anterior era ' + rec + '.' : (novo ? '' : 'Seu recorde' + (modo === 'desafio' ? ' hoje' : ' no ' + NIVEIS[nv]) + ': ' + rec);
+    $('cCompartilhar').hidden = pts === 0;
     var a = $('cPedir'); a.href = link('Olá! Conferi ' + conf + ' pedidos no jogo do site. Agora quero fazer o meu:'); prepararLink(a);
     $('cFim').hidden = false;
   }
-  $('cCompartilhar').onclick = function(){ compartilhar('Fiz ' + pts + ' pontos no desafio de hoje do Confere o Pedido da Naturalle. Duvido você passar: ' + LINK_JOGO); };
+  $('cCompartilhar').onclick = function(){ compartilhar('Fiz ' + pts + ' pontos ' + (modo === 'desafio' ? 'no desafio de hoje' : 'no nível ' + NIVEIS[nv]) + ' do Confere o Pedido da Naturalle. Duvido você passar: ' + LINK_JOGO); };
 
   function desenhar(t){
     ctx.save(); ctx.clearRect(0, 0, W, H);
