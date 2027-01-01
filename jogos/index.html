@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Dois joguinhos rápidos com os produtos da Naturalle Hortifruti. Jogue, desafie os amigos e faça seu pedido.">
+<link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:title" content="Jogue com a Naturalle">
+<meta property="og:description" content="Duvido você fazer 60 pontos no Enche a Caixa.">
+<meta property="og:image" content="https://naturallehortifruti.com.br/img/compartilhar.jpg">
+<meta property="og:url" content="https://naturallehortifruti.com.br/jogos/">
+<title>Jogos | Naturalle Hortifruti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#04140A;color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1160px;margin:0 auto;padding:16px 24px;border-bottom:1px solid #14301D}
+.topo img{height:40px;display:block}
+.topo a.volta{font-size:15px;font-weight:500;color:#C5D6C0;text-decoration:none;border:1px solid #2C5537;border-radius:12px;padding:10px 14px}
+.topo a.volta:hover{color:#fff;border-color:#4E8A5B}
+main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
+.tit{font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0 0 10px}
+.sub{margin:0 0 36px;color:#B4C7AF;font-size:18px;max-width:640px}
+.abas{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.abas button{background:#0B2213;border:1px solid #2C5537;color:#C5D6C0;border-radius:999px;padding:11px 18px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.abas button[aria-selected="true"]{background:#B8F36A;border-color:#B8F36A;color:#04140A}
+.painel{background:#071B0E;border:1px solid #1C3D26;border-radius:28px;overflow:hidden}
+.painel[hidden]{display:none}
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 28px 0}
+.cab h2{margin:0 0 4px;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:clamp(24px,3.4vw,32px)}
+.cab p{margin:0;color:#B4C7AF;font-size:15px;max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#B8F36A;color:#04140A;border:0;border-radius:14px;padding:14px 22px;font:600 16px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#C9F88A;transform:translateY(-1px)}
+.btn.sec{background:transparent;color:#B8F36A;border:1px solid #B8F36A}
+.btn.sec:hover{background:#0B2213}
+
+/* Jogo 1: Monte sua caixa */
+.cats{display:flex;gap:6px;flex-wrap:wrap;padding:18px 28px 0}
+.cats button{background:transparent;border:1px solid #2C5537;color:#C5D6C0;border-radius:10px;padding:8px 12px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+.cats button.on{border-color:#B8F36A;color:#fff;background:#0B2213}
+.mesa{position:relative;height:clamp(440px,62vh,580px);margin-top:8px;user-select:none;-webkit-user-select:none;transition:background-color .6s}
+.mesa .cx{position:absolute;left:50%;bottom:6%;width:min(46%,380px);transform:translateX(-50%);pointer-events:none}
+.mesa .cx img{width:100%;display:block;filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
+.mesa .cx.pula{animation:pula .35s ease}
+@keyframes pula{50%{transform:translateX(-50%) scale(1.04) translateY(4px)}}
+.mesa .pc{position:absolute;width:clamp(74px,11vw,120px);aspect-ratio:1;cursor:grab;touch-action:none;transition:transform .2s}
+.mesa .pc img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(0,0,0,.4))}
+.mesa .pc:hover{transform:scale(1.08)}
+.mesa .pc.pega{cursor:grabbing;transform:scale(1.15);z-index:5;transition:none}
+.mesa .pc.dentro{transition:left .45s cubic-bezier(.3,.7,.3,1),top .45s cubic-bezier(.3,.7,.3,1),transform .45s,opacity .45s;opacity:0;transform:scale(.3)}
+.mesa .alvo{position:absolute;left:50%;bottom:6%;width:min(46%,380px);aspect-ratio:1.1;transform:translateX(-50%);border-radius:24px;border:2px dashed rgba(184,243,106,0);transition:border-color .2s;pointer-events:none}
+.mesa .alvo.perto{border-color:rgba(184,243,106,.7)}
+.placar{position:absolute;left:24px;top:16px;font-size:14px;font-weight:600;color:#C5D6C0;background:rgba(4,20,10,.6);border:1px solid #1C3D26;border-radius:999px;padding:8px 14px}
+.dica{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:#8FB39A;pointer-events:none}
+.pronto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:rgba(4,20,10,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s}
+.pronto.on{opacity:1;pointer-events:auto}
+.pronto h3{margin:0;font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:clamp(26px,4vw,36px)}
+.pronto p{margin:0;color:#C5D6C0;max-width:420px}
+.pronto .bts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+
+/* Enche a Caixa e Confere o Pedido */
+.quadra{position:relative;margin-top:0;height:clamp(460px,66vh,600px);background:radial-gradient(70% 60% at 50% 30%,#0F2E19,#061509);user-select:none;-webkit-user-select:none}
+.quadra.jogando{touch-action:none}
+.quadra canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.hud span{font-size:15px;font-weight:600;background:rgba(4,20,10,.65);border:1px solid #1C3D26;border-radius:999px;padding:8px 14px}
+.hud b{color:#B8F36A}
+.tela{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:rgba(4,20,10,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.tela[hidden]{display:none}
+.tela h3{margin:0;font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:clamp(28px,4.4vw,40px);line-height:1.1}
+.tela p{margin:0;color:#C5D6C0;max-width:440px;font-size:16px}
+.tela .rec{font-size:14px;color:#8FB39A}
+.tela .bts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.pts{position:absolute;font:700 20px Inter,system-ui,sans-serif;color:#B8F36A;pointer-events:none;animation:sobe .7s ease-out forwards}
+@keyframes sobe{to{transform:translateY(-40px);opacity:0}}
+
+.modo{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.medalha{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font:700 14px Inter,system-ui,sans-serif;letter-spacing:.06em;color:#04140A;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.4)}
+.medalha.bronze{background:radial-gradient(circle at 35% 30%,#F0C08A,#A8652C)}
+.medalha.prata{background:radial-gradient(circle at 35% 30%,#FFFFFF,#9FA9AE)}
+.medalha.ouro{background:radial-gradient(circle at 35% 30%,#FFF1A8,#D9A520)}
+.medalha[hidden]{display:none}
+.hud .mult{transition:transform .15s}
+.hud .mult.on{color:#04140A;background:#B8F36A;border-color:#B8F36A}
+.fase{position:absolute;left:0;right:0;top:38%;text-align:center;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:clamp(28px,5vw,44px);color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5);pointer-events:none;opacity:0}
+.fase.on{animation:fase 1.6s ease forwards}
+@keyframes fase{0%{opacity:0;transform:scale(.9)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
+.regras{margin:6px 0 0;padding:0;list-style:none;color:#C5D6C0;font-size:15px;line-height:1.6}
+.ticket{position:absolute;left:50%;top:64px;transform:translateX(-50%);width:min(92%,560px);background:#F7F3E8;color:#1B1B1B;border-radius:10px;padding:10px 14px 12px;box-shadow:0 12px 30px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif}
+.ticket[hidden]{display:none}
+.ticket h4{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.06em;color:#5A5A5A;text-transform:uppercase;display:flex;justify-content:space-between}
+.ticket ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px}
+.ticket li{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.ticket li img{width:34px;height:34px;object-fit:contain}
+.ticket li small{font-weight:500;color:#6B6B6B}
+.ticket li.ok{color:#2E7D32;text-decoration:line-through}
+.ticket li.ok small{color:#2E7D32}
+.ticket.pisca{animation:pisca .5s ease}
+@keyframes pisca{30%{box-shadow:0 0 0 4px #B8F36A,0 12px 30px rgba(0,0,0,.35)}}
+.hud{align-items:center}
+.pausa{pointer-events:auto;width:38px;height:38px;flex:none;border-radius:50%;border:1px solid #2C5537;background:rgba(4,20,10,.75);color:#fff;font:700 13px Inter,system-ui,sans-serif;letter-spacing:1px;cursor:pointer}
+.pausa:hover{border-color:#B8F36A}
+.pausa[hidden]{display:none}
+@media (max-width:700px){.hud{left:10px;right:10px;top:10px;gap:6px}.hud span{font-size:13px;padding:6px 10px;white-space:nowrap}.pausa{width:32px;height:32px;font-size:11px}.ticket{top:52px;padding:8px 10px 10px}.ticket li{font-size:13px}.ticket li img{width:28px;height:28px}}
+@media (max-width:700px){
+  main{padding:28px 16px 48px}
+  .cab{padding:20px 18px 0}.cats{padding:14px 18px 0}
+  .mesa .cx,.mesa .alvo{width:min(62%,280px)}
+  .placar{left:12px;top:10px}
+  .topo{padding:12px 16px}.topo img{height:34px}
+}
+@media (prefers-reduced-motion:reduce){.mesa .cx.pula{animation:none}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <img src="/img/logo-compacta.webp" alt="Naturalle Hortifruti">
+  <a class="volta" href="/">Voltar para o site</a>
+</header>
+<main>
+  <h1 class="tit">Jogue com a Naturalle</h1>
+  <p class="sub">Dois joguinhos rápidos com os nossos produtos. Quando terminar, é só pedir o de verdade.</p>
+  <div class="abas" role="tablist">
+    <button role="tab" aria-selected="true" aria-controls="pn1" id="ab1">Enche a Caixa</button>
+    <button role="tab" aria-selected="false" aria-controls="pn2" id="ab2">Confere o Pedido</button>
+  </div>
+  <section class="painel" id="pn1" role="tabpanel" aria-labelledby="ab1">
+    <div class="cab"><div><h2>Enche a Caixa</h2><p>Mexa a caixa e pegue o que cai. Vale o mouse, o dedo ou as setas do teclado. São 30 segundos.</p></div></div>
+
+    <div class="quadra" id="quadra" style="margin-top:18px">
+      <canvas id="cv"></canvas>
+      <div class="hud"><span>Pontos: <b id="hPts">0</b></span><span class="mult" id="hMult">x1</span><span>Tempo: <b id="hTempo">30</b>s</span><button class="pausa" id="hPausa" type="button" aria-label="Pausar" hidden>II</button></div>
+      <div class="fase" id="fase"></div>
+      <div class="tela" id="tIni">
+        <h3>Quantos você consegue pegar?</h3>
+        <ul class="regras">
+          <li>Pegue vários seguidos e os pontos multiplicam: x2, x3.</li>
+          <li>O dourado vale 5 pontos.</li>
+          <li>Fuja dos estragados: tiram 3 pontos e zeram a sequência.</li>
+        </ul>
+        <p class="rec" id="recIni"></p>
+        <div class="bts modo"><button class="btn" id="jDesafio" type="button">Desafio de hoje</button><button class="btn sec" id="jLivre" type="button">Jogo livre</button></div>
+      </div>
+      <div class="tela" id="hTelaPausa" hidden>
+        <h3>Jogo pausado</h3>
+        <div class="bts"><button class="btn" id="hContinuar" type="button">Continuar</button><button class="btn sec" id="hSair" type="button">Sair do jogo</button></div>
+      </div>
+      <div class="tela" id="tFim" hidden>
+        <div class="medalha" id="medalha" hidden></div>
+        <h3 id="fimTit"></h3>
+        <p id="fimFalta"></p>
+        <p class="rec" id="recFim"></p>
+        <div class="bts"><button class="btn" id="compartilhar" type="button" hidden>Desafiar alguém</button><a class="btn sec" id="fimPedir" href="#" target="_blank" rel="noopener">Fazer meu pedido</a></div>
+        <div class="bts"><button class="btn sec" id="denovo" type="button">Jogar de novo</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="painel" id="pn2" role="tabpanel" aria-labelledby="ab2" hidden>
+    <div class="cab"><div><h2>Confere o Pedido</h2><p>Os produtos passam na esteira. Toque só no que está no pedido do cliente. São 40 segundos.</p></div></div>
+    <div class="quadra" id="cQuadra" style="margin-top:18px">
+      <canvas id="cCv"></canvas>
+      <div class="hud"><span>Pontos: <b id="cPts">0</b></span><span class="mult" id="cNum">Pedido 1</span><span>Tempo: <b id="cTempo">40</b>s</span><button class="pausa" id="cPausa" type="button" aria-label="Pausar" hidden>II</button></div>
+      <div class="ticket" id="cTicket" aria-live="polite"></div>
+      <div class="fase" id="cAviso"></div>
+      <div class="tela" id="cIni">
+        <h3>Confira o pedido antes que passe</h3>
+        <ul class="regras">
+          <li>Toque no produto certo para separar: +1.</li>
+          <li>Pedido completo vale +5, e o próximo vem maior.</li>
+          <li>Produto fora do pedido tira 2. Estragado tira 3.</li>
+        </ul>
+        <p class="rec" id="cRecIni"></p>
+        <div class="bts modo"><button class="btn" id="cDesafio" type="button">Desafio de hoje</button><button class="btn sec" id="cLivre" type="button">Jogo livre</button></div>
+      </div>
+      <div class="tela" id="cTelaPausa" hidden>
+        <h3>Jogo pausado</h3>
+        <div class="bts"><button class="btn" id="cContinuar" type="button">Continuar</button><button class="btn sec" id="cSair" type="button">Sair do jogo</button></div>
+      </div>
+      <div class="tela" id="cFim" hidden>
+        <div class="medalha" id="cMedalha" hidden></div>
+        <h3 id="cFimTit"></h3>
+        <p id="cFimFalta"></p>
+        <p class="rec" id="cRecFim"></p>
+        <div class="bts"><button class="btn" id="cCompartilhar" type="button" hidden>Desafiar alguém</button><a class="btn sec" id="cPedir" href="#" target="_blank" rel="noopener">Fazer meu pedido</a></div>
+        <div class="bts"><button class="btn sec" id="cDenovo" type="button">Jogar de novo</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// Imagens dos produtos (as mesmas das cenas do site)
+var CATS = [{"titulo": "Frutas", "bg": "#3A1F08", "caixa": "/img/cenas/caixa-frutas-p.webp", "pecas": ["/img/cenas/peca-frutas-1-p.webp", "/img/cenas/peca-frutas-2-p.webp", "/img/cenas/peca-frutas-3-p.webp", "/img/cenas/peca-frutas-4-p.webp"]}, {"titulo": "Verduras", "bg": "#0C2C16", "caixa": "/img/cenas/caixa-verduras-p.webp", "pecas": ["/img/cenas/peca-verduras-1-p.webp", "/img/cenas/peca-verduras-2-p.webp", "/img/cenas/peca-verduras-3-p.webp", "/img/cenas/peca-verduras-4-p.webp"]}, {"titulo": "Legumes", "bg": "#33100B", "caixa": "/img/cenas/caixa-legumes-p.webp", "pecas": ["/img/cenas/peca-legumes-1-p.webp", "/img/cenas/peca-legumes-2-p.webp", "/img/cenas/peca-legumes-3-p.webp", "/img/cenas/peca-legumes-4-p.webp"]}, {"titulo": "Raízes", "bg": "#2B1E13", "caixa": "/img/cenas/caixa-raizes-p.webp", "pecas": ["/img/cenas/peca-raizes-1-p.webp", "/img/cenas/peca-raizes-2-p.webp", "/img/cenas/peca-raizes-3-p.webp", "/img/cenas/peca-raizes-4-p.webp"]}, {"titulo": "Temperos", "bg": "#082824", "caixa": "/img/cenas/caixa-temperos-p.webp", "pecas": ["/img/cenas/peca-temperos-1-p.webp", "/img/cenas/peca-temperos-2-p.webp", "/img/cenas/peca-temperos-3-p.webp", "/img/cenas/peca-temperos-4-p.webp"]}, {"titulo": "Pimentas", "bg": "#2C0811", "caixa": "/img/cenas/caixa-pimentas-p.webp", "pecas": ["/img/cenas/peca-pimentas-1-p.webp", "/img/cenas/peca-pimentas-2-p.webp", "/img/cenas/peca-pimentas-3-p.webp", "/img/cenas/peca-pimentas-4-p.webp"]}];
+var WA = 'https://wa.me/5562999208054?text=';
+var LINK_JOGO = 'https://naturallehortifruti.com.br/jogos';
+
+// Abas
+(function(){
+  var abas = [document.getElementById('ab1'), document.getElementById('ab2')];
+  abas.forEach(function(b, i){
+    b.onclick = function(){
+      abas.forEach(function(x, j){ x.setAttribute('aria-selected', i === j); document.getElementById('pn' + (j + 1)).hidden = i !== j; });
+      // Trocar de jogo pausa o que estava rolando
+      ['hPausa', 'cPausa'].forEach(function(id){ var b = document.getElementById(id); if (b && !b.hidden) b.click(); });
+      window.dispatchEvent(new Event('resize'));
+    };
+  });
+})();
+
+// Ferramentas comuns aos dois jogos
+function gerador(semente){ var s = semente % 2147483647; if (s <= 0) s += 2147483646; return function(){ s = s * 16807 % 2147483647; return (s - 1) / 2147483646; }; }
+function hoje(){ var d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+function ler(k){ try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } }
+function gravar(k, n){ try { localStorage.setItem(k, n); } catch (e) {} }
+function compartilhar(txt){
+  if (navigator.share) { navigator.share({text: txt}).catch(function(){}); return; }
+  var w = window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); if (w) w.opener = null;
+}
+function link(msg){ return WA + encodeURIComponent(msg); }
+function prepararLink(a){ if (!matchMedia('(min-width:960px)').matches) a.removeAttribute('target'); }
+
+function estragar(im){
+  try {
+    var c = document.createElement('canvas'); c.width = im.width; c.height = im.height; var g = c.getContext('2d');
+    g.drawImage(im, 0, 0); var d = g.getImageData(0, 0, c.width, c.height), p = d.data;
+    for (var i = 0; i < p.length; i += 4) {
+      var l = 0.3 * p[i] + 0.59 * p[i + 1] + 0.11 * p[i + 2];
+      p[i] = 0.35 * p[i] + 0.3 * l + 18; p[i + 1] = 0.25 * p[i + 1] + 0.22 * l + 8; p[i + 2] = 0.12 * p[i + 2] + 0.1 * l;
+    }
+    g.putImageData(d, 0, 0);
+    g.globalCompositeOperation = 'source-atop';
+    for (var k = 0; k < 7; k++) {
+      var x = c.width * (0.2 + Math.random() * 0.6), y = c.height * (0.2 + Math.random() * 0.6), r = c.width * (0.06 + Math.random() * 0.1);
+      var gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(25,18,6,.85)'); gr.addColorStop(1, 'rgba(25,18,6,0)');
+      g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    return c;
+  } catch (e) { return null; }
+}
+
+
+(function(){
+  var quadra = document.getElementById('quadra'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var $ = function(id){ return document.getElementById(id); };
+  var W = 0, H = 0, dpr = 1;
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Fases: a cada 10 segundos mudam os produtos e a cor do fundo
+  var FASES = [
+    {nome: 'Frutas e legumes', cats: ['Frutas', 'Legumes'], cor: [58, 31, 8]},
+    {nome: 'Verduras e raízes', cats: ['Verduras', 'Raízes'], cor: [12, 44, 22]},
+    {nome: 'Temperos e pimentas', cats: ['Temperos', 'Pimentas'], cor: [44, 8, 17]}
+  ];
+  var MEDALHAS = [[60, 'ouro', 'Ouro'], [40, 'prata', 'Prata'], [20, 'bronze', 'Bronze']];
+
+  // Carrega as imagens por categoria, com a versão estragada de cada uma
+  var porCat = {};
+  CATS.forEach(function(c){
+    porCat[c.titulo] = c.pecas.map(function(s){ var im = new Image(); im.onload = function(){ im.podre = estragar(im); im.ouro = dourar(im); }; im.src = s; return im; });
+  });
+  var caixaImg = new Image(); caixaImg.src = CATS[2].caixa;
+  // Cria a versão dourada do produto: pinta só o desenho dele, sem mexer no fundo
+  function dourar(im){
+    try {
+      var c = document.createElement('canvas'); c.width = im.width; c.height = im.height; var g = c.getContext('2d');
+      g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = 'rgba(255,196,40,.38)'; g.fillRect(0, 0, c.width, c.height);
+      return c;
+    } catch (e) { return null; }
+  }
+
+  // Número "aleatório" que pode repetir a mesma sequência (para o desafio do dia ser igual para todos)
+
+  // Recordes guardados no navegador (se não der, o jogo funciona igual)
+  var K_LIVRE = 'naturalle-pegue-recorde', K_DIA = 'naturalle-pegue-dia-' + hoje();
+  function mostrarRecordes(){
+    var a = ler(K_DIA), b = ler(K_LIVRE), t = [];
+    if (a) t.push('Hoje no desafio: ' + a); if (b) t.push('Recorde no jogo livre: ' + b);
+    $('recIni').textContent = t.join('  |  ');
+  }
+  mostrarRecordes();
+
+  var estado = 'parado', modo = 'livre', rnd = Math.random;
+  var pts = 0, seq = 0, mult = 1, inicio = 0, ultimo = 0, proxQueda = 0, faseAtual = -1;
+  var caixa = {x: 0, w: 0, h: 0, alvo: 0, pulo: 0}, tremer = 0;
+  var itens = [], faiscas = [], textos = [], fundo = FASES[0].cor.slice();
+
+  function medir(){
+    var r = quadra.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    caixa.w = Math.min(190, Math.max(120, W * 0.24)); caixa.h = caixa.w * 0.9;
+    if (!caixa.x) caixa.x = caixa.alvo = W / 2;
+    desenhar(performance.now());
+  }
+  window.addEventListener('resize', medir);
+  caixaImg.onload = medir;
+
+  // Controles: a caixa segue o mouse ou o dedo (mesmo fora do quadro); setas do teclado andam
+  window.addEventListener('pointermove', function(e){ if (estado !== 'jogando') return; var r = quadra.getBoundingClientRect(); caixa.alvo = e.clientX - r.left; });
+  quadra.addEventListener('pointerdown', function(e){ var r = quadra.getBoundingClientRect(); caixa.alvo = e.clientX - r.left; });
+  var teclas = {};
+  document.addEventListener('keydown', function(e){ if (estado === 'jogando' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { teclas[e.key] = true; e.preventDefault(); } });
+  document.addEventListener('keyup', function(e){ teclas[e.key] = false; });
+
+  // Pausa: guarda a hora em que parou e, ao continuar, empurra o relógio do jogo para frente
+  var pausaEm = 0;
+  function pausar(){
+    if (estado !== 'jogando') return;
+    estado = 'pausado'; pausaEm = performance.now(); quadra.classList.remove('jogando');
+    $('hPausa').hidden = true; $('hTelaPausa').hidden = false;
+  }
+  function continuar(){
+    if (estado !== 'pausado') return;
+    var agora = performance.now(); inicio += agora - pausaEm; ultimo = agora;
+    estado = 'jogando'; quadra.classList.add('jogando'); $('hTelaPausa').hidden = true; $('hPausa').hidden = false;
+    requestAnimationFrame(quadro);
+  }
+  function sair(){
+    estado = 'parado'; quadra.classList.remove('jogando'); itens = []; faiscas = []; textos = [];
+    $('hTelaPausa').hidden = true; $('hPausa').hidden = true; mostrarRecordes(); $('tIni').hidden = false; desenhar(performance.now());
+  }
+  $('hPausa').onclick = pausar; $('hContinuar').onclick = continuar; $('hSair').onclick = sair;
+  // Se trocar de aba ou minimizar, pausa sozinho
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) pausar(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { if (estado === 'jogando') pausar(); else if (estado === 'pausado') continuar(); } });
+
+  function jogar(m){
+    $('hPausa').hidden = false; $('hTelaPausa').hidden = true;
+    modo = m; rnd = m === 'desafio' ? gerador(hoje()) : Math.random;
+    $('tIni').hidden = true; $('tFim').hidden = true; quadra.classList.add('jogando');
+    estado = 'jogando'; pts = 0; seq = 0; mult = 1; itens = []; faiscas = []; textos = []; faseAtual = -1;
+    inicio = ultimo = performance.now(); proxQueda = 0;
+    atualizarHud(); requestAnimationFrame(quadro);
+  }
+  function atualizarHud(){
+    $('hPts').textContent = pts;
+    var m = $('hMult'); m.textContent = 'x' + mult; m.classList.toggle('on', mult > 1);
+  }
+  function anunciarFase(i){
+    var f = $('fase'); f.textContent = 'Fase ' + (i + 1) + ': ' + FASES[i].nome;
+    f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+  }
+
+  function quadro(t){
+    if (estado !== 'jogando') return;
+    var dt = Math.min(50, t - ultimo) / 1000; ultimo = t;
+    // O primeiro quadro pode chegar com horário um pouco antes do início: não deixa ficar negativo
+    var passou = Math.max(0, (t - inicio) / 1000), resta = Math.max(0, 30 - passou);
+    $('hTempo').textContent = Math.ceil(resta);
+    var fi = Math.min(2, Math.floor(passou / 10));
+    if (fi !== faseAtual) { faseAtual = fi; anunciarFase(fi); }
+    var alvoCor = FASES[fi].cor; fundo = fundo.map(function(v, k){ return v + (alvoCor[k] - v) * Math.min(1, dt * 2); });
+
+    // Nasce um produto novo: mais rápido e mais frequente com o tempo
+    var nivel = 1 + passou / 12;
+    if (passou * 1000 >= proxQueda && resta > 0.6) {
+      var cats = FASES[fi].cats, lista = porCat[cats[Math.floor(rnd() * cats.length)]];
+      var im = lista[Math.floor(rnd() * lista.length)], tam = Math.min(74, Math.max(48, W * 0.085));
+      var sorte = rnd(), dourado = sorte < 0.05, podre = !dourado && sorte < 0.05 + (0.06 + passou * 0.003);
+      itens.push({im: im, podre: podre && !!im.podre, dourado: dourado, xr: rnd(), y: -tam, v: (160 + rnd() * 80) * nivel, r: rnd() * 6, vr: (rnd() - .5) * 3, tam: tam});
+      proxQueda = passou * 1000 + Math.max(260, 900 / nivel) * (0.7 + rnd() * 0.6);
+    }
+
+    if (teclas.ArrowLeft) caixa.alvo -= 520 * dt; if (teclas.ArrowRight) caixa.alvo += 520 * dt;
+    caixa.alvo = Math.max(caixa.w / 2, Math.min(W - caixa.w / 2, caixa.alvo));
+    caixa.x += (caixa.alvo - caixa.x) * Math.min(1, dt * 14);
+    caixa.pulo = Math.max(0, caixa.pulo - dt * 5); tremer = Math.max(0, tremer - dt * 3);
+    var topoCaixa = H - caixa.h - 10;
+
+    for (var i = itens.length - 1; i >= 0; i--) {
+      var it = itens[i]; it.x = it.tam / 2 + it.xr * (W - it.tam); it.y += it.v * dt; it.r += it.vr * dt;
+      if (it.y > topoCaixa + 6 && it.y < topoCaixa + caixa.h * 0.45 && Math.abs(it.x - caixa.x) < caixa.w * 0.46) {
+        itens.splice(i, 1); pegou(it, topoCaixa); continue;
+      }
+      if (it.y > H + it.tam) {
+        itens.splice(i, 1);
+        if (!it.podre && seq > 0) { seq = 0; mult = 1; atualizarHud(); } // deixou um bom cair: zera a sequência
+      }
+    }
+    faiscas.forEach(function(f){ f.vy += 500 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vida -= dt * 1.8; });
+    faiscas = faiscas.filter(function(f){ return f.vida > 0; });
+    textos.forEach(function(x){ x.y -= 40 * dt; x.vida -= dt * 1.3; }); textos = textos.filter(function(x){ return x.vida > 0; });
+    desenhar(t);
+    if (resta <= 0) { fim(); return; }
+    requestAnimationFrame(quadro);
+  }
+
+  function pegou(it, y){
+    if (it.podre) {
+      pts = Math.max(0, pts - 3); seq = 0; mult = 1; tremer = calmo ? 0 : 1;
+      textos.push({txt: '-3 estragado!', x: it.x, y: y, cor: '#F08A7A', vida: 1});
+    } else {
+      seq++; mult = Math.min(3, 1 + Math.floor(seq / 5));
+      var ganho = (it.dourado ? 5 : 1) * mult; pts += ganho; caixa.pulo = 1;
+      textos.push({txt: '+' + ganho, x: it.x, y: y, cor: it.dourado ? '#FFD95A' : '#B8F36A', vida: 1});
+      if (it.dourado) for (var k = 0; k < 16; k++) { var a = Math.random() * Math.PI * 2, v = 80 + Math.random() * 180; faiscas.push({x: it.x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, vida: 1}); }
+      if (seq === 5 || seq === 10) textos.push({txt: 'Sequência! x' + mult, x: W / 2, y: H * 0.32, cor: '#B8F36A', vida: 1.4, grande: true});
+    }
+    atualizarHud();
+  }
+
+  function fim(){
+    estado = 'fim'; quadra.classList.remove('jogando'); $('hPausa').hidden = true;
+    var chave = modo === 'desafio' ? K_DIA : K_LIVRE, rec = ler(chave), novo = pts > rec; if (novo) gravar(chave, pts);
+    var med = null; for (var i = 0; i < MEDALHAS.length; i++) if (pts >= MEDALHAS[i][0]) { med = MEDALHAS[i]; break; }
+    var el = $('medalha'); el.hidden = !med; if (med) { el.className = 'medalha ' + med[1]; el.textContent = med[2].toUpperCase(); }
+    $('fimTit').textContent = pts === 0 ? 'Não pegou nenhum, tenta de novo!' : 'Você fez ' + pts + (pts === 1 ? ' ponto!' : ' pontos!');
+    // Quanto falta para a próxima medalha
+    var prox = null; for (var j = MEDALHAS.length - 1; j >= 0; j--) if (pts < MEDALHAS[j][0]) { prox = MEDALHAS[j]; break; }
+    $('fimFalta').textContent = prox ? 'Faltaram ' + (prox[0] - pts) + (prox[0] - pts === 1 ? ' ponto' : ' pontos') + ' para a medalha de ' + prox[2].toLowerCase() + '.' : 'Medalha de ouro! Agora deixa a gente encher a sua caixa de verdade.';
+    $('recFim').textContent = novo && rec ? 'Novo recorde! O anterior era ' + rec + '.' : (novo ? '' : 'Seu recorde' + (modo === 'desafio' ? ' hoje' : '') + ': ' + rec);
+    $('compartilhar').hidden = modo !== 'desafio';
+    var a = $('fimPedir'); a.href = link('Olá! Fiz ' + pts + ' pontos no Enche a Caixa do site. Agora quero fazer um pedido:'); prepararLink(a);
+    $('tFim').hidden = false;
+  }
+
+  // Compartilhar o desafio do dia (no celular usa o compartilhar do sistema; senão, WhatsApp)
+  $('compartilhar').onclick = function(){ compartilhar('Fiz ' + pts + ' pontos no desafio de hoje do Enche a Caixa da Naturalle. Duvido você passar: ' + LINK_JOGO); };
+
+  function desenhar(t){
+    ctx.save(); ctx.clearRect(0, 0, W, H);
+    // Fundo da fase
+    var g = ctx.createRadialGradient(W / 2, H * 0.3, 10, W / 2, H * 0.3, Math.max(W, H) * 0.8);
+    g.addColorStop(0, 'rgb(' + fundo.map(function(v){ return Math.round(v * 1.35); }).join(',') + ')');
+    g.addColorStop(1, 'rgb(' + fundo.map(function(v){ return Math.round(v * 0.55); }).join(',') + ')');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (tremer > 0) ctx.translate((Math.random() - .5) * 10 * tremer, (Math.random() - .5) * 6 * tremer);
+    itens.forEach(function(it){
+      if (!it.im.width) return;
+      ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(it.r);
+      var k = it.tam / Math.max(it.im.width, it.im.height), w = it.im.width * k, h = it.im.height * k;
+      if (it.dourado) { ctx.shadowColor = 'rgba(255,210,70,.95)'; ctx.shadowBlur = 24 + 8 * Math.sin(t / 120); }
+      ctx.drawImage(it.podre ? it.im.podre : (it.dourado && it.im.ouro ? it.im.ouro : it.im), -w / 2, -h / 2, w, h);
+      ctx.restore();
+    });
+    faiscas.forEach(function(f){ ctx.globalAlpha = Math.max(0, f.vida); ctx.fillStyle = '#FFD95A'; ctx.beginPath(); ctx.arc(f.x, f.y, 3, 0, Math.PI * 2); ctx.fill(); });
+    ctx.globalAlpha = 1;
+    if (caixaImg.complete && caixaImg.width) {
+      var k2 = caixa.w / caixaImg.width, h2 = caixaImg.height * k2, p = caixa.pulo;
+      ctx.save(); ctx.translate(caixa.x, H - 10); ctx.scale(1 + 0.06 * p, 1 - 0.06 * p);
+      ctx.drawImage(caixaImg, -caixa.w / 2, -h2, caixa.w, h2); ctx.restore();
+    }
+    textos.forEach(function(x){
+      ctx.globalAlpha = Math.max(0, Math.min(1, x.vida)); ctx.fillStyle = x.cor; ctx.textAlign = 'center';
+      ctx.font = '700 ' + (x.grande ? 30 : 20) + 'px Inter, system-ui, sans-serif'; ctx.fillText(x.txt, x.x, x.y);
+    });
+    ctx.restore();
+  }
+
+  $('jDesafio').onclick = function(){ jogar('desafio'); };
+  $('jLivre').onclick = function(){ jogar('livre'); };
+  $('denovo').onclick = function(){ mostrarRecordes(); $('tFim').hidden = true; $('tIni').hidden = false; };
+  medir();
+})();
+
+// ===== Confere o Pedido =====
+// Os produtos passam numa esteira; a pessoa toca só no que está no pedido do cliente.
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var quadra = $('cQuadra'), cv = $('cCv'), ctx = cv.getContext('2d');
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NOMES = {
+    'Frutas': ['Laranja', 'Banana', 'Melão', 'Abacaxi'],
+    'Verduras': ['Brócolis', 'Couve-flor', 'Repolho', 'Alface'],
+    'Legumes': ['Tomate', 'Abóbora', 'Milho', 'Chuchu'],
+    'Raízes': ['Batata', 'Cebola', 'Mandioca', 'Batata-doce'],
+    'Temperos': ['Salsa', 'Hortelã', 'Cebolinha', 'Louro'],
+    'Pimentas': ['Pimenta-de-cheiro', 'Pimenta-bode', 'Biquinho', 'Dedo-de-moça']
+  };
+  // Lista de todos os produtos, cada um com nome, imagem e versão estragada
+  var PRODUTOS = [];
+  CATS.forEach(function(c){ c.pecas.forEach(function(src, i){
+    var im = new Image(); im.onload = function(){ im.podre = estragar(im); }; im.src = src;
+    PRODUTOS.push({id: PRODUTOS.length, nome: NOMES[c.titulo][i], src: src, im: im});
+  }); });
+  var MEDALHAS = [[50, 'ouro', 'Ouro'], [30, 'prata', 'Prata'], [15, 'bronze', 'Bronze']];
+  var K_LIVRE = 'naturalle-confere-recorde', K_DIA = 'naturalle-confere-dia-' + hoje();
+  function mostrarRecordes(){
+    var a = ler(K_DIA), b = ler(K_LIVRE), t = [];
+    if (a) t.push('Hoje no desafio: ' + a); if (b) t.push('Recorde no jogo livre: ' + b);
+    $('cRecIni').textContent = t.join('  |  ');
+  }
+  mostrarRecordes();
+
+  var W = 0, H = 0, dpr = 1, TEMPO = 40;
+  var estado = 'parado', modo = 'livre', rnd = Math.random;
+  var pts = 0, inicio = 0, ultimo = 0, proxItem = 0, numPedido = 0, pedido = [], tremer = 0, desloc = 0;
+  var itens = [], voando = [], textos = [];
+
+  function medir(){
+    var r = quadra.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    desenhar(0);
+  }
+  window.addEventListener('resize', medir); medir();
+  function tamanho(){ return Math.min(96, Math.max(62, W * 0.12)); }
+  function yEsteira(){ return H * 0.7; }
+
+  // Monta um pedido novo; cada pedido vem um pouco maior
+  function novoPedido(){
+    numPedido++; $('cNum').textContent = 'Pedido ' + numPedido;
+    var tipos = Math.min(4, 1 + Math.ceil(numPedido / 2)), usados = {};
+    pedido = [];
+    while (pedido.length < tipos) {
+      var p = PRODUTOS[Math.floor(rnd() * PRODUTOS.length)];
+      if (usados[p.id]) continue; usados[p.id] = 1;
+      pedido.push({p: p, quer: 1 + Math.floor(rnd() * Math.min(3, 1 + numPedido / 2)), tem: 0});
+    }
+    mostrarTicket(true);
+  }
+  function mostrarTicket(novo){
+    var t = $('cTicket');
+    t.innerHTML = '<h4><span>Pedido do cliente</span><span>Nº ' + numPedido + '</span></h4><ul>' + pedido.map(function(l){
+      var ok = l.tem >= l.quer;
+      return '<li class="' + (ok ? 'ok' : '') + '"><img alt="" src="' + l.p.src + '">' + l.p.nome + ' <small>' + l.tem + ' de ' + l.quer + '</small></li>';
+    }).join('') + '</ul>';
+    if (novo) { t.classList.remove('pisca'); void t.offsetWidth; t.classList.add('pisca'); }
+  }
+  function falta(id){ for (var i = 0; i < pedido.length; i++) if (pedido[i].p.id === id && pedido[i].tem < pedido[i].quer) return pedido[i]; return null; }
+  function completo(){ return pedido.every(function(l){ return l.tem >= l.quer; }); }
+
+  // Toque na esteira: acha o produto mais perto do dedo
+  quadra.addEventListener('pointerdown', function(e){
+    if (estado !== 'jogando') return;
+    var r = quadra.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, melhor = null, dist = 1e9;
+    itens.forEach(function(it){ var d = Math.hypot(it.x - x, it.y - y); if (d < it.tam * 0.6 && d < dist) { melhor = it; dist = d; } });
+    if (melhor) tocar(melhor);
+  });
+
+  function tocar(it){
+    itens.splice(itens.indexOf(it), 1);
+    var linha = it.podre ? null : falta(it.p.id);
+    if (it.podre) { pts = Math.max(0, pts - 3); tremer = calmo ? 0 : 1; textos.push({txt: '-3 estragado!', x: it.x, y: it.y - 40, cor: '#F08A7A', vida: 1}); }
+    else if (linha) {
+      linha.tem++; pts++; textos.push({txt: '+1', x: it.x, y: it.y - 40, cor: '#B8F36A', vida: 1});
+      // O produto voa até o pedido
+      var tr = $('cTicket').getBoundingClientRect(), qr = quadra.getBoundingClientRect();
+      voando.push({im: it.p.im, x: it.x, y: it.y, tx: tr.left - qr.left + tr.width / 2, ty: tr.top - qr.top + tr.height / 2, k: 0, tam: it.tam});
+      mostrarTicket(false);
+      if (completo()) {
+        pts += 5; textos.push({txt: 'Pedido conferido! +5', x: W / 2, y: H * 0.5, cor: '#B8F36A', vida: 1.5, grande: true});
+        setTimeout(function(){ if (estado === 'jogando') novoPedido(); }, 450);
+      }
+    } else { pts = Math.max(0, pts - 2); tremer = calmo ? 0 : 0.6; textos.push({txt: '-2 fora do pedido', x: it.x, y: it.y - 40, cor: '#F08A7A', vida: 1}); }
+    $('cPts').textContent = pts;
+  }
+
+  var pausaEm = 0;
+  function pausar(){
+    if (estado !== 'jogando') return;
+    estado = 'pausado'; pausaEm = performance.now(); $('cPausa').hidden = true; $('cTelaPausa').hidden = false;
+  }
+  function continuar(){
+    if (estado !== 'pausado') return;
+    var agora = performance.now(); inicio += agora - pausaEm; ultimo = agora;
+    estado = 'jogando'; $('cTelaPausa').hidden = true; $('cPausa').hidden = false;
+    requestAnimationFrame(quadro);
+  }
+  function sair(){
+    estado = 'parado'; itens = []; voando = []; textos = [];
+    $('cTelaPausa').hidden = true; $('cPausa').hidden = true; $('cTicket').hidden = true; mostrarRecordes(); $('cIni').hidden = false; desenhar(0);
+  }
+  $('cPausa').onclick = pausar; $('cContinuar').onclick = continuar; $('cSair').onclick = sair;
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) pausar(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { if (estado === 'jogando') pausar(); else if (estado === 'pausado') continuar(); } });
+
+  function jogar(m){
+    $('cPausa').hidden = false; $('cTelaPausa').hidden = true;
+    modo = m; rnd = m === 'desafio' ? gerador(hoje() * 7 + 3) : Math.random;
+    $('cIni').hidden = true; $('cFim').hidden = true; $('cTicket').hidden = false;
+    estado = 'jogando'; pts = 0; numPedido = 0; itens = []; voando = []; textos = []; tremer = 0;
+    $('cPts').textContent = '0'; $('cTempo').textContent = TEMPO;
+    inicio = ultimo = performance.now(); proxItem = 0;
+    novoPedido(); requestAnimationFrame(quadro);
+  }
+
+  function quadro(t){
+    if (estado !== 'jogando') return;
+    var dt = Math.min(50, t - ultimo) / 1000; ultimo = t;
+    var passou = Math.max(0, (t - inicio) / 1000), resta = Math.max(0, TEMPO - passou);
+    $('cTempo').textContent = Math.ceil(resta);
+    // A esteira acelera com o tempo e a cada pedido
+    var vel = W * (0.16 + passou * 0.004 + numPedido * 0.012), tam = tamanho();
+    desloc = (desloc + vel * dt) % 40;
+    if (passou * 1000 >= proxItem && resta > 0.5) {
+      // Metade das vezes vem algo que o pedido ainda precisa
+      var faltando = pedido.filter(function(l){ return l.tem < l.quer; }), p;
+      if (faltando.length && rnd() < 0.5) p = faltando[Math.floor(rnd() * faltando.length)].p;
+      else p = PRODUTOS[Math.floor(rnd() * PRODUTOS.length)];
+      var podre = !!p.im.podre && rnd() < 0.07;
+      itens.push({p: p, podre: podre, x: W + tam, y: yEsteira() - tam * 0.35, tam: tam, bal: rnd() * 6});
+      proxItem = passou * 1000 + (tam * 1.35 / vel) * 1000 * (1 + rnd() * 0.8);
+    }
+    itens.forEach(function(it){ it.x -= vel * dt; it.bal += dt * 3; });
+    itens = itens.filter(function(it){ return it.x > -it.tam; });
+    voando.forEach(function(v){ v.k = Math.min(1, v.k + dt * 2.8); });
+    voando = voando.filter(function(v){ return v.k < 1; });
+    textos.forEach(function(x){ x.y -= 40 * dt; x.vida -= dt * 1.3; }); textos = textos.filter(function(x){ return x.vida > 0; });
+    tremer = Math.max(0, tremer - dt * 3);
+    desenhar(t);
+    if (resta <= 0) { fim(); return; }
+    requestAnimationFrame(quadro);
+  }
+
+  function fim(){
+    estado = 'fim'; $('cTicket').hidden = true; $('cPausa').hidden = true;
+    var chave = modo === 'desafio' ? K_DIA : K_LIVRE, rec = ler(chave), novo = pts > rec; if (novo) gravar(chave, pts);
+    var med = null; for (var i = 0; i < MEDALHAS.length; i++) if (pts >= MEDALHAS[i][0]) { med = MEDALHAS[i]; break; }
+    var el = $('cMedalha'); el.hidden = !med; if (med) { el.className = 'medalha ' + med[1]; el.textContent = med[2].toUpperCase(); }
+    var conf = numPedido - (completo() ? 0 : 1);
+    $('cFimTit').textContent = 'Você fez ' + pts + (pts === 1 ? ' ponto' : ' pontos') + ' e conferiu ' + conf + (conf === 1 ? ' pedido!' : ' pedidos!');
+    var prox = null; for (var j = MEDALHAS.length - 1; j >= 0; j--) if (pts < MEDALHAS[j][0]) { prox = MEDALHAS[j]; break; }
+    $('cFimFalta').textContent = prox ? 'Faltaram ' + (prox[0] - pts) + (prox[0] - pts === 1 ? ' ponto' : ' pontos') + ' para a medalha de ' + prox[2].toLowerCase() + '.' : 'Medalha de ouro! Confere igual a gente.';
+    $('cRecFim').textContent = novo && rec ? 'Novo recorde! O anterior era ' + rec + '.' : (novo ? '' : 'Seu recorde' + (modo === 'desafio' ? ' hoje' : '') + ': ' + rec);
+    $('cCompartilhar').hidden = modo !== 'desafio';
+    var a = $('cPedir'); a.href = link('Olá! Conferi ' + conf + ' pedidos no jogo do site. Agora quero fazer o meu:'); prepararLink(a);
+    $('cFim').hidden = false;
+  }
+  $('cCompartilhar').onclick = function(){ compartilhar('Fiz ' + pts + ' pontos no desafio de hoje do Confere o Pedido da Naturalle. Duvido você passar: ' + LINK_JOGO); };
+
+  function desenhar(t){
+    ctx.save(); ctx.clearRect(0, 0, W, H);
+    if (tremer > 0) ctx.translate((Math.random() - .5) * 10 * tremer, (Math.random() - .5) * 6 * tremer);
+    // Esteira
+    var y = yEsteira(), alt = Math.max(36, tamanho() * 0.42);
+    ctx.fillStyle = '#0B1A10'; ctx.fillRect(0, y - 4, W, alt + 14);
+    ctx.fillStyle = '#1D3325'; ctx.fillRect(0, y, W, alt);
+    ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 3;
+    for (var x = -desloc; x < W + 40; x += 40) { ctx.beginPath(); ctx.moveTo(x, y + 4); ctx.lineTo(x + 14, y + alt - 4); ctx.stroke(); }
+    ctx.fillStyle = '#2C5537'; ctx.fillRect(0, y - 4, W, 4); ctx.fillRect(0, y + alt, W, 4);
+    // Produtos na esteira (balançam de leve)
+    itens.forEach(function(it){
+      var im = it.podre ? it.p.im.podre : it.p.im; if (!im || !it.p.im.width) return;
+      var k = it.tam / Math.max(it.p.im.width, it.p.im.height), w = it.p.im.width * k, h = it.p.im.height * k;
+      ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(Math.sin(it.bal) * 0.06);
+      ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(0, h * 0.42, w * 0.38, 6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+    });
+    // Produtos voando até o pedido
+    voando.forEach(function(v){
+      var e = 1 - Math.pow(1 - v.k, 3), x = v.x + (v.tx - v.x) * e, yy = v.y + (v.ty - v.y) * e - Math.sin(v.k * Math.PI) * 60;
+      var tam = v.tam * (1 - 0.6 * e), k = tam / Math.max(v.im.width, v.im.height);
+      ctx.globalAlpha = 1 - v.k * 0.6; ctx.drawImage(v.im, x - v.im.width * k / 2, yy - v.im.height * k / 2, v.im.width * k, v.im.height * k); ctx.globalAlpha = 1;
+    });
+    textos.forEach(function(x){
+      ctx.globalAlpha = Math.max(0, Math.min(1, x.vida)); ctx.fillStyle = x.cor; ctx.textAlign = 'center';
+      ctx.font = '700 ' + (x.grande ? 28 : 19) + 'px Inter, system-ui, sans-serif'; ctx.fillText(x.txt, x.x, x.y);
+    });
+    ctx.restore();
+  }
+
+  $('cDesafio').onclick = function(){ jogar('desafio'); };
+  $('cLivre').onclick = function(){ jogar('livre'); };
+  $('cDenovo').onclick = function(){ mostrarRecordes(); $('cFim').hidden = true; $('cIni').hidden = false; };
+  $('cTicket').hidden = true;
+})();
+</script>
+</body>
+</html>
