@@ -175,7 +175,7 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
     <button role="tab" aria-selected="false" aria-controls="pn2" id="ab2">Confere o Pedido</button>
   </div>
   <section class="painel" id="pn1" role="tabpanel" aria-labelledby="ab1">
-    <div class="cab"><div><h2>Enche a Caixa</h2><p>Mexa a caixa e pegue o que cai.<span class="so-pc"> Vale o mouse, o dedo ou as setas do teclado.</span> São 48 segundos, uma fase para cada categoria.</p></div></div>
+    <div class="cab"><div><h2>Enche a Caixa</h2><p>Mexa a caixa e pegue o que cai.<span class="so-pc"> Vale o mouse, o dedo ou as setas do teclado.</span> São 48 segundos e três fases.</p></div></div>
 
     <div class="quadra" id="quadra" style="margin-top:18px">
       <canvas id="cv"></canvas>
@@ -335,15 +335,12 @@ function estragar(im){
   var W = 0, H = 0, dpr = 1;
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Fases: uma categoria por vez, na mesma ordem e com a mesma cor de fundo do site
-  var TEMPO_JOGO = 48, TEMPO_FASE = 8;
+  // Fases: duas categorias juntas por fase, 16 segundos cada (48 s no total)
+  var TEMPO_JOGO = 48, TEMPO_FASE = 16;
   var FASES = [
-    {nome: 'Frutas', cats: ['Frutas'], cor: [58, 31, 8]},
-    {nome: 'Verduras', cats: ['Verduras'], cor: [12, 44, 22]},
-    {nome: 'Legumes', cats: ['Legumes'], cor: [51, 16, 11]},
-    {nome: 'Raízes', cats: ['Raízes'], cor: [43, 30, 19]},
-    {nome: 'Temperos', cats: ['Temperos'], cor: [8, 40, 36]},
-    {nome: 'Pimentas', cats: ['Pimentas'], cor: [44, 8, 17]}
+    {nome: 'Frutas e legumes', cats: ['Frutas', 'Legumes'], cor: [58, 31, 8]},
+    {nome: 'Verduras e raízes', cats: ['Verduras', 'Raízes'], cor: [12, 44, 22]},
+    {nome: 'Temperos e pimentas', cats: ['Temperos', 'Pimentas'], cor: [44, 8, 17]}
   ];
   var MEDALHAS = [[90, 'ouro', 'Ouro'], [60, 'prata', 'Prata'], [30, 'bronze', 'Bronze']];
 
