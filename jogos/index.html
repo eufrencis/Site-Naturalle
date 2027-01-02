@@ -145,6 +145,20 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
   .quem{grid-template-columns:1fr;padding:26px 22px;text-align:center}.quem p{margin:0 auto;font-size:16px}.quem .bts{justify-content:center}.quem .bts .btn{flex:1 1 100%}
   .rodape-in{flex-direction:column;text-align:center}.rodape img{margin:0 auto 10px}.rodape nav{align-items:center}.rodape .copy{text-align:center}
 }
+/* Textos só para PC ou só para celular */
+.so-cel{display:none}
+@media (max-width:700px){
+  .so-pc{display:none}.quem p.so-cel{display:block}
+  .tit{font-size:30px}.sub{font-size:15px;margin-bottom:22px}
+  .cab h2{font-size:22px}.cab p{font-size:14px}
+  .tela{gap:10px;padding:18px}
+  .tela h3{font-size:24px}
+  .regras{font-size:14px;line-height:1.45}
+  .niveis>span{font-size:13px}.niveis button{padding:8px 12px;font-size:13px;min-width:66px}
+  .tela .btn{padding:12px 18px;font-size:15px}
+  .quem{margin-top:28px;padding:22px 18px;gap:16px}.quem h2{font-size:22px;margin-bottom:6px}.quem p{font-size:14px;line-height:1.5}
+  .quem .bts .btn{padding:12px 16px;font-size:15px}
+}
 @media (max-width:380px){.topo img{height:28px}.topo a.volta{display:none}.tela{gap:8px;padding:16px}.tela .logo-fim{height:22px}.tela .medalha{width:58px;height:58px;font-size:11px}.tela h3{font-size:24px}.tela .btn{padding:12px 16px;font-size:15px}}
 </style>
 </head>
@@ -155,25 +169,25 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
 </header>
 <main>
   <h1 class="tit">Jogue com a Naturalle</h1>
-  <p class="sub">Hortifrúti da CEASA-GO para supermercados, restaurantes e todo tipo de comércio de alimentos. Jogue, desafie os amigos e, quando quiser, peça sua cotação pelo WhatsApp.</p>
+  <p class="sub">Hortifrúti da CEASA-GO para supermercados, restaurantes e todo tipo de comércio de alimentos.<span class="so-pc"> Jogue, desafie os amigos e, quando quiser, peça sua cotação pelo WhatsApp.</span></p>
   <div class="abas" role="tablist">
     <button role="tab" aria-selected="true" aria-controls="pn1" id="ab1">Enche a Caixa</button>
     <button role="tab" aria-selected="false" aria-controls="pn2" id="ab2">Confere o Pedido</button>
   </div>
   <section class="painel" id="pn1" role="tabpanel" aria-labelledby="ab1">
-    <div class="cab"><div><h2>Enche a Caixa</h2><p>Mexa a caixa e pegue o que cai. Vale o mouse, o dedo ou as setas do teclado. São 30 segundos.</p></div></div>
+    <div class="cab"><div><h2>Enche a Caixa</h2><p>Mexa a caixa e pegue o que cai.<span class="so-pc"> Vale o mouse, o dedo ou as setas do teclado.</span> São 48 segundos, uma fase para cada categoria.</p></div></div>
 
     <div class="quadra" id="quadra" style="margin-top:18px">
       <canvas id="cv"></canvas>
       <img class="marca-agua" src="/img/logo.webp" alt="">
-      <div class="hud"><span>Pontos: <b id="hPts">0</b></span><span class="mult" id="hMult">x1</span><span>Tempo: <b id="hTempo">30</b>s</span><button class="pausa" id="hPausa" type="button" aria-label="Pausar" hidden>II</button></div>
+      <div class="hud"><span>Pontos: <b id="hPts">0</b></span><span class="mult" id="hMult">x1</span><span>Tempo: <b id="hTempo">48</b>s</span><button class="pausa" id="hPausa" type="button" aria-label="Pausar" hidden>II</button></div>
       <div class="fase" id="fase"></div>
       <div class="tela" id="tIni">
         <h3>Quantos você consegue pegar?</h3>
         <ul class="regras">
-          <li>Pegue vários seguidos e os pontos multiplicam: x2, x3.</li>
-          <li>O dourado vale 5 pontos.</li>
-          <li>Fuja dos estragados: tiram 3 pontos e zeram a sequência.</li>
+          <li>Pegue vários seguidos e os pontos multiplicam.</li>
+          <li>O dourado vale 5.</li>
+          <li>Estragado tira 3 pontos.</li>
         </ul>
         <p class="rec" id="recIni"></p>
         <div class="niveis" id="jNiveis"><span>Nível do jogo livre</span><div role="radiogroup" aria-label="Nível do jogo livre"><button type="button" role="radio" data-n="0">Fácil</button><button type="button" role="radio" data-n="1">Médio</button><button type="button" role="radio" data-n="2">Difícil</button></div></div>
@@ -197,7 +211,7 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
   </section>
 
   <section class="painel" id="pn2" role="tabpanel" aria-labelledby="ab2" hidden>
-    <div class="cab"><div><h2>Confere o Pedido</h2><p>Os produtos passam na esteira. Toque só no que está no pedido do cliente. São 40 segundos.</p></div></div>
+    <div class="cab"><div><h2>Confere o Pedido</h2><p>Os produtos passam na esteira.<span class="so-pc"> Toque só no que está no pedido do cliente.</span> São 40 segundos.</p></div></div>
     <div class="quadra" id="cQuadra" style="margin-top:18px">
       <canvas id="cCv"></canvas>
       <img class="marca-agua" src="/img/logo.webp" alt="">
@@ -207,9 +221,9 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
       <div class="tela" id="cIni">
         <h3>Confira o pedido antes que passe</h3>
         <ul class="regras">
-          <li>Toque no produto certo para separar: +1.</li>
-          <li>Pedido completo vale +5, e o próximo vem maior.</li>
-          <li>Produto fora do pedido tira 2. Estragado tira 3.</li>
+          <li>Toque só no que está no pedido: +1.</li>
+          <li>Pedido completo vale +5.</li>
+          <li>Errado tira 2. Estragado tira 3.</li>
         </ul>
         <p class="rec" id="cRecIni"></p>
         <div class="niveis" id="cNiveis"><span>Nível do jogo livre</span><div role="radiogroup" aria-label="Nível do jogo livre"><button type="button" role="radio" data-n="0">Fácil</button><button type="button" role="radio" data-n="1">Médio</button><button type="button" role="radio" data-n="2">Difícil</button></div></div>
@@ -234,7 +248,8 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
   <section class="quem" aria-labelledby="quemTit">
     <div>
       <h2 id="quemTit">Quem é a Naturalle</h2>
-      <p>Fornecemos frutas, verduras e legumes selecionados na CEASA-GO para supermercados, mercadinhos, restaurantes, lanchonetes, hotéis, cozinhas industriais e hortifrútis. Você manda a lista pelo WhatsApp e recebe tudo separado e conferido.</p>
+      <p class="so-pc">Fornecemos frutas, verduras e legumes selecionados na CEASA-GO para supermercados, mercadinhos, restaurantes, lanchonetes, hotéis, cozinhas industriais e hortifrútis. Você manda a lista pelo WhatsApp e recebe tudo separado e conferido.</p>
+      <p class="so-cel">Hortifrúti da CEASA-GO para comércios de alimentos. Mande a lista pelo WhatsApp e receba tudo separado e conferido.</p>
     </div>
     <div class="bts"><a class="btn" href="https://wa.me/5562999208054?text=Ol%C3%A1!%20Tenho%20um%20com%C3%A9rcio%20e%20vim%20pelos%20jogos%20do%20site.%20Quero%20uma%20cota%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir pelo WhatsApp</a><a class="btn sec" href="https://naturallehortifruti.com.br/">Ver o site</a></div>
   </section>
@@ -320,13 +335,17 @@ function estragar(im){
   var W = 0, H = 0, dpr = 1;
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Fases: a cada 10 segundos mudam os produtos e a cor do fundo
+  // Fases: uma categoria por vez, na mesma ordem e com a mesma cor de fundo do site
+  var TEMPO_JOGO = 48, TEMPO_FASE = 8;
   var FASES = [
-    {nome: 'Frutas e legumes', cats: ['Frutas', 'Legumes'], cor: [58, 31, 8]},
-    {nome: 'Verduras e raízes', cats: ['Verduras', 'Raízes'], cor: [12, 44, 22]},
-    {nome: 'Temperos e pimentas', cats: ['Temperos', 'Pimentas'], cor: [44, 8, 17]}
+    {nome: 'Frutas', cats: ['Frutas'], cor: [58, 31, 8]},
+    {nome: 'Verduras', cats: ['Verduras'], cor: [12, 44, 22]},
+    {nome: 'Legumes', cats: ['Legumes'], cor: [51, 16, 11]},
+    {nome: 'Raízes', cats: ['Raízes'], cor: [43, 30, 19]},
+    {nome: 'Temperos', cats: ['Temperos'], cor: [8, 40, 36]},
+    {nome: 'Pimentas', cats: ['Pimentas'], cor: [44, 8, 17]}
   ];
-  var MEDALHAS = [[60, 'ouro', 'Ouro'], [40, 'prata', 'Prata'], [20, 'bronze', 'Bronze']];
+  var MEDALHAS = [[90, 'ouro', 'Ouro'], [60, 'prata', 'Prata'], [30, 'bronze', 'Bronze']];
 
   // Carrega as imagens por categoria, com a versão estragada de cada uma
   var porCat = {};
@@ -347,7 +366,8 @@ function estragar(im){
   // Número "aleatório" que pode repetir a mesma sequência (para o desafio do dia ser igual para todos)
 
   // Recordes guardados no navegador (se não der, o jogo funciona igual)
-  var K_LIVRE = 'naturalle-pegue-recorde', K_DIA = 'naturalle-pegue-dia-' + hoje();
+  // Chaves novas: o jogo mudou para 48 s, então os recordes antigos não valem mais
+  var K_LIVRE = 'naturalle-enche-recorde', K_DIA = 'naturalle-enche-dia-' + hoje();
   // Fácil: cai devagar, quase sem estragado, caixa maior. Difícil: o contrário.
   var AJUSTE = [{vel: 0.75, intervalo: 1.25, podre: 0.35, caixa: 1.18}, {vel: 1, intervalo: 1, podre: 1, caixa: 1}, {vel: 1.25, intervalo: 0.8, podre: 1.6, caixa: 0.86}];
   var nivelEscolhido = seletorNivel('jNiveis', 'naturalle-pegue', function(){ mostrarRecordes(); }), nv = 1;
@@ -424,14 +444,14 @@ function estragar(im){
     if (estado !== 'jogando') return;
     var dt = Math.min(50, t - ultimo) / 1000; ultimo = t;
     // O primeiro quadro pode chegar com horário um pouco antes do início: não deixa ficar negativo
-    var passou = Math.max(0, (t - inicio) / 1000), resta = Math.max(0, 30 - passou);
+    var passou = Math.max(0, (t - inicio) / 1000), resta = Math.max(0, TEMPO_JOGO - passou);
     $('hTempo').textContent = Math.ceil(resta);
-    var fi = Math.min(2, Math.floor(passou / 10));
+    var fi = Math.min(FASES.length - 1, Math.floor(passou / TEMPO_FASE));
     if (fi !== faseAtual) { faseAtual = fi; anunciarFase(fi); }
     var alvoCor = FASES[fi].cor; fundo = fundo.map(function(v, k){ return v + (alvoCor[k] - v) * Math.min(1, dt * 2); });
 
     // Nasce um produto novo: mais rápido e mais frequente com o tempo
-    var nivel = 1 + passou / 12;
+    var nivel = 1 + passou / 18; // acelera aos poucos; as pimentas são a fase mais rápida
     if (passou * 1000 >= proxQueda && resta > 0.6) {
       var cats = FASES[fi].cats, lista = porCat[cats[Math.floor(rnd() * cats.length)]];
       var im = lista[Math.floor(rnd() * lista.length)], tam = Math.min(74, Math.max(48, W * 0.085));
