@@ -104,6 +104,7 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
 .ticket li img{width:34px;height:34px;object-fit:contain}
 .ticket li small{font-weight:500;color:#6B6B6B}
 .ticket li.ok{color:#2E7D32;text-decoration:line-through}
+.ticket li.ok img{opacity:.45}
 .ticket li.ok small{color:#2E7D32}
 .ticket.pisca{animation:pisca .5s ease}
 @keyframes pisca{30%{box-shadow:0 0 0 4px #B8F36A,0 12px 30px rgba(0,0,0,.35)}}
@@ -405,7 +406,7 @@ function estragar(im){
   var itens = [], faiscas = [], textos = [], fundo = FASES[0].cor.slice();
 
   function medir(){
-    var r = quadra.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
+    var r = quadra.getBoundingClientRect(); dpr = Math.min(r.width > 700 ? 1.5 : 2, window.devicePixelRatio || 1);
     W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     caixa.w = Math.min(190, Math.max(120, W * 0.24)) * AJUSTE[nv].caixa; caixa.h = caixa.w * 0.9;
     Object.keys(porCat).forEach(function(k){ porCat[k].forEach(aquecer); });
@@ -600,10 +601,14 @@ function estragar(im){
     var im = new Image(); im.onload = function(){ im.podre = estragar(im); if (W) { sprite(im, tamanho()); if (im.podre) sprite(im.podre, tamanho()); } }; im.src = src;
     PRODUTOS.push({id: PRODUTOS.length, nome: NOMES[c.titulo][i], src: src, im: im});
   }); });
-  var MEDALHAS = [[50, 'ouro', 'Ouro'], [30, 'prata', 'Prata'], [15, 'bronze', 'Bronze']];
+  var MEDALHAS = [[45, 'ouro', 'Ouro'], [30, 'prata', 'Prata'], [15, 'bronze', 'Bronze']];
   var K_LIVRE = 'naturalle-confere-recorde', K_DIA = 'naturalle-confere-dia-' + hoje();
   // vel: rapidez da esteira; espaco: distância entre produtos; certos: chance de vir algo do pedido
-  var AJUSTE = [{vel: 0.8, espaco: 1.0, certos: 0.8, podre: 0.03, extra: 0}, {vel: 1, espaco: 1.05, certos: 0.65, podre: 0.07, extra: 0}, {vel: 1.3, espaco: 0.95, certos: 0.5, podre: 0.11, extra: 1}];
+  // vel: rapidez da esteira; intervalo: segundos entre um produto e outro (igual no celular e no PC);
+  // certos: chance de vir algo do pedido; extra: pedidos com um item a mais
+  var AJUSTE = [{vel: 0.85, intervalo: 0.72, acel: 0.004, certos: 0.85, podre: 0.03, extra: 0},
+                {vel: 1,    intervalo: 0.64, acel: 0.006, certos: 0.75, podre: 0.06, extra: 0},
+                {vel: 1.2,  intervalo: 0.55, acel: 0.008, certos: 0.62, podre: 0.1,  extra: 1}];
   var nivelEscolhido = seletorNivel('cNiveis', 'naturalle-confere', function(){ mostrarRecordes(); }), nv = 1;
   function mostrarRecordes(){
     var n = nivelEscolhido(), a = ler(K_DIA), b = ler(chaveNivel(K_LIVRE, n)), t = [];
@@ -618,7 +623,7 @@ function estragar(im){
   var itens = [], voando = [], textos = [];
 
   function medir(){
-    var r = quadra.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
+    var r = quadra.getBoundingClientRect(); dpr = Math.min(r.width > 700 ? 1.5 : 2, window.devicePixelRatio || 1);
     W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     desenhar(0);
   }
@@ -628,23 +633,31 @@ function estragar(im){
 
   // Monta um pedido novo; cada pedido vem um pouco maior
   function novoPedido(){
-    numPedido++; $('cNum').textContent = 'Pedido ' + numPedido;
-    var tipos = Math.min(4, 1 + Math.ceil(numPedido / 2) + AJUSTE[nv].extra), usados = {};
+    numPedido++; texto($('cNum'), 'Pedido ' + numPedido);
+    // Um de cada produto; o pedido cresce com produtos diferentes (2, 3, 3, 4, 4, 5...)
+    var tipos = Math.min(5, 2 + Math.floor((numPedido - 1) * 0.6)) + AJUSTE[nv].extra, usados = {};
     pedido = [];
     while (pedido.length < tipos) {
       var p = PRODUTOS[Math.floor(rnd() * PRODUTOS.length)];
       if (usados[p.id]) continue; usados[p.id] = 1;
-      pedido.push({p: p, quer: 1 + Math.floor(rnd() * Math.min(3, 1 + numPedido / 2)), tem: 0});
+      pedido.push({p: p, quer: 1, tem: 0});
     }
     mostrarTicket(true);
   }
+  // O pedido é montado uma vez só; depois, a cada acerto, só marca a linha (refazer tudo engasgava)
   function mostrarTicket(novo){
     var t = $('cTicket');
-    t.innerHTML = '<h4><span>Pedido do cliente</span><span>Nº ' + numPedido + '</span></h4><ul>' + pedido.map(function(l){
-      var ok = l.tem >= l.quer;
-      return '<li class="' + (ok ? 'ok' : '') + '"><img alt="" src="' + l.p.src + '">' + l.p.nome + ' <small>' + l.tem + ' de ' + l.quer + '</small></li>';
-    }).join('') + '</ul>';
-    if (novo) { t.classList.remove('pisca'); void t.offsetWidth; t.classList.add('pisca'); }
+    if (novo) {
+      t.innerHTML = '<h4><span>Pedido do cliente</span><span>Nº ' + numPedido + '</span></h4><ul></ul>';
+      var ul = t.querySelector('ul');
+      pedido.forEach(function(l){
+        var li = document.createElement('li'), im = document.createElement('img');
+        im.alt = ''; im.src = l.p.src; li.appendChild(im); li.appendChild(document.createTextNode(l.p.nome));
+        l.el = li; ul.appendChild(li);
+      });
+      t.classList.remove('pisca'); void t.offsetWidth; t.classList.add('pisca');
+    }
+    pedido.forEach(function(l){ var ok = l.tem >= l.quer; if (l.el.classList.contains('ok') !== ok) l.el.classList.toggle('ok', ok); });
   }
   function falta(id){ for (var i = 0; i < pedido.length; i++) if (pedido[i].p.id === id && pedido[i].tem < pedido[i].quer) return pedido[i]; return null; }
   function completo(){ return pedido.every(function(l){ return l.tem >= l.quer; }); }
@@ -711,7 +724,7 @@ function estragar(im){
     var passou = Math.max(0, (t - inicio) / 1000), resta = Math.max(0, TEMPO - passou);
     texto($('cTempo'), Math.ceil(resta));
     // A esteira acelera com o tempo e a cada pedido
-    var vel = W * (0.2 + passou * 0.004 + numPedido * 0.012) * AJUSTE[nv].vel, tam = tamanho();
+    var vel = W * (0.3 + passou * 0.004 + numPedido * 0.012) * AJUSTE[nv].vel, tam = tamanho();
     desloc = (desloc + vel * dt) % 40;
     if (passou * 1000 >= proxItem && resta > 0.5) {
       // Na maioria das vezes vem algo que o pedido ainda precisa (depende do nível)
@@ -720,7 +733,10 @@ function estragar(im){
       else p = PRODUTOS[Math.floor(rnd() * PRODUTOS.length)];
       var podre = !!p.im.podre && rnd() < AJUSTE[nv].podre;
       itens.push({p: p, podre: podre, x: W + tam, y: yEsteira() - tam * 0.35, tam: tam, bal: rnd() * 6});
-      proxItem = passou * 1000 + (tam * AJUSTE[nv].espaco / vel) * 1000 * (1 + rnd() * 0.5);
+      // O intervalo é contado em segundos, para passar a mesma quantidade no celular e no PC.
+      // Só fica maior se for preciso para um produto não encostar no outro na tela pequena.
+      var aj = AJUSTE[nv], intervalo = Math.max(aj.intervalo * (1 + rnd() * 0.4) / (1 + passou * aj.acel), tam * 1.08 / vel);
+      proxItem = passou * 1000 + intervalo * 1000;
     }
     itens.forEach(function(it){ it.x -= vel * dt; it.bal += dt * 3; });
     itens = itens.filter(function(it){ return it.x > -it.tam; });
