@@ -182,7 +182,6 @@ main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
       <canvas id="cv"></canvas>
       <img class="marca-agua" src="/img/logo.webp" alt="">
       <div class="hud"><span>Pontos: <b id="hPts">0</b></span><span class="mult" id="hMult">x1</span><span>Tempo: <b id="hTempo">48</b>s</span><button class="pausa" id="hPausa" type="button" aria-label="Pausar" hidden>II</button></div>
-      <div class="fase" id="fase"></div>
       <div class="tela" id="tIni">
         <h3>Quantos você consegue pegar?</h3>
         <ul class="regras">
@@ -432,7 +431,7 @@ function estragar(im){
   }
   function continuar(){
     if (estado !== 'pausado') return;
-    var agora = performance.now(); inicio += agora - pausaEm; ultimo = agora;
+    var agora = performance.now(); inicio += agora - pausaEm; ultimo = agora; if (letreiro) letreiro.ini += agora - pausaEm;
     estado = 'jogando'; quadra.classList.add('jogando'); $('hTelaPausa').hidden = true; $('hPausa').hidden = false;
     requestAnimationFrame(quadro);
   }
@@ -458,10 +457,10 @@ function estragar(im){
     texto($('hPts'), pts);
     var m = $('hMult'); texto(m, 'x' + mult); if (m.classList.contains('on') !== (mult > 1)) m.classList.toggle('on', mult > 1);
   }
-  function anunciarFase(i){
-    var f = $('fase'); f.textContent = 'Fase ' + (i + 1) + ': ' + FASES[i].nome;
-    f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
-  }
+  // O nome da fase é desenhado dentro do próprio jogo (um texto com sombra por cima do jogo engasgava no PC)
+  var letreiro = null;
+  function anunciarFase(i){ letreiro = {txt: 'Fase ' + (i + 1) + ': ' + FASES[i].nome, ini: performance.now()}; }
+
 
   function quadro(t){
     if (estado !== 'jogando') return;
@@ -542,13 +541,14 @@ function estragar(im){
   function desenhar(t){
     ctx.save(); ctx.clearRect(0, 0, W, H);
     // Fundo da fase
-    var chave = fundo.map(Math.round).join(',') + '|' + W + 'x' + H;
+    var cor = fundo.map(function(v){ return Math.round(v / 4) * 4; }); // passos de 4: poucas trocas, sem diferença visível
+    var chave = cor.join(',') + '|' + W + 'x' + H;
     if (chave !== fundoChave) {
       fundoChave = chave; fundoCv.width = Math.max(1, Math.round(W / 2)); fundoCv.height = Math.max(1, Math.round(H / 2)); // meia resolução: é um degradê, não perde nada
       var fg = fundoCv.getContext('2d'), fw = fundoCv.width, fh = fundoCv.height;
       var g = fg.createRadialGradient(fw / 2, fh * 0.3, 5, fw / 2, fh * 0.3, Math.max(fw, fh) * 0.8);
-      g.addColorStop(0, 'rgb(' + fundo.map(function(v){ return Math.round(v * 1.35); }).join(',') + ')');
-      g.addColorStop(1, 'rgb(' + fundo.map(function(v){ return Math.round(v * 0.55); }).join(',') + ')');
+      g.addColorStop(0, 'rgb(' + cor.map(function(v){ return Math.round(v * 1.35); }).join(',') + ')');
+      g.addColorStop(1, 'rgb(' + cor.map(function(v){ return Math.round(v * 0.55); }).join(',') + ')');
       fg.fillStyle = g; fg.fillRect(0, 0, fw, fh);
     }
     ctx.drawImage(fundoCv, 0, 0, W, H);
@@ -572,6 +572,22 @@ function estragar(im){
       ctx.globalAlpha = Math.max(0, Math.min(1, x.vida)); ctx.fillStyle = x.cor; ctx.textAlign = 'center';
       ctx.font = '700 ' + (x.grande ? 30 : 20) + 'px Inter, system-ui, sans-serif'; ctx.fillText(x.txt, x.x, x.y);
     });
+    // Letreiro da fase: aparece, fica e some em 1,6 s (mesmo tempo de antes)
+    if (letreiro) {
+      var d = (performance.now() - letreiro.ini) / 1600;
+      if (d >= 1 || estado !== 'jogando') letreiro = estado === 'pausado' ? letreiro : null;
+      else {
+        var a = d < 0.15 ? d / 0.15 : (d < 0.75 ? 1 : 1 - (d - 0.75) / 0.25), esc = d < 0.15 ? 0.9 + 0.1 * (d / 0.15) : 1;
+        var fs = Math.max(24, Math.min(44, W * 0.062));
+        ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2, H * 0.4); ctx.scale(esc, esc);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = '700 ' + fs + "px 'Bricolage Grotesque', Inter, system-ui, sans-serif";
+        var larg = ctx.measureText(letreiro.txt).width; if (larg > W * 0.9) { var r0 = W * 0.9 / larg; ctx.scale(r0, r0); } // cabe em tela pequena
+        ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillText(letreiro.txt, 0, 3); // sombra curta e leve
+        ctx.fillStyle = '#fff'; ctx.fillText(letreiro.txt, 0, 0);
+        ctx.restore();
+      }
+    }
     ctx.restore();
   }
 
