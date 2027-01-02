@@ -307,6 +307,22 @@ function seletorNivel(id, chave, aoMudar){
 }
 // Recorde do jogo livre separado por nível (o Médio usa a chave antiga)
 function chaveNivel(base, n){ return n === 1 ? base : base + '-' + n; }
+// Guarda cada imagem já no tamanho em que aparece na tela. Assim o jogo não precisa
+// encolher a foto original a cada quadro, e a primeira vez que um produto aparece não engasga.
+var cacheSprites = new WeakMap();
+function sprite(im, tam, brilho){
+  var dpr = Math.min(2, window.devicePixelRatio || 1), chave = Math.round(tam * dpr) + (brilho ? 'b' : '');
+  var m = cacheSprites.get(im); if (!m) { m = {}; cacheSprites.set(im, m); }
+  if (m[chave]) return m[chave];
+  var k = tam / Math.max(im.width, im.height), w = im.width * k, h = im.height * k, pad = brilho ? 26 : 0;
+  var c = document.createElement('canvas'); c.width = Math.ceil((w + pad * 2) * dpr); c.height = Math.ceil((h + pad * 2) * dpr);
+  var g = c.getContext('2d'); g.scale(dpr, dpr);
+  if (brilho) { g.shadowColor = 'rgba(255,210,70,.95)'; g.shadowBlur = 22; } // o brilho do dourado fica pronto, não é recalculado
+  g.drawImage(im, pad, pad, w, h);
+  c.lw = w + pad * 2; c.lh = h + pad * 2; m[chave] = c; return c;
+}
+// Só mexe no texto da tela quando o valor muda (trocar texto a cada quadro também pesa)
+function texto(el, v){ v = String(v); if (el.textContent !== v) el.textContent = v; }
 function prepararLink(a){ if (!matchMedia('(min-width:960px)').matches) a.removeAttribute('target'); }
 
 function estragar(im){
@@ -347,9 +363,17 @@ function estragar(im){
   // Carrega as imagens por categoria, com a versão estragada de cada uma
   var porCat = {};
   CATS.forEach(function(c){
-    porCat[c.titulo] = c.pecas.map(function(s){ var im = new Image(); im.onload = function(){ im.podre = estragar(im); im.ouro = dourar(im); }; im.src = s; return im; });
+    porCat[c.titulo] = c.pecas.map(function(s){ var im = new Image(); im.onload = function(){ im.podre = estragar(im); im.ouro = dourar(im); aquecer(im); }; im.src = s; return im; });
   });
   var caixaImg = new Image(); caixaImg.src = CATS[2].caixa;
+  function tamItem(){ return Math.min(74, Math.max(48, W * 0.085)); }
+  // Prepara de uma vez as versões normal, estragada e dourada no tamanho do jogo
+  function aquecer(im){
+    if (!W || !im.width) return; var t = tamItem();
+    sprite(im, t); if (im.podre) sprite(im.podre, t); if (im.ouro) sprite(im.ouro, t, true);
+  }
+  // Fundo da fase guardado pronto; só é refeito quando a cor muda
+  var fundoCv = document.createElement('canvas'), fundoChave = '';
   // Cria a versão dourada do produto: pinta só o desenho dele, sem mexer no fundo
   function dourar(im){
     try {
@@ -384,6 +408,7 @@ function estragar(im){
     var r = quadra.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
     W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     caixa.w = Math.min(190, Math.max(120, W * 0.24)) * AJUSTE[nv].caixa; caixa.h = caixa.w * 0.9;
+    Object.keys(porCat).forEach(function(k){ porCat[k].forEach(aquecer); });
     if (!caixa.x) caixa.x = caixa.alvo = W / 2;
     desenhar(performance.now());
   }
@@ -429,8 +454,8 @@ function estragar(im){
     atualizarHud(); requestAnimationFrame(quadro);
   }
   function atualizarHud(){
-    $('hPts').textContent = pts;
-    var m = $('hMult'); m.textContent = 'x' + mult; m.classList.toggle('on', mult > 1);
+    texto($('hPts'), pts);
+    var m = $('hMult'); texto(m, 'x' + mult); if (m.classList.contains('on') !== (mult > 1)) m.classList.toggle('on', mult > 1);
   }
   function anunciarFase(i){
     var f = $('fase'); f.textContent = 'Fase ' + (i + 1) + ': ' + FASES[i].nome;
@@ -442,7 +467,7 @@ function estragar(im){
     var dt = Math.min(50, t - ultimo) / 1000; ultimo = t;
     // O primeiro quadro pode chegar com horário um pouco antes do início: não deixa ficar negativo
     var passou = Math.max(0, (t - inicio) / 1000), resta = Math.max(0, TEMPO_JOGO - passou);
-    $('hTempo').textContent = Math.ceil(resta);
+    texto($('hTempo'), Math.ceil(resta));
     var fi = Math.min(FASES.length - 1, Math.floor(passou / TEMPO_FASE));
     if (fi !== faseAtual) { faseAtual = fi; anunciarFase(fi); }
     var alvoCor = FASES[fi].cor; fundo = fundo.map(function(v, k){ return v + (alvoCor[k] - v) * Math.min(1, dt * 2); });
@@ -451,7 +476,7 @@ function estragar(im){
     var nivel = 1 + passou / 18; // acelera aos poucos; as pimentas são a fase mais rápida
     if (passou * 1000 >= proxQueda && resta > 0.6) {
       var cats = FASES[fi].cats, lista = porCat[cats[Math.floor(rnd() * cats.length)]];
-      var im = lista[Math.floor(rnd() * lista.length)], tam = Math.min(74, Math.max(48, W * 0.085));
+      var im = lista[Math.floor(rnd() * lista.length)], tam = tamItem();
       var sorte = rnd(), dourado = sorte < 0.05, podre = !dourado && sorte < 0.05 + (0.06 + passou * 0.003) * AJUSTE[nv].podre;
       itens.push({im: im, podre: podre && !!im.podre, dourado: dourado, xr: rnd(), y: -tam, v: (160 + rnd() * 80) * nivel * AJUSTE[nv].vel, r: rnd() * 6, vr: (rnd() - .5) * 3, tam: tam});
       proxQueda = passou * 1000 + Math.max(260, 900 / nivel) * AJUSTE[nv].intervalo * (0.7 + rnd() * 0.6);
@@ -516,17 +541,23 @@ function estragar(im){
   function desenhar(t){
     ctx.save(); ctx.clearRect(0, 0, W, H);
     // Fundo da fase
-    var g = ctx.createRadialGradient(W / 2, H * 0.3, 10, W / 2, H * 0.3, Math.max(W, H) * 0.8);
-    g.addColorStop(0, 'rgb(' + fundo.map(function(v){ return Math.round(v * 1.35); }).join(',') + ')');
-    g.addColorStop(1, 'rgb(' + fundo.map(function(v){ return Math.round(v * 0.55); }).join(',') + ')');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var chave = fundo.map(Math.round).join(',') + '|' + W + 'x' + H;
+    if (chave !== fundoChave) {
+      fundoChave = chave; fundoCv.width = Math.max(1, Math.round(W / 2)); fundoCv.height = Math.max(1, Math.round(H / 2)); // meia resolução: é um degradê, não perde nada
+      var fg = fundoCv.getContext('2d'), fw = fundoCv.width, fh = fundoCv.height;
+      var g = fg.createRadialGradient(fw / 2, fh * 0.3, 5, fw / 2, fh * 0.3, Math.max(fw, fh) * 0.8);
+      g.addColorStop(0, 'rgb(' + fundo.map(function(v){ return Math.round(v * 1.35); }).join(',') + ')');
+      g.addColorStop(1, 'rgb(' + fundo.map(function(v){ return Math.round(v * 0.55); }).join(',') + ')');
+      fg.fillStyle = g; fg.fillRect(0, 0, fw, fh);
+    }
+    ctx.drawImage(fundoCv, 0, 0, W, H);
     if (tremer > 0) ctx.translate((Math.random() - .5) * 10 * tremer, (Math.random() - .5) * 6 * tremer);
     itens.forEach(function(it){
       if (!it.im.width) return;
       ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(it.r);
-      var k = it.tam / Math.max(it.im.width, it.im.height), w = it.im.width * k, h = it.im.height * k;
-      if (it.dourado) { ctx.shadowColor = 'rgba(255,210,70,.95)'; ctx.shadowBlur = 24 + 8 * Math.sin(t / 120); }
-      ctx.drawImage(it.podre ? it.im.podre : (it.dourado && it.im.ouro ? it.im.ouro : it.im), -w / 2, -h / 2, w, h);
+      var ouro = it.dourado && it.im.ouro, sp = sprite(it.podre ? it.im.podre : (ouro ? it.im.ouro : it.im), it.tam, ouro);
+      if (ouro) { var pul = 1 + 0.06 * Math.sin(t / 120); ctx.scale(pul, pul); } // o dourado pulsa de leve
+      ctx.drawImage(sp, -sp.lw / 2, -sp.lh / 2, sp.lw, sp.lh);
       ctx.restore();
     });
     faiscas.forEach(function(f){ ctx.globalAlpha = Math.max(0, f.vida); ctx.fillStyle = '#FFD95A'; ctx.beginPath(); ctx.arc(f.x, f.y, 3, 0, Math.PI * 2); ctx.fill(); });
@@ -534,7 +565,7 @@ function estragar(im){
     if (caixaImg.complete && caixaImg.width) {
       var k2 = caixa.w / caixaImg.width, h2 = caixaImg.height * k2, p = caixa.pulo;
       ctx.save(); ctx.translate(caixa.x, H - 10); ctx.scale(1 + 0.06 * p, 1 - 0.06 * p);
-      ctx.drawImage(caixaImg, -caixa.w / 2, -h2, caixa.w, h2); ctx.restore();
+      var cs = sprite(caixaImg, Math.max(caixa.w, h2)); ctx.drawImage(cs, -cs.lw / 2, -cs.lh, cs.lw, cs.lh); ctx.restore();
     }
     textos.forEach(function(x){
       ctx.globalAlpha = Math.max(0, Math.min(1, x.vida)); ctx.fillStyle = x.cor; ctx.textAlign = 'center';
@@ -566,7 +597,7 @@ function estragar(im){
   // Lista de todos os produtos, cada um com nome, imagem e versão estragada
   var PRODUTOS = [];
   CATS.forEach(function(c){ c.pecas.forEach(function(src, i){
-    var im = new Image(); im.onload = function(){ im.podre = estragar(im); }; im.src = src;
+    var im = new Image(); im.onload = function(){ im.podre = estragar(im); if (W) { sprite(im, tamanho()); if (im.podre) sprite(im.podre, tamanho()); } }; im.src = src;
     PRODUTOS.push({id: PRODUTOS.length, nome: NOMES[c.titulo][i], src: src, im: im});
   }); });
   var MEDALHAS = [[50, 'ouro', 'Ouro'], [30, 'prata', 'Prata'], [15, 'bronze', 'Bronze']];
@@ -591,7 +622,7 @@ function estragar(im){
     W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     desenhar(0);
   }
-  window.addEventListener('resize', medir); medir();
+  window.addEventListener('resize', function(){ medir(); PRODUTOS.forEach(function(p){ if (p.im.width) { sprite(p.im, tamanho()); if (p.im.podre) sprite(p.im.podre, tamanho()); } }); }); medir();
   function tamanho(){ return Math.min(96, Math.max(62, W * 0.12)); }
   function yEsteira(){ return H * 0.7; }
 
@@ -678,7 +709,7 @@ function estragar(im){
     if (estado !== 'jogando') return;
     var dt = Math.min(50, t - ultimo) / 1000; ultimo = t;
     var passou = Math.max(0, (t - inicio) / 1000), resta = Math.max(0, TEMPO - passou);
-    $('cTempo').textContent = Math.ceil(resta);
+    texto($('cTempo'), Math.ceil(resta));
     // A esteira acelera com o tempo e a cada pedido
     var vel = W * (0.2 + passou * 0.004 + numPedido * 0.012) * AJUSTE[nv].vel, tam = tamanho();
     desloc = (desloc + vel * dt) % 40;
@@ -731,10 +762,10 @@ function estragar(im){
     // Produtos na esteira (balançam de leve)
     itens.forEach(function(it){
       var im = it.podre ? it.p.im.podre : it.p.im; if (!im || !it.p.im.width) return;
-      var k = it.tam / Math.max(it.p.im.width, it.p.im.height), w = it.p.im.width * k, h = it.p.im.height * k;
+      var sp = sprite(im, it.tam), w = sp.lw, h = sp.lh;
       ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(Math.sin(it.bal) * 0.06);
       ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(0, h * 0.42, w * 0.38, 6, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+      ctx.drawImage(sp, -w / 2, -h / 2, w, h); ctx.restore();
     });
     // Produtos voando até o pedido
     voando.forEach(function(v){
