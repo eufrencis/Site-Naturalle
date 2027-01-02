@@ -1,742 +1,716 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Dois joguinhos rápidos com os produtos da Naturalle Hortifruti. Jogue, desafie os amigos e faça seu pedido.">
-<link rel="icon" href="/img/favicon.png">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<meta property="og:title" content="Jogue com a Naturalle">
-<meta property="og:description" content="Duvido você fazer 60 pontos no Enche a Caixa.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naturalle Hortifruti | Frutas, verduras e legumes na CEASA-GO, Goiânia</title>
+<meta name="description" content="Hortifruti selecionado com entrega dentro da CEASA-GO, em Goiânia. Mande sua lista pelo WhatsApp (62) 99920-8054 e receba tudo separado e conferido.">
+<link rel="canonical" href="https://naturallehortifruti.com.br/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#04140A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Naturalle Hortifruti">
+<meta property="og:title" content="Naturalle Hortifruti, hortifruti na CEASA-GO">
+<meta property="og:description" content="Hortifruti selecionado com entrega dentro da CEASA-GO, em Goiânia. Mande sua lista pelo WhatsApp (62) 99920-8054 e receba tudo separado e conferido.">
+<meta property="og:url" content="https://naturallehortifruti.com.br/">
 <meta property="og:image" content="https://naturallehortifruti.com.br/img/compartilhar.jpg">
-<meta property="og:url" content="https://naturallehortifruti.com.br/jogos/">
-<title>Jogos | Naturalle Hortifruti</title>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;background:#04140A;color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1160px;margin:0 auto;padding:16px 24px;border-bottom:1px solid #14301D}
-.topo img{height:40px;display:block}
-.topo a.volta{font-size:15px;font-weight:500;color:#C5D6C0;text-decoration:none;border:1px solid #2C5537;border-radius:12px;padding:10px 14px}
-.topo a.volta:hover{color:#fff;border-color:#4E8A5B}
-main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
-.tit{font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0 0 10px}
-.sub{margin:0 0 36px;color:#B4C7AF;font-size:18px;max-width:640px}
-.abas{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
-.abas button{background:#0B2213;border:1px solid #2C5537;color:#C5D6C0;border-radius:999px;padding:11px 18px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
-.abas button[aria-selected="true"]{background:#B8F36A;border-color:#B8F36A;color:#04140A}
-.painel{background:#071B0E;border:1px solid #1C3D26;border-radius:28px;overflow:hidden}
-.painel[hidden]{display:none}
-.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 28px 0}
-.cab h2{margin:0 0 4px;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:clamp(24px,3.4vw,32px)}
-.cab p{margin:0;color:#B4C7AF;font-size:15px;max-width:520px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#B8F36A;color:#04140A;border:0;border-radius:14px;padding:14px 22px;font:600 16px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
-.btn:hover{background:#C9F88A;transform:translateY(-1px)}
-.btn.sec{background:transparent;color:#B8F36A;border:1px solid #B8F36A}
-.btn.sec:hover{background:#0B2213}
-
-/* Jogo 1: Monte sua caixa */
-.cats{display:flex;gap:6px;flex-wrap:wrap;padding:18px 28px 0}
-.cats button{background:transparent;border:1px solid #2C5537;color:#C5D6C0;border-radius:10px;padding:8px 12px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
-.cats button.on{border-color:#B8F36A;color:#fff;background:#0B2213}
-.mesa{position:relative;height:clamp(440px,62vh,580px);margin-top:8px;user-select:none;-webkit-user-select:none;transition:background-color .6s}
-.mesa .cx{position:absolute;left:50%;bottom:6%;width:min(46%,380px);transform:translateX(-50%);pointer-events:none}
-.mesa .cx img{width:100%;display:block;filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
-.mesa .cx.pula{animation:pula .35s ease}
-@keyframes pula{50%{transform:translateX(-50%) scale(1.04) translateY(4px)}}
-.mesa .pc{position:absolute;width:clamp(74px,11vw,120px);aspect-ratio:1;cursor:grab;touch-action:none;transition:transform .2s}
-.mesa .pc img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(0,0,0,.4))}
-.mesa .pc:hover{transform:scale(1.08)}
-.mesa .pc.pega{cursor:grabbing;transform:scale(1.15);z-index:5;transition:none}
-.mesa .pc.dentro{transition:left .45s cubic-bezier(.3,.7,.3,1),top .45s cubic-bezier(.3,.7,.3,1),transform .45s,opacity .45s;opacity:0;transform:scale(.3)}
-.mesa .alvo{position:absolute;left:50%;bottom:6%;width:min(46%,380px);aspect-ratio:1.1;transform:translateX(-50%);border-radius:24px;border:2px dashed rgba(184,243,106,0);transition:border-color .2s;pointer-events:none}
-.mesa .alvo.perto{border-color:rgba(184,243,106,.7)}
-.placar{position:absolute;left:24px;top:16px;font-size:14px;font-weight:600;color:#C5D6C0;background:rgba(4,20,10,.6);border:1px solid #1C3D26;border-radius:999px;padding:8px 14px}
-.dica{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:#8FB39A;pointer-events:none}
-.pronto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:rgba(4,20,10,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s}
-.pronto.on{opacity:1;pointer-events:auto}
-.pronto h3{margin:0;font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:clamp(26px,4vw,36px)}
-.pronto p{margin:0;color:#C5D6C0;max-width:420px}
-.pronto .bts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-
-/* Enche a Caixa e Confere o Pedido */
-.quadra{position:relative;margin-top:0;height:clamp(460px,66vh,600px);background:radial-gradient(70% 60% at 50% 30%,#0F2E19,#061509);user-select:none;-webkit-user-select:none}
-.quadra.jogando{touch-action:none}
-.quadra canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hud{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
-.hud span{font-size:15px;font-weight:600;background:rgba(4,20,10,.65);border:1px solid #1C3D26;border-radius:999px;padding:8px 14px}
-.hud b{color:#B8F36A}
-.tela{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:rgba(4,20,10,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.tela[hidden]{display:none}
-.tela h3{margin:0;font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:clamp(28px,4.4vw,40px);line-height:1.1}
-.tela p{margin:0;color:#C5D6C0;max-width:440px;font-size:16px}
-.tela .rec{font-size:14px;color:#8FB39A}
-.tela .bts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-.pts{position:absolute;font:700 20px Inter,system-ui,sans-serif;color:#B8F36A;pointer-events:none;animation:sobe .7s ease-out forwards}
-@keyframes sobe{to{transform:translateY(-40px);opacity:0}}
-
-.modo{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-/* Seletor de nível (vale para o jogo livre) */
-.niveis{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:4px}
-.niveis>span{font-size:14px;color:#B4C7AF}
-.niveis>div{display:inline-flex;border:1px solid #2C5537;border-radius:12px;padding:3px;gap:3px;background:#0B2213}
-.niveis button{border:0;background:transparent;color:#C5D6C0;font:600 14px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:9px;cursor:pointer;min-width:78px}
-.niveis button[aria-checked="true"]{background:#B8F36A;color:#04140A}
-.niveis button:focus-visible{outline:2px solid #B8F36A;outline-offset:2px}
-.medalha{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font:700 14px Inter,system-ui,sans-serif;letter-spacing:.06em;color:#04140A;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.4)}
-.medalha.bronze{background:radial-gradient(circle at 35% 30%,#F0C08A,#A8652C)}
-.medalha.prata{background:radial-gradient(circle at 35% 30%,#FFFFFF,#9FA9AE)}
-.medalha.ouro{background:radial-gradient(circle at 35% 30%,#FFF1A8,#D9A520)}
-.medalha[hidden]{display:none}
-.hud .mult{transition:transform .15s}
-.hud .mult.on{color:#04140A;background:#B8F36A;border-color:#B8F36A}
-.fase{position:absolute;left:0;right:0;top:38%;text-align:center;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:clamp(28px,5vw,44px);color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5);pointer-events:none;opacity:0}
-.fase.on{animation:fase 1.6s ease forwards}
-@keyframes fase{0%{opacity:0;transform:scale(.9)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
-.regras{margin:6px 0 0;padding:0;list-style:none;color:#C5D6C0;font-size:15px;line-height:1.6}
-.ticket{position:absolute;left:50%;top:64px;transform:translateX(-50%);width:min(92%,560px);background:#F7F3E8;color:#1B1B1B;border-radius:10px;padding:10px 14px 12px;box-shadow:0 12px 30px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif}
-.ticket[hidden]{display:none}
-.ticket h4{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.06em;color:#5A5A5A;text-transform:uppercase;display:flex;justify-content:space-between}
-.ticket ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px}
-.ticket li{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
-.ticket li img{width:34px;height:34px;object-fit:contain}
-.ticket li small{font-weight:500;color:#6B6B6B}
-.ticket li.ok{color:#2E7D32;text-decoration:line-through}
-.ticket li.ok small{color:#2E7D32}
-.ticket.pisca{animation:pisca .5s ease}
-@keyframes pisca{30%{box-shadow:0 0 0 4px #B8F36A,0 12px 30px rgba(0,0,0,.35)}}
-.hud{align-items:center}
-.pausa{pointer-events:auto;width:38px;height:38px;flex:none;border-radius:50%;border:1px solid #2C5537;background:rgba(4,20,10,.75);color:#fff;font:700 13px Inter,system-ui,sans-serif;letter-spacing:1px;cursor:pointer}
-.pausa:hover{border-color:#B8F36A}
-.pausa[hidden]{display:none}
-@media (max-width:700px){.hud{left:10px;right:10px;top:10px;gap:6px}.hud span{font-size:13px;padding:6px 10px;white-space:nowrap}.pausa{width:32px;height:32px;font-size:11px}.ticket{top:52px;padding:8px 10px 10px}.ticket li{font-size:13px}.ticket li img{width:28px;height:28px}}
-@media (max-width:700px){
-  main{padding:28px 16px 48px}
-  .cab{padding:20px 18px 0}.cats{padding:14px 18px 0}
-  .mesa .cx,.mesa .alvo{width:min(62%,280px)}
-  .placar{left:12px;top:10px}
-  .topo{padding:12px 16px}.topo img{height:34px}
+html{scroll-behavior:smooth}
+body{margin:0;background:#04140A;-webkit-font-smoothing:antialiased}
+a{color:#B8F36A}a:hover{color:#D4FA9E}
+img{max-width:100%}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.cat{background:#0B2213;border:1px solid #1C3D26;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.chip{border:1px solid #2C5537;border-radius:999px;padding:6px 12px;color:#EAF2E6}
+.cat{position:relative}
+.tg{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.ext{display:none}.tg:checked~.chips .ext{display:block}
+.ver{align-self:flex-start;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;margin-top:-8px;color:#B8F36A;font-weight:600;font-size:15px}
+.ver .fecha,.tg:checked~.ver .abre{display:none}.tg:checked~.ver .fecha{display:inline}
+.tg:focus-visible~.ver{outline:2px solid #B8F36A;outline-offset:2px;border-radius:6px}
+.so-cel{display:none}
+@media (min-width:960px){.hero-foto{aspect-ratio:auto!important;height:100%;max-height:640px;flex:1}}
+@media (min-width:960px){
+#contato2>div>div:first-child>.zap-previa{flex:1 1 0;min-height:180px}
+.zp-balao{flex:1;min-height:0;display:flex;flex-direction:column}
+.zp-balao pre{flex:1;min-height:0;max-height:none!important;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#3F7A4C transparent}
+.zp-balao pre::-webkit-scrollbar{width:6px}.zp-balao pre::-webkit-scrollbar-thumb{background:#3F7A4C;border-radius:6px}.zp-balao pre::-webkit-scrollbar-track{background:transparent}
 }
-@media (prefers-reduced-motion:reduce){.mesa .cx.pula{animation:none}}
-/* Marca na página */
-.topo-bts{display:flex;gap:10px;align-items:center}
-.topo a.pedir{font-size:15px;font-weight:600;color:#04140A;background:#B8F36A;text-decoration:none;border-radius:12px;padding:11px 16px;white-space:nowrap}
-.topo a.pedir:hover{background:#CBF78F}
-.marca-agua{position:absolute;left:50%;top:50%;width:min(56%,420px);transform:translate(-50%,-10%);opacity:.07;pointer-events:none}
-.tela .logo-fim{height:34px;width:auto;display:block;margin:0 auto 4px;opacity:.95}
-.tela .medalha{flex:none}
-@media (max-width:700px){.tela{gap:10px}.tela .logo-fim{height:26px}.tela .medalha{width:72px;height:72px;font-size:12px}.tela .frase-fim{font-size:13px}}
-.tela .frase-fim{font-size:14px;color:#B8F36A;margin:0}
-.quem{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;border:1px solid #1C3D26;border-radius:28px;padding:32px 36px;background:radial-gradient(120% 160% at 0% 0%,#0F2E1A 0%,#071B0E 60%)}
-.quem h2{margin:0 0 10px;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:clamp(26px,3.6vw,36px);line-height:1.1}
-.quem p{margin:0;color:#C5D6C0;font-size:17px;line-height:1.55;max-width:600px}
-.quem .bts{display:flex;gap:10px;flex-wrap:wrap}
-.rodape{border-top:1px solid #14301D;padding:44px 24px 28px;color:#B4C7AF;font-size:15px}
-.rodape-in{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
-.rodape img{height:72px;width:auto;display:block;margin-bottom:10px}
-.rodape nav{display:flex;flex-direction:column;gap:4px}
-.rodape nav a{color:#EAF2E6;text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
-.rodape nav a:hover{color:#fff}
-.rodape .copy{max-width:1160px;margin:24px auto 0;border-top:1px solid #14301D;padding-top:18px;font-size:13px;color:#8FAA8A}
-@media (max-width:700px){
-  .topo-bts{gap:8px}.topo a.volta{font-size:13px;padding:9px 10px}.topo a.pedir{font-size:13px;padding:10px 12px}
-  .quem{grid-template-columns:1fr;padding:26px 22px;text-align:center}.quem p{margin:0 auto;font-size:16px}.quem .bts{justify-content:center}.quem .bts .btn{flex:1 1 100%}
-  .rodape-in{flex-direction:column;text-align:center}.rodape img{margin:0 auto 10px}.rodape nav{align-items:center}.rodape .copy{text-align:center}
+.cena{position:relative;overflow:hidden;margin:40px -24px 72px;min-height:640px;height:min(88vh,760px);background:#3A1F08;transition:background-color .9s ease;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.cena::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 62% 50%,rgba(255,255,255,.10),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.35));pointer-events:none}
+.cena .palco{position:relative;max-width:1160px;height:100%;margin:0 auto;padding:0 24px}
+.cena .palavra{position:absolute;left:0;right:0;top:27%;transform:translateY(-50%);text-align:center;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:200px;line-height:.9;letter-spacing:-.02em;color:var(--palavra,#FFD49A);white-space:nowrap;pointer-events:none}
+.cena .palavra span{display:inline-block}
+.cena .prato{position:absolute;left:63%;top:54%;width:min(48vw,580px);aspect-ratio:1;margin:calc(min(48vw,580px)/-2) 0 0 calc(min(48vw,580px)/-2);z-index:1}
+.cena .prato img{width:100%;height:100%;object-fit:contain;display:block}
+.cena .prato::after{content:"";position:absolute;left:8%;right:8%;bottom:-2%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);z-index:-1}
+.cena .peca{position:absolute;width:var(--t);aspect-ratio:1;left:var(--x);top:var(--y);margin:calc(var(--t)/-2) 0 0 calc(var(--t)/-2);pointer-events:none}
+.cena .peca i{display:block;width:100%;height:100%;animation:cnFlutua var(--d,6s) ease-in-out infinite alternate}
+.cena .peca img{width:100%;height:100%;object-fit:contain;display:block;position:relative}
+.cena .peca i{position:relative}
+.cena .peca i::before{content:"";position:absolute;left:18%;right:18%;bottom:-10%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),transparent);transition:transform .2s,opacity .2s}
+@keyframes cnFlutua{from{transform:translateY(-8px) rotate(-6deg)}to{transform:translateY(10px) rotate(8deg)}}
+.cena .texto{position:absolute;left:24px;top:62%;transform:translateY(-50%);width:min(36%,400px);display:flex;flex-direction:column;gap:14px;z-index:3}
+.cena .num{font-size:14px;font-weight:600;letter-spacing:.12em;color:rgba(255,255,255,.75)}
+.cena h3{margin:0;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,46px);line-height:1.02;color:#fff}
+.cena .texto p{margin:0;font-size:17px;line-height:1.5;color:rgba(255,255,255,.88)}
+.cena .btn{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:10px;background:#B8F36A;color:#04140A!important;text-decoration:none;font-weight:600;font-size:16px;padding:14px 22px;border-radius:14px;transition:transform .2s}
+.cena .btn:hover{transform:translateY(-2px)}
+.cena .ctrl{position:absolute;left:max(24px,calc(50% - 556px));bottom:34px;display:flex;align-items:center;gap:14px;z-index:4}
+.cena .seta{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:background .2s;font-family:inherit}
+.cena .seta:hover{background:rgba(255,255,255,.14)}
+.cena .pontos{display:flex;gap:8px}
+.cena .pontos button{width:28px;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,.3);padding:0;cursor:pointer;transition:background .3s,width .3s}
+.cena .pontos button.on{background:#fff;width:44px}
+@media (max-width:760px){
+.cena{height:auto;min-height:0;padding:22px 0 80px;margin-top:28px}
+.cena .palco{display:flex;flex-direction:column;align-items:center;height:auto}
+.cena .palavra{position:relative;top:auto;transform:none;margin-bottom:-26px;z-index:0}
+.cena .prato{position:relative;left:auto;top:auto;margin:0;width:min(64vw,300px)}
+.cena .pecas{position:absolute;z-index:2}
+.cena .texto{position:relative;left:auto;top:auto;transform:none;width:100%;margin-top:14px;gap:8px}
+.cena h3{font-size:28px}
+.cena .texto p{font-size:15px;line-height:1.45}
+.cena .btn{align-self:stretch;justify-content:center;padding:13px 18px;margin-top:4px}
+.cena .ctrl{left:24px;right:24px;bottom:18px;justify-content:space-between}
 }
-@media (max-width:380px){.topo img{height:28px}.topo a.volta{display:none}.tela{gap:8px;padding:16px}.tela .logo-fim{height:22px}.tela .medalha{width:58px;height:58px;font-size:11px}.tela h3{font-size:24px}.tela .btn{padding:12px 16px;font-size:15px}}
+@media (min-width:761px) and (max-width:1100px){.cena .peca:nth-child(4){display:none}.cena .texto{width:40%}}
+@media (max-width:760px){.cena{margin-bottom:56px}}
+.cena .pecas{pointer-events:none}
+.cena .pecas.arrastando{z-index:6!important}
+.cena .peca{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cena .peca img{-webkit-user-drag:none;user-select:none}
+@media (min-width:960px){.cena .peca{cursor:grab;transition:scale .2s}.cena .peca:hover{scale:1.06}.cena .peca.pegando{cursor:grabbing;scale:1.14;z-index:5}.cena .peca.pegando i::before{transform:translateY(30px) scale(1.25);opacity:.8}}
+.cena .prato.arrastando{z-index:6}
+.cena .prato img{-webkit-user-drag:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+@media (min-width:960px){.cena .prato img{cursor:grab;transition:scale .25s}.cena .prato img:hover{scale:1.02}.cena .prato img.pegando{cursor:grabbing;scale:1.06}}
+@keyframes cnFlutuaSuave{from{transform:translateY(-4px) rotate(-3deg)}to{transform:translateY(5px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.cena .peca i{animation-name:cnFlutuaSuave;animation-duration:calc(var(--d,6s) * 1.6)}}
+.zap-previa,.zap-flut{display:none}
+@media (max-width:700px){
+#contato2{padding-bottom:48px!important}
+#contato2>div{flex-direction:column;flex-wrap:nowrap!important;gap:12px!important;padding:20px 18px!important;border-radius:22px!important}
+#contato2>div>div:first-child{display:contents!important}
+#contato2 h2{font-size:28px!important}
+#contato2 h2+p{font-size:16px!important;line-height:1.45;margin-top:-4px!important}
+#contato2>div>div:first-child>a{order:3;align-self:stretch!important;margin-top:4px!important;padding:10px 14px!important;gap:12px!important;border-radius:14px!important}
+#contato2>div>div:first-child>a svg{width:22px;height:22px}
+#contato2>div>div:first-child>a span span:last-child{font-size:17px!important}
+#fCot{flex:none!important;gap:10px!important;margin-top:4px}
+#fCot label{font-size:13px!important;margin-bottom:4px!important}
+#fCot input,#fCot select,#fCot textarea{padding:10px 12px!important;border-radius:10px!important}
+#fCot textarea{min-height:92px!important}
+#fCot button{padding:14px!important;margin-top:2px}
+#eNome:empty,#eItens:empty{display:none}
+}
+@media (min-width:960px){
+.hero-dir{min-height:0}
+.hero-moldura{flex:1;max-height:640px;overflow:hidden;border-radius:22px;position:relative}
+.hero-moldura .hero-foto{height:100%;max-height:none;border-radius:0!important;will-change:transform}
+.fx section{scroll-margin-top:72px}
+.fx .topo{position:sticky;top:0;z-index:50;background:rgba(4,20,10,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:padding .3s,background .3s}
+.fx .topo.fino{padding-top:10px!important;padding-bottom:10px!important;background:rgba(4,20,10,.92)}
+.fx .topo .logo{transition:height .3s}.fx .topo.fino .logo{height:38px!important}
+.fx .nl{position:relative;transition:color .2s}.fx .nl:hover,.fx .nl.ativo{color:#fff!important}
+.fx .nl::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:#B8F36A;transform:scaleX(0);transition:transform .25s}
+.fx .nl.ativo::after{transform:scaleX(1)}
+.fx .cta,.fx .grp-btn,.fx #fCot button{transition:transform .2s,background .2s}.fx .cta:hover,.fx .grp-btn:hover,.fx #fCot button:hover{transform:translateY(-2px);background:#C9F88A!important}
+.card-i{position:relative;overflow:hidden;transition:transform .3s,border-color .3s,opacity .6s,translate .6s}
+.card-i::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(184,243,106,.12),transparent 70%)}
+.card-i>*{position:relative}
+.card-i:hover{transform:translateY(-4px);border-color:#3F7A4C!important}.card-i:hover::before{opacity:1}
+.rv{opacity:0;translate:0 24px;transition:opacity .6s ease,translate .6s ease,transform .3s,border-color .3s}
+.rv.vis{opacity:1;translate:0 0}
+.zap-previa{display:flex;flex-direction:column;gap:10px;margin-top:18px;max-width:420px}
+.zp-t{margin:0;font-size:14px;color:#B4C7AF}
+.zp-balao{position:relative;background:#144D2C;border-radius:14px 14px 14px 4px;padding:14px 16px 24px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.zp-balao pre{margin:0;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;color:#EAF2E6;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto}
+.zp-vazio{color:#8FB39A;font-style:italic}
+.zp-hora{position:absolute;right:12px;bottom:6px;font-size:12px;color:#9CC4A8}
+.zap-flut{display:flex;position:fixed;right:24px;bottom:24px;z-index:60;align-items:center;gap:10px;background:#B8F36A;color:#04140A!important;text-decoration:none;font-weight:600;font-size:16px;padding:14px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+.zap-flut.on{opacity:1;transform:none;pointer-events:auto}.zap-flut:hover{background:#C9F88A}
+}
+@media (min-width:960px) and (prefers-reduced-motion:reduce){.card-i,.card-i:hover,.zap-flut{transform:none!important;transition:none}}
+@media (max-width:959px){
+.fx-cel section{scroll-margin-top:64px}
+.fx-cel .topo{position:sticky;top:0;z-index:50;background:rgba(4,20,10,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:padding .3s}
+.fx-cel .topo.fino{padding-top:8px!important;padding-bottom:8px!important}
+.fx-cel .topo .logo{transition:height .3s}.fx-cel .topo.fino .logo{height:32px!important}
+.fx-cel .card-i{transition:transform .15s,opacity .45s,translate .45s}
+.fx-cel .card-i:active{transform:scale(.97)}
+.fx-cel .rv{opacity:0;translate:0 16px;transition:opacity .45s ease,translate .45s ease,transform .15s}
+.fx-cel .rv.vis{opacity:1;translate:0 0}
+.fx-cel .zap-flut{display:flex;position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;align-items:center;justify-content:center;background:#B8F36A;color:#04140A!important;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .25s,transform .25s}
+.fx-cel .zap-flut span{display:none}
+.fx-cel .zap-flut svg{width:26px;height:26px}
+.fx-cel .zap-flut.on{opacity:1;transform:none;pointer-events:auto}
+}
+@media (max-width:959px) and (prefers-reduced-motion:reduce){.fx-cel .rv{opacity:1;translate:none}.fx-cel .zap-flut{transition:none}}
+.cx{position:relative;background:#04140A;height:220vh}
+.cx-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 24px;box-sizing:border-box;overflow:hidden}
+.cx-cv{width:min(100%,900px);aspect-ratio:16/9}
+.cx-frases{position:relative;width:100%;max-width:900px;height:2.4em;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:700;font-size:clamp(26px,4.6vw,46px);line-height:1.1;color:#fff;text-align:center}
+.cx-f{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(12px);transition:opacity .45s,transform .45s}
+.cx-f.on{opacity:1;transform:none}
+.cx-parado{height:auto}.cx-parado .cx-sticky{position:static;height:auto;padding:40px 24px}.cx-parado .cx-frases{height:auto;display:flex;flex-direction:column;gap:8px}.cx-parado .cx-f{position:static;opacity:1;transform:none}
+@media (max-width:700px){.cx{display:none}.cx-x{height:180vh}.cx-sticky{padding:0}.cx-cv{aspect-ratio:5/4;width:100%}.cx-frases{height:2.4em;padding:0 24px;box-sizing:border-box}}
+@media (prefers-reduced-motion:reduce){.cx-f{transition:none}}
+@media (max-width:700px){.ft{flex-direction:column;align-items:center!important;text-align:center}.ft-marca{align-items:center}.ft-marca img{align-self:center!important}.ft nav{align-items:center}.ft-copy{text-align:center}}
+.grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:700px){.grp{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grp>div{padding:14px!important;border-radius:14px!important}.grp h3{font-size:17px!important}.gex{font-size:13px!important}.grp-btn{align-self:stretch!important;font-size:15px!important;padding:15px 16px!important;white-space:nowrap}}
+@media (max-width:700px){.topo{padding:12px 20px!important}.hero{padding-top:28px!important;padding-bottom:56px!important}.topo-in{flex-wrap:nowrap!important}.logo{height:38px!important}.nl{display:none!important}.cta{font-size:14px!important;padding:10px 14px!important;white-space:nowrap}.ext{display:block!important}.ver{display:none!important}.chips{gap:6px}.chip{font-size:13px;padding:5px 10px}}
+@media (max-width:1000px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.so-cel{display:block}.cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:0 24px 8px;scroll-padding-left:24px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}.cat{flex:0 0 84%;scroll-snap-align:start;padding:22px}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WholesaleStore", "name": "Naturalle Hortifruti", "description": "Hortifruti selecionado com entrega dentro da CEASA-GO, em Goiânia. Mande sua lista pelo WhatsApp (62) 99920-8054 e receba tudo separado e conferido.", "url": "https://naturallehortifruti.com.br/", "logo": "https://naturallehortifruti.com.br/img/logo.png", "image": "https://naturallehortifruti.com.br/img/compartilhar.jpg", "telephone": "+55 62 99920-8054", "address": {"@type": "PostalAddress", "streetAddress": "CEASA-GO", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR"}, "areaServed": "CEASA-GO, Goiânia", "sameAs": ["https://instagram.com/naturallehortifrut"]}</script>
 </head>
 <body>
-<header class="topo">
-  <a href="https://naturallehortifruti.com.br/" aria-label="Ir para o site da Naturalle"><img src="/img/logo-compacta.webp" alt="Naturalle Hortifruti"></a>
-  <div class="topo-bts"><a class="volta" href="/">Voltar para o site</a><a class="pedir" href="https://wa.me/5562999208054?text=Ol%C3%A1!%20Tenho%20um%20com%C3%A9rcio%20e%20vim%20pelos%20jogos%20do%20site.%20Quero%20uma%20cota%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir cotação</a></div>
+<div style="font-family: Inter, system-ui, sans-serif; color: #EAF2E6; background: #04140A; line-height: 1.6">
+
+<header class="topo" style="padding: 18px 24px; border-bottom: 1px solid #14301D">
+<div class="topo-in" style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#topo" style="display: block; line-height: 0"><img src="img/logo-compacta.webp" alt="Naturalle Hortifruti" class="logo" style="height: 46px; width: auto; display: block"></a>
+<nav aria-label="Menu" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
+<a class="nl" href="#confianca" style="color: #C5D6C0; text-decoration: none; font-size: 15px">Por que a Naturalle</a>
+<a class="nl" href="#produtos2" style="color: #C5D6C0; text-decoration: none; font-size: 15px">Produtos</a>
+<a class="nl" href="#contato2" style="color: #C5D6C0; text-decoration: none; font-size: 15px">Contato</a>
+<a class="cta" href="https://wa.me/5562999208054?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20uma%20cota%C3%A7%C3%A3o." style="background: #B8F36A; color: #04140A; text-decoration: none; font-weight: 600; font-size: 15px; padding: 11px 20px; border-radius: 12px">Pedir cotação</a>
+</nav>
+</div>
 </header>
-<main>
-  <h1 class="tit">Jogue com a Naturalle</h1>
-  <p class="sub">Hortifrúti da CEASA-GO para supermercados, restaurantes e todo tipo de comércio de alimentos. Jogue, desafie os amigos e, quando quiser, peça sua cotação pelo WhatsApp.</p>
-  <div class="abas" role="tablist">
-    <button role="tab" aria-selected="true" aria-controls="pn1" id="ab1">Enche a Caixa</button>
-    <button role="tab" aria-selected="false" aria-controls="pn2" id="ab2">Confere o Pedido</button>
-  </div>
-  <section class="painel" id="pn1" role="tabpanel" aria-labelledby="ab1">
-    <div class="cab"><div><h2>Enche a Caixa</h2><p>Mexa a caixa e pegue o que cai. Vale o mouse, o dedo ou as setas do teclado. São 30 segundos.</p></div></div>
 
-    <div class="quadra" id="quadra" style="margin-top:18px">
-      <canvas id="cv"></canvas>
-      <img class="marca-agua" src="/img/logo.webp" alt="">
-      <div class="hud"><span>Pontos: <b id="hPts">0</b></span><span class="mult" id="hMult">x1</span><span>Tempo: <b id="hTempo">30</b>s</span><button class="pausa" id="hPausa" type="button" aria-label="Pausar" hidden>II</button></div>
-      <div class="fase" id="fase"></div>
-      <div class="tela" id="tIni">
-        <h3>Quantos você consegue pegar?</h3>
-        <ul class="regras">
-          <li>Pegue vários seguidos e os pontos multiplicam: x2, x3.</li>
-          <li>O dourado vale 5 pontos.</li>
-          <li>Fuja dos estragados: tiram 3 pontos e zeram a sequência.</li>
-        </ul>
-        <p class="rec" id="recIni"></p>
-        <div class="niveis" id="jNiveis"><span>Nível do jogo livre</span><div role="radiogroup" aria-label="Nível do jogo livre"><button type="button" role="radio" data-n="0">Fácil</button><button type="button" role="radio" data-n="1">Médio</button><button type="button" role="radio" data-n="2">Difícil</button></div></div>
-        <div class="bts modo"><button class="btn" id="jDesafio" type="button">Desafio de hoje</button><button class="btn sec" id="jLivre" type="button">Jogo livre</button></div>
-      </div>
-      <div class="tela" id="hTelaPausa" hidden>
-        <h3>Jogo pausado</h3>
-        <div class="bts"><button class="btn" id="hContinuar" type="button">Continuar</button><button class="btn sec" id="hSair" type="button">Sair do jogo</button></div>
-      </div>
-      <div class="tela" id="tFim" hidden>
-        <img class="logo-fim" src="/img/logo-compacta.webp" alt="Naturalle">
-        <div class="medalha" id="medalha" hidden></div>
-        <h3 id="fimTit"></h3>
-        <p id="fimFalta"></p>
-        <p class="rec" id="recFim"></p>
-        <p class="frase-fim">Na Naturalle a caixa chega cheia de verdade.</p>
-        <div class="bts"><button class="btn" id="compartilhar" type="button" hidden>Desafiar alguém</button><a class="btn sec" id="fimPedir" href="#" target="_blank" rel="noopener">Tem comércio? Peça sua cotação</a></div>
-        <div class="bts"><button class="btn sec" id="denovo" type="button">Jogar de novo</button></div>
-      </div>
-    </div>
-  </section>
+<section id="topo" class="hero" style="padding: 56px 24px 80px">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: stretch; gap: 56px">
+<div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-top: 24px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; color: #FFFFFF; display: flex; flex-direction: column; gap: 10px"><span style="font-size: clamp(40px, 7.4vw, 72px); line-height: 1.04; letter-spacing: -0.015em">Hortifruti selecionado.</span><span style="font-size: clamp(26px, 4.2vw, 40px); line-height: 1.15; letter-spacing: -0.01em; color: #EAF2E6">Você manda a lista, a gente entrega <span style="color: #B8F36A">pronto</span>.</span></h1>
+<p style="margin: 0; font-size: 19px; color: #B4C7AF; max-width: 540px">Frutas, verduras e legumes para quem compra na <span style="white-space: nowrap">CEASA-GO</span>, tudo separado e conferido.</p>
+<div style="background: #0B2213; border: 1px solid #1C3D26; border-radius: 22px; padding: 22px; margin-top: 6px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-weight: 600; color: #FFFFFF; font-size: 17px">Como cuidamos do seu pedido</span>
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #B8F36A; color: #04140A; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">1</span>
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600; color: #FFFFFF">Recebido</span><span style="font-size: 14px; color: #B4C7AF">Registrado no nosso sistema assim que chega.</span></span>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #B8F36A; color: #04140A; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">2</span>
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600; color: #FFFFFF">Separado e conferido</span><span style="font-size: 14px; color: #B4C7AF">Item por item, antes de sair.</span></span>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #B8F36A; color: #04140A; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">3</span>
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600; color: #FFFFFF">Entregue na CEASA</span><span style="font-size: 14px; color: #B4C7AF">No seu box ou veículo, dentro da CEASA-GO.</span></span>
+</div>
+</div>
+</div>
 
-  <section class="painel" id="pn2" role="tabpanel" aria-labelledby="ab2" hidden>
-    <div class="cab"><div><h2>Confere o Pedido</h2><p>Os produtos passam na esteira. Toque só no que está no pedido do cliente. São 40 segundos.</p></div></div>
-    <div class="quadra" id="cQuadra" style="margin-top:18px">
-      <canvas id="cCv"></canvas>
-      <img class="marca-agua" src="/img/logo.webp" alt="">
-      <div class="hud"><span>Pontos: <b id="cPts">0</b></span><span class="mult" id="cNum">Pedido 1</span><span>Tempo: <b id="cTempo">40</b>s</span><button class="pausa" id="cPausa" type="button" aria-label="Pausar" hidden>II</button></div>
-      <div class="ticket" id="cTicket" aria-live="polite"></div>
-      <div class="fase" id="cAviso"></div>
-      <div class="tela" id="cIni">
-        <h3>Confira o pedido antes que passe</h3>
-        <ul class="regras">
-          <li>Toque no produto certo para separar: +1.</li>
-          <li>Pedido completo vale +5, e o próximo vem maior.</li>
-          <li>Produto fora do pedido tira 2. Estragado tira 3.</li>
-        </ul>
-        <p class="rec" id="cRecIni"></p>
-        <div class="niveis" id="cNiveis"><span>Nível do jogo livre</span><div role="radiogroup" aria-label="Nível do jogo livre"><button type="button" role="radio" data-n="0">Fácil</button><button type="button" role="radio" data-n="1">Médio</button><button type="button" role="radio" data-n="2">Difícil</button></div></div>
-        <div class="bts modo"><button class="btn" id="cDesafio" type="button">Desafio de hoje</button><button class="btn sec" id="cLivre" type="button">Jogo livre</button></div>
-      </div>
-      <div class="tela" id="cTelaPausa" hidden>
-        <h3>Jogo pausado</h3>
-        <div class="bts"><button class="btn" id="cContinuar" type="button">Continuar</button><button class="btn sec" id="cSair" type="button">Sair do jogo</button></div>
-      </div>
-      <div class="tela" id="cFim" hidden>
-        <img class="logo-fim" src="/img/logo-compacta.webp" alt="Naturalle">
-        <div class="medalha" id="cMedalha" hidden></div>
-        <h3 id="cFimTit"></h3>
-        <p id="cFimFalta"></p>
-        <p class="rec" id="cRecFim"></p>
-        <p class="frase-fim">Na Naturalle todo pedido é conferido assim, item por item.</p>
-        <div class="bts"><button class="btn" id="cCompartilhar" type="button" hidden>Desafiar alguém</button><a class="btn sec" id="cPedir" href="#" target="_blank" rel="noopener">Tem comércio? Peça sua cotação</a></div>
-        <div class="bts"><button class="btn sec" id="cDenovo" type="button">Jogar de novo</button></div>
-      </div>
-    </div>
-  </section>
-  <section class="quem" aria-labelledby="quemTit">
-    <div>
-      <h2 id="quemTit">Quem é a Naturalle</h2>
-      <p>Fornecemos frutas, verduras e legumes selecionados na CEASA-GO para supermercados, mercadinhos, restaurantes, lanchonetes, hotéis, cozinhas industriais e hortifrútis. Você manda a lista pelo WhatsApp e recebe tudo separado e conferido.</p>
-    </div>
-    <div class="bts"><a class="btn" href="https://wa.me/5562999208054?text=Ol%C3%A1!%20Tenho%20um%20com%C3%A9rcio%20e%20vim%20pelos%20jogos%20do%20site.%20Quero%20uma%20cota%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir pelo WhatsApp</a><a class="btn sec" href="https://naturallehortifruti.com.br/">Ver o site</a></div>
-  </section>
-</main>
-<footer class="rodape">
-  <div class="rodape-in">
-    <div><img src="/img/logo.webp" alt="Naturalle Hortifruti" loading="lazy"><span>Frutas, verduras e legumes selecionados.</span></div>
-    <nav aria-label="Contato">
-      <a href="https://instagram.com/naturallehortifrut" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg>@naturallehortifrut</a>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=CEASA%20Goi%C3%A2nia%2C%20BR-153%20KM%205%2C5%2C%20Jardim%20Guanabara%2C%20Goi%C3%A2nia%20-%20GO" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>CEASA-GO, Goiânia</a>
-    </nav>
-  </div>
-  <div class="copy">© 2027 Naturalle Hortifruti</div>
+<div class="hero-dir" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div class="hero-moldura"><picture style="display: contents"><source media="(min-width: 960px)" srcset="img/foto-produtos-pc.webp"><img src="img/foto-produtos.webp" alt="Caixas de pimentão, cenoura, vagem e quiabo" class="hero-foto" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; display: block"></picture></div>
+
+</div>
+</div>
+</section>
+
+<section id="caixa" class="cx" aria-label="Como funciona">
+<div class="cx-sticky">
+<canvas id="cxCanvas" class="cx-cv" role="img" aria-label="Caixa de hortifruti sendo enchida com tomate, cenoura, brócolis, pimentão, abobrinha e quiabo"></canvas>
+<div class="cx-frases">
+<p class="cx-f on">Tudo começa com a sua lista</p>
+<p class="cx-f">A gente busca o melhor da CEASA</p>
+<p class="cx-f">Separado, conferido e pronto pra você</p>
+</div>
+</div>
+</section>
+<section id="confianca" style="padding: 72px 24px; background: #071B0E; border-top: 1px solid #14301D; border-bottom: 1px solid #14301D">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B8F36A">Por que a Naturalle</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: clamp(32px, 6vw, 48px); line-height: 1.08; letter-spacing: -0.01em; color: #FFFFFF">Você sabe exatamente o que pediu e o que vai chegar</h2>
+</div>
+<div class="grid-c" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<div style="background: #0B2213; border: 1px solid #1C3D26; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #FFFFFF">Pedido registrado</h3>
+<p style="margin: 0; color: #B4C7AF">Seu pedido entra no nosso sistema assim que chega. Nada se perde no meio das mensagens.</p>
+</div>
+<div style="background: #0B2213; border: 1px solid #1C3D26; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L10 17l-5-5"></path></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #FFFFFF">Conferido antes de sair</h3>
+<p style="margin: 0; color: #B4C7AF">Cada item é separado e conferido caixa por caixa, com o que tem de melhor no dia.</p>
+</div>
+<div style="background: #0B2213; border: 1px solid #1C3D26; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7z"></path><circle cx="7" cy="18" r="1.8"></circle><circle cx="17" cy="18" r="1.8"></circle></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #FFFFFF">Romaneio na entrega</h3>
+<p style="margin: 0; color: #B4C7AF">Seu pedido chega no seu box ou no seu veículo, dentro da CEASA, com a lista do que foi enviado.</p>
+</div>
+<div style="background: #0B2213; border: 1px solid #1C3D26; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; color: #FFFFFF">Atendimento direto</h3>
+<p style="margin: 0; color: #B4C7AF">Você fala com quem cuida do seu pedido, pelo WhatsApp, sem robô e sem espera.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="produtos2" style="padding: 72px 24px 0">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B8F36A">Produtos</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: clamp(30px, 6vw, 48px); line-height: 1.08; letter-spacing: -0.01em; color: #FFFFFF">Se tem na CEASA, a gente consegue pra você</h2>
+<p style="margin: 0; color: #B4C7AF; font-size: 17px">Você manda a lista do que precisa e a gente busca, separa e confere. Não importa se é um item do dia a dia ou algo difícil de achar.</p>
+</div>
+</div>
+<div class="cena" id="cena" aria-roledescription="carrossel" aria-label="Categorias de produtos">
+<div class="palco">
+<div class="palavra" id="cnPalavra" aria-hidden="true"></div>
+<div class="pecas" id="cnPecas"></div>
+<div class="prato" id="cnCaixa"></div>
+<div class="texto" id="cnTexto" aria-live="polite"></div>
+</div>
+<div class="ctrl">
+<button class="seta" id="cnAnt" aria-label="Categoria anterior">&#8592;</button>
+<div class="pontos" id="cnPontos"></div>
+<button class="seta" id="cnProx" aria-label="Próxima categoria">&#8594;</button>
+</div>
+</div>
+</section>
+
+
+<section id="contato2" style="padding: 0 24px 72px">
+<div style="max-width: 1160px; margin: 0 auto; background: #071B0E; border: 1px solid #1C3D26; border-radius: 28px; padding: clamp(24px, 6vw, 56px); display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: clamp(32px, 6vw, 52px); line-height: 1.05; letter-spacing: -0.01em; color: #FFFFFF">Solicite sua cotação</h2>
+<p style="margin: 0; font-size: 18px; color: #B4C7AF">Preencha e envie pelo WhatsApp. A gente responde com o preço.</p>
+<a href="https://wa.me/5562999208054?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20uma%20cota%C3%A7%C3%A3o." style="align-self: flex-start; display: flex; align-items: center; gap: 14px; border: 1px solid #2C5537; color: #FFFFFF; text-decoration: none; padding: 14px 20px; border-radius: 16px; margin-top: 8px">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>
+<span style="display: flex; flex-direction: column"><span style="font-size: 13px; color: #B4C7AF">Prefere escrever do seu jeito?</span><span style="font-size: 20px; font-weight: 600">(62) 99920-8054</span></span>
+</a>
+<div class="zap-previa" aria-hidden="true"><p class="zp-t">Assim sua mensagem chega para a gente</p><div class="zp-balao"><pre id="zpTexto"></pre><span class="zp-hora">Agora</span></div></div>
+</div>
+<form id="fCot" novalidate="novalidate" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div><label for="fNome" style="display: block; font-size: 14px; color: #C5D6C0; margin-bottom: 6px">Seu nome</label><input id="fNome" name="nome" autocomplete="name" placeholder="Ex.: João" aria-describedby="eNome" style="width: 100%; box-sizing: border-box; background: #0B2213; border: 1px solid #2C5537; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 16px; font-family: inherit"><div id="eNome" aria-live="polite" style="font-size: 13px; color: #F7A8A8; margin-top: 4px"></div></div>
+<div><label for="fCom" style="display: block; font-size: 14px; color: #C5D6C0; margin-bottom: 6px">Comércio (se tiver)</label><input id="fCom" name="comercio" autocomplete="organization" placeholder="Ex.: Mercado Bom Preço" style="width: 100%; box-sizing: border-box; background: #0B2213; border: 1px solid #2C5537; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 16px; font-family: inherit"></div>
+<div><label for="fItens" style="display: block; font-size: 14px; color: #C5D6C0; margin-bottom: 6px">O que você precisa</label><textarea id="fItens" name="itens" rows="3" placeholder="Um item por linha&#10;Ex.: 5 cx tomate" aria-describedby="eItens" style="width: 100%; box-sizing: border-box; background: #0B2213; border: 1px solid #2C5537; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 16px; font-family: inherit; resize: vertical; min-height: 130px"></textarea><div id="eItens" aria-live="polite" style="font-size: 13px; color: #F7A8A8; margin-top: 4px"></div></div>
+<div><label for="fQuando" style="display: block; font-size: 14px; color: #C5D6C0; margin-bottom: 6px">Para quando</label><select id="fQuando" name="quando" style="width: 100%; box-sizing: border-box; background: #0B2213; border: 1px solid #2C5537; color: #FFFFFF; border-radius: 12px; padding: 13px 14px; font-size: 16px; font-family: inherit"><option>Hoje</option><option>Amanhã cedo</option><option>Outro dia, a combinar</option></select></div>
+<button type="submit" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #B8F36A; color: #04140A; border: none; border-radius: 14px; padding: 16px; font-size: 17px; font-weight: 600; font-family: inherit; cursor: pointer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>
+Enviar pelo WhatsApp</button>
+</form>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #14301D; padding: 48px 24px 28px; font-size: 15px; color: #B4C7AF">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div class="ft" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px">
+<div class="ft-marca" style="display: flex; flex-direction: column; gap: 12px; max-width: 360px">
+<img loading="lazy" decoding="async" src="img/logo.webp" alt="Naturalle Hortifruti" style="height: 84px; width: auto; display: block; align-self: flex-start">
+<span>Frutas, verduras e legumes selecionados.</span>
+</div>
+<nav aria-label="Contato" style="display: flex; flex-direction: column; gap: 4px">
+<a href="https://instagram.com/naturallehortifrut" target="_blank" rel="noopener" style="color: #EAF2E6; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg>@naturallehortifrut</a>
+<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=CEASA%20Goi%C3%A2nia%2C%20BR-153%20KM%205%2C5%2C%20Jardim%20Guanabara%2C%20Goi%C3%A2nia%20-%20GO" aria-label="Abrir a CEASA-GO no mapa" style="color: #EAF2E6; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>CEASA-GO, Goiânia</a>
+<a href="/jogos/" style="color: #EAF2E6; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8F36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5.5"></rect><path d="M7 10.5v4M5 12.5h4"></path><circle cx="15.5" cy="11.5" r="1"></circle><circle cx="17.5" cy="14" r="1"></circle></svg>Jogue com a Naturalle</a>
+</nav>
+</div>
+<div class="ft-copy" style="border-top: 1px solid #14301D; padding-top: 20px; font-size: 13px; color: #8FAA8A">© 2027 Naturalle Hortifruti</div>
+</div>
 </footer>
+<a class="zap-flut" href="https://wa.me/5562999208054?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20uma%20cota%C3%A7%C3%A3o." aria-label="Pedir cotação pelo WhatsApp"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg><span>Pedir cotação</span></a>
 
+</div>
 <script>
-// Imagens dos produtos (as mesmas das cenas do site)
-var CATS = [{"titulo": "Frutas", "bg": "#3A1F08", "caixa": "/img/cenas/caixa-frutas-p.webp", "pecas": ["/img/cenas/peca-frutas-1-p.webp", "/img/cenas/peca-frutas-2-p.webp", "/img/cenas/peca-frutas-3-p.webp", "/img/cenas/peca-frutas-4-p.webp"]}, {"titulo": "Verduras", "bg": "#0C2C16", "caixa": "/img/cenas/caixa-verduras-p.webp", "pecas": ["/img/cenas/peca-verduras-1-p.webp", "/img/cenas/peca-verduras-2-p.webp", "/img/cenas/peca-verduras-3-p.webp", "/img/cenas/peca-verduras-4-p.webp"]}, {"titulo": "Legumes", "bg": "#33100B", "caixa": "/img/cenas/caixa-legumes-p.webp", "pecas": ["/img/cenas/peca-legumes-1-p.webp", "/img/cenas/peca-legumes-2-p.webp", "/img/cenas/peca-legumes-3-p.webp", "/img/cenas/peca-legumes-4-p.webp"]}, {"titulo": "Raízes", "bg": "#2B1E13", "caixa": "/img/cenas/caixa-raizes-p.webp", "pecas": ["/img/cenas/peca-raizes-1-p.webp", "/img/cenas/peca-raizes-2-p.webp", "/img/cenas/peca-raizes-3-p.webp", "/img/cenas/peca-raizes-4-p.webp"]}, {"titulo": "Temperos", "bg": "#082824", "caixa": "/img/cenas/caixa-temperos-p.webp", "pecas": ["/img/cenas/peca-temperos-1-p.webp", "/img/cenas/peca-temperos-2-p.webp", "/img/cenas/peca-temperos-3-p.webp", "/img/cenas/peca-temperos-4-p.webp"]}, {"titulo": "Pimentas", "bg": "#2C0811", "caixa": "/img/cenas/caixa-pimentas-p.webp", "pecas": ["/img/cenas/peca-pimentas-1-p.webp", "/img/cenas/peca-pimentas-2-p.webp", "/img/cenas/peca-pimentas-3-p.webp", "/img/cenas/peca-pimentas-4-p.webp"]}];
-var WA = 'https://wa.me/5562999208054?text=';
-var LINK_JOGO = 'https://naturallehortifruti.com.br/jogos';
+function naturalleForm(){
+  var $=function(id){return document.getElementById(id)};
+  var f=$('fCot'); if(!f||f.dataset.ok) return; f.dataset.ok='1';
+  [['fNome','eNome'],['fItens','eItens']].forEach(function(p){
+    $(p[0]).addEventListener('input',function(){ $(p[1]).textContent=''; });
+  });
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var nome=$('fNome').value.trim(), com=$('fCom').value.trim(), itens=$('fItens').value.trim(), ok=true;
+    if(!nome){ $('eNome').textContent='Digite seu nome'; ok=false; }
+    if(!itens){ $('eItens').textContent='Escreva pelo menos um item'; ok=false; }
+    if(!ok) return;
+    itens=itens.split('\n').map(function(x){return x.trim()}).filter(Boolean).join('\n');
+    var t='Olá! Cotação pelo site.\n\nNome: '+nome+(com?'\nComércio: '+com:'')+'\nPara: '+$('fQuando').value+'\n\nItens:\n'+itens;
+    var url='https://wa.me/5562999208054?text='+encodeURIComponent(t);
+    // No computador abre em outra aba e o site continua aberto; no celular abre o app direto
+    if(window.matchMedia('(min-width:960px)').matches){ var w=window.open(url,'_blank'); if(w){ w.opener=null; return; } }
+    window.location.href=url;
+  });
+}
+// Animação da caixa enchendo, ligada à rolagem da página.
+// Os quadros só começam a carregar quando a seção está chegando perto da tela.
+function naturalleCaixa(quadros) {
+  var sec = document.getElementById('caixa');
+  var cv = document.getElementById('cxCanvas');
+  if (!sec || !cv || sec.dataset.ok) return;
+  sec.dataset.ok = '1';
+  var ctx = cv.getContext('2d', { alpha: false });
+  var frases = sec.querySelectorAll('.cx-f');
+  // A animação acompanha a rolagem (quem controla é a pessoa), então roda também
+  // com "reduzir movimento" ligado no sistema, como no Mac.
+  var parado = false;
+  var cel = window.matchMedia('(max-width: 700px)').matches;
+  if (cel) return; // no celular a seção fica escondida e nada é baixado
+  var lista = cel ? quadros.cel : quadros.pc;
+  var N = lista.length, imgs = new Array(N), atual = -1;
+  cv.width = cel ? 900 : 1280;
+  cv.height = 720;
 
-// Abas
-(function(){
-  var abas = [document.getElementById('ab1'), document.getElementById('ab2')];
-  abas.forEach(function(b, i){
-    b.onclick = function(){
-      abas.forEach(function(x, j){ x.setAttribute('aria-selected', i === j); document.getElementById('pn' + (j + 1)).hidden = i !== j; });
-      // Trocar de jogo pausa o que estava rolando
-      ['hPausa', 'cPausa'].forEach(function(id){ var b = document.getElementById(id); if (b && !b.hidden) b.click(); });
-      window.dispatchEvent(new Event('resize'));
+  function pronto(im) { return im && im.complete && im.naturalWidth; }
+  // Desenha o quadro i inteiro (sem misturar quadros, que deixava "rastro").
+  // Se ele ainda não baixou, usa o mais próximo que já chegou.
+  function desenhar(i) {
+    for (var d = 0; d < N; d++) {
+      var im = pronto(imgs[i - d]) ? imgs[i - d] : pronto(imgs[i + d]) ? imgs[i + d] : null;
+      if (im) { ctx.drawImage(im, 0, 0, cv.width, cv.height); return; }
+    }
+  }
+  function mostrarFrase(k) {
+    for (var j = 0; j < frases.length; j++) frases[j].classList.toggle('on', j === k);
+  }
+  // a rolagem define o alvo; a animação vai até ele aos poucos, para não dar trancos
+  var alvo = 0, mostrado = 0, rodando = false;
+  function lerRolagem() {
+    // a caixa chega vazia com a primeira frase; quando a seção prende na tela, ela enche
+    // e termina cheia na hora em que a seção solta
+    var r = sec.getBoundingClientRect(), vh = window.innerHeight;
+    var ini = 0, fim = -(r.height - vh); // enche só enquanto a seção está presa na tela // fim: quando a seção solta a tela
+    if (fim > -vh * 0.3) fim = -vh * 0.3;
+    alvo = Math.min(1, Math.max(0, (ini - r.top) / (ini - fim)));
+    mostrarFrase(alvo < 0.18 ? 0 : alvo < 0.75 ? 1 : 2);
+    if (!rodando) { rodando = true; requestAnimationFrame(passo); }
+  }
+  function passo() {
+    mostrado += (alvo - mostrado) * 0.16;
+    if (Math.abs(alvo - mostrado) < 0.002) mostrado = alvo;
+    var i = Math.round(mostrado * (N - 1));
+    if (i !== atual) { atual = i; desenhar(i); }
+    if (mostrado !== alvo) requestAnimationFrame(passo); else rodando = false;
+  }
+  function carregar(ordem) {
+    ordem.forEach(function (i) {
+      if (imgs[i]) return;
+      var im = new Image();
+      im.onload = function () { if (Math.abs(i - Math.max(atual, 0)) < 3) desenhar(Math.max(atual, 0)); };
+      im.src = lista[i];
+      // Prepara a imagem antes de desenhar: evita engasgos no Safari e em notebooks
+      if (im.decode) im.decode().catch(function () {});
+      imgs[i] = im;
+    });
+  }
+
+  if (parado) {
+    // quem desativou animações vê a caixa cheia, parada, com as três frases
+    sec.classList.add('cx-parado');
+    carregar([N - 1]);
+    imgs[N - 1].onload = function () { desenhar(N - 1); };
+    return;
+  }
+
+  // primeiro e último quadros na frente, depois um a cada 4, depois o resto
+  var ordem = [0, N - 1];
+  for (var s = 4; s >= 1; s = s === 4 ? 2 : s === 2 ? 1 : 0) {
+    for (var k = 0; k < N; k += s) ordem.push(k);
+    if (s === 1) break;
+  }
+  function iniciar() {
+    carregar(ordem);
+    window.addEventListener('scroll', lerRolagem, { passive: true });
+    window.addEventListener('resize', lerRolagem);
+    lerRolagem();
+    mostrado = alvo; atual = Math.round(alvo * (N - 1)); desenhar(atual);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); iniciar(); }
+    }, { rootMargin: '1200px 0px' });
+    io.observe(sec);
+  } else iniciar();
+}
+// Efeitos do site no computador (telas a partir de 960 px).
+// No celular e para quem pede menos movimento no sistema, nada disso roda.
+function naturalleInterativo(){
+  var pc = window.matchMedia('(min-width:960px)').matches;
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s, el){ return (el || document).querySelector(s); };
+  var $$ = function(s, el){ return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  // Prévia da mensagem do WhatsApp (só aparece no computador, pelo CSS)
+  var previa = $('#zpTexto');
+  if (previa) {
+    var esc = function(t){ return t.replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); };
+    var vazio = function(t){ return '<span class="zp-vazio">' + t + '</span>'; };
+    var atualizar = function(){
+      var nome = $('#fNome').value.trim(), com = $('#fCom').value.trim(), itens = $('#fItens').value.trim();
+      var linhas = itens ? itens.split('\n').map(function(x){ return x.trim(); }).filter(Boolean).map(esc).join('\n') : vazio('Seus itens aparecem aqui');
+      previa.innerHTML = 'Olá! Cotação pelo site.\n\nNome: ' + (nome ? esc(nome) : vazio('Seu nome')) +
+        (com ? '\nComércio: ' + esc(com) : '') + '\nPara: ' + esc($('#fQuando').value) + '\n\nItens:\n' + linhas;
+      previa.scrollTop = previa.scrollHeight;
     };
+    ['#fNome', '#fCom', '#fItens', '#fQuando'].forEach(function(s){
+      $(s).addEventListener('input', atualizar); $(s).addEventListener('change', atualizar);
+    });
+    atualizar();
+  }
+
+  // Computador ganha a classe fx; celular e tablet ganham fx-cel
+  document.documentElement.classList.add(pc ? 'fx' : 'fx-cel');
+
+  // No computador, links do WhatsApp abrem em outra aba para o site continuar aberto
+  if (pc) $$('a[href^="https://wa.me/"]').forEach(function(a){ a.target = '_blank'; a.rel = 'noopener'; });
+
+  // Menu do topo: fica fixo, mais fino ao descer, e marca a seção atual
+  var topo = $('.topo');
+  var links = $$('.nl');
+  var secoes = links.map(function(a){ return $(a.getAttribute('href')); });
+
+  // Botão do WhatsApp fixo no canto
+  var flut = $('.zap-flut');
+  var hero = $('#topo'), contato = $('#contato2');
+
+  // Foto do topo com profundidade
+  var foto = pc ? $('.hero-moldura img') : null;
+
+  var agendado = false;
+  function aoRolar(){
+    agendado = false;
+    var y = window.scrollY, vh = window.innerHeight;
+    topo.classList.toggle('fino', y > 40);
+
+    var atual = -1;
+    secoes.forEach(function(s, i){ if (s && s.getBoundingClientRect().top < vh * 0.4) atual = i; });
+    links.forEach(function(a, i){ a.classList.toggle('ativo', i === atual); });
+
+    if (flut) {
+      var passouTopo = hero.getBoundingClientRect().bottom < 0;
+      var noContato = contato.getBoundingClientRect().top < vh * 0.85;
+      // Some também enquanto a cena de produtos está na tela (ela já tem botão próprio)
+      var cn = document.getElementById('cena'), naCena = false;
+      if (cn) { var rc = cn.getBoundingClientRect(); naCena = rc.top < vh * 0.6 && rc.bottom > vh * 0.4; }
+      flut.classList.toggle('on', passouTopo && !noContato && !naCena);
+    }
+
+    if (foto && !calmo) {
+      var r = foto.parentNode.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) foto.style.transform = 'translateY(' + (r.top * -0.08).toFixed(1) + 'px) scale(1.1)';
+    }
+  }
+  window.addEventListener('scroll', function(){ if (!agendado) { agendado = true; requestAnimationFrame(aoRolar); } }, {passive: true});
+  aoRolar();
+
+  // Brilho que segue o mouse nos cards (no celular, só o efeito de toque pelo CSS)
+  $$('#confianca .grid-c > div, .grp > div').forEach(function(c){
+    c.classList.add('card-i');
+    if (pc) c.addEventListener('mousemove', function(e){
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
   });
-})();
 
-// Ferramentas comuns aos dois jogos
-function gerador(semente){ var s = semente % 2147483647; if (s <= 0) s += 2147483646; return function(){ s = s * 16807 % 2147483647; return (s - 1) / 2147483646; }; }
-function hoje(){ var d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
-function ler(k){ try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } }
-function gravar(k, n){ try { localStorage.setItem(k, n); } catch (e) {} }
-function compartilhar(txt){
-  if (navigator.share) { navigator.share({text: txt}).catch(function(){}); return; }
-  var w = window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); if (w) w.opener = null;
-}
-function link(msg){ return WA + encodeURIComponent(msg); }
-// Níveis do jogo livre. O desafio de hoje é sempre no Médio, para todo mundo competir igual.
-var NIVEIS = ['Fácil', 'Médio', 'Difícil'];
-function seletorNivel(id, chave, aoMudar){
-  var caixa = document.getElementById(id), bts = caixa.querySelectorAll('button'), atual = ler(chave + '-nivel') - 1; // guardado como 1, 2 ou 3
-  if (atual !== 0 && atual !== 2) atual = 1;
-  function marcar(n){ atual = n; bts.forEach(function(b){ b.setAttribute('aria-checked', String(+b.dataset.n === n)); b.tabIndex = +b.dataset.n === n ? 0 : -1; }); }
-  bts.forEach(function(b){ b.onclick = function(){ marcar(+b.dataset.n); gravar(chave + '-nivel', atual + 1); if (aoMudar) aoMudar(); }; });
-  caixa.addEventListener('keydown', function(e){ var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); var n = (atual + d + 3) % 3; bts[n].click(); bts[n].focus(); });
-  marcar(atual);
-  return function(){ return atual; };
-}
-// Recorde do jogo livre separado por nível (o Médio usa a chave antiga)
-function chaveNivel(base, n){ return n === 1 ? base : base + '-' + n; }
-function prepararLink(a){ if (!matchMedia('(min-width:960px)').matches) a.removeAttribute('target'); }
-
-function estragar(im){
-  try {
-    var c = document.createElement('canvas'); c.width = im.width; c.height = im.height; var g = c.getContext('2d');
-    g.drawImage(im, 0, 0); var d = g.getImageData(0, 0, c.width, c.height), p = d.data;
-    for (var i = 0; i < p.length; i += 4) {
-      var l = 0.3 * p[i] + 0.59 * p[i + 1] + 0.11 * p[i + 2];
-      p[i] = 0.35 * p[i] + 0.3 * l + 18; p[i + 1] = 0.25 * p[i + 1] + 0.22 * l + 8; p[i + 2] = 0.12 * p[i + 2] + 0.1 * l;
-    }
-    g.putImageData(d, 0, 0);
-    g.globalCompositeOperation = 'source-atop';
-    for (var k = 0; k < 7; k++) {
-      var x = c.width * (0.2 + Math.random() * 0.6), y = c.height * (0.2 + Math.random() * 0.6), r = c.width * (0.06 + Math.random() * 0.1);
-      var gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(25,18,6,.85)'); gr.addColorStop(1, 'rgba(25,18,6,0)');
-      g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
-    }
-    return c;
-  } catch (e) { return null; }
-}
-
-
-(function(){
-  var quadra = document.getElementById('quadra'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
-  var $ = function(id){ return document.getElementById(id); };
-  var W = 0, H = 0, dpr = 1;
-  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Fases: a cada 10 segundos mudam os produtos e a cor do fundo
-  var FASES = [
-    {nome: 'Frutas e legumes', cats: ['Frutas', 'Legumes'], cor: [58, 31, 8]},
-    {nome: 'Verduras e raízes', cats: ['Verduras', 'Raízes'], cor: [12, 44, 22]},
-    {nome: 'Temperos e pimentas', cats: ['Temperos', 'Pimentas'], cor: [44, 8, 17]}
+  // Seções aparecendo ao descer
+  if (calmo || !('IntersectionObserver' in window)) return;
+  var grupos = [
+    $$('#confianca .grid-c > div'), $$('.grp > div'),
+    [$('#confianca h2')], [$('#produtos2 h2')], [$('#produtos2 .grp-btn')], [$('#contato2 > div')]
   ];
-  var MEDALHAS = [[60, 'ouro', 'Ouro'], [40, 'prata', 'Prata'], [20, 'bronze', 'Bronze']];
-
-  // Carrega as imagens por categoria, com a versão estragada de cada uma
-  var porCat = {};
-  CATS.forEach(function(c){
-    porCat[c.titulo] = c.pecas.map(function(s){ var im = new Image(); im.onload = function(){ im.podre = estragar(im); im.ouro = dourar(im); }; im.src = s; return im; });
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){ if (en.isIntersecting) { var el = en.target; el.classList.add('vis'); io.unobserve(el); setTimeout(function(){ el.style.transitionDelay = ''; }, 1000); } });
+  }, {threshold: 0.15});
+  grupos.forEach(function(g){
+    g.forEach(function(el, i){
+      if (!el || el.getBoundingClientRect().top < window.innerHeight) return; // já visível ao abrir
+      el.classList.add('rv'); el.style.transitionDelay = (pc ? i * 70 : (i % 2) * 60) + 'ms'; io.observe(el);
+    });
   });
-  var caixaImg = new Image(); caixaImg.src = CATS[2].caixa;
-  // Cria a versão dourada do produto: pinta só o desenho dele, sem mexer no fundo
-  function dourar(im){
-    try {
-      var c = document.createElement('canvas'); c.width = im.width; c.height = im.height; var g = c.getContext('2d');
-      g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-atop';
-      g.fillStyle = 'rgba(255,196,40,.38)'; g.fillRect(0, 0, c.width, c.height);
-      return c;
-    } catch (e) { return null; }
-  }
-
-  // Número "aleatório" que pode repetir a mesma sequência (para o desafio do dia ser igual para todos)
-
-  // Recordes guardados no navegador (se não der, o jogo funciona igual)
-  var K_LIVRE = 'naturalle-pegue-recorde', K_DIA = 'naturalle-pegue-dia-' + hoje();
-  // Fácil: cai devagar, quase sem estragado, caixa maior. Difícil: o contrário.
-  var AJUSTE = [{vel: 0.75, intervalo: 1.25, podre: 0.35, caixa: 1.18}, {vel: 1, intervalo: 1, podre: 1, caixa: 1}, {vel: 1.25, intervalo: 0.8, podre: 1.6, caixa: 0.86}];
-  var nivelEscolhido = seletorNivel('jNiveis', 'naturalle-pegue', function(){ mostrarRecordes(); }), nv = 1;
-  function mostrarRecordes(){
-    var n = nivelEscolhido(), a = ler(K_DIA), b = ler(chaveNivel(K_LIVRE, n)), t = [];
-    if (a) t.push('Hoje no desafio: ' + a); if (b) t.push('Recorde no ' + NIVEIS[n] + ': ' + b);
-    $('recIni').textContent = t.join('  |  ');
-  }
-  mostrarRecordes();
-
-  var estado = 'parado', modo = 'livre', rnd = Math.random;
-  var pts = 0, seq = 0, mult = 1, inicio = 0, ultimo = 0, proxQueda = 0, faseAtual = -1;
-  var caixa = {x: 0, w: 0, h: 0, alvo: 0, pulo: 0}, tremer = 0;
-  var itens = [], faiscas = [], textos = [], fundo = FASES[0].cor.slice();
-
-  function medir(){
-    var r = quadra.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
-    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    caixa.w = Math.min(190, Math.max(120, W * 0.24)) * AJUSTE[nv].caixa; caixa.h = caixa.w * 0.9;
-    if (!caixa.x) caixa.x = caixa.alvo = W / 2;
-    desenhar(performance.now());
-  }
-  window.addEventListener('resize', medir);
-  caixaImg.onload = medir;
-
-  // Controles: a caixa segue o mouse ou o dedo (mesmo fora do quadro); setas do teclado andam
-  window.addEventListener('pointermove', function(e){ if (estado !== 'jogando') return; var r = quadra.getBoundingClientRect(); caixa.alvo = e.clientX - r.left; });
-  quadra.addEventListener('pointerdown', function(e){ var r = quadra.getBoundingClientRect(); caixa.alvo = e.clientX - r.left; });
-  var teclas = {};
-  document.addEventListener('keydown', function(e){ if (estado === 'jogando' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { teclas[e.key] = true; e.preventDefault(); } });
-  document.addEventListener('keyup', function(e){ teclas[e.key] = false; });
-
-  // Pausa: guarda a hora em que parou e, ao continuar, empurra o relógio do jogo para frente
-  var pausaEm = 0;
-  function pausar(){
-    if (estado !== 'jogando') return;
-    estado = 'pausado'; pausaEm = performance.now(); quadra.classList.remove('jogando');
-    $('hPausa').hidden = true; $('hTelaPausa').hidden = false;
-  }
-  function continuar(){
-    if (estado !== 'pausado') return;
-    var agora = performance.now(); inicio += agora - pausaEm; ultimo = agora;
-    estado = 'jogando'; quadra.classList.add('jogando'); $('hTelaPausa').hidden = true; $('hPausa').hidden = false;
-    requestAnimationFrame(quadro);
-  }
-  function sair(){
-    estado = 'parado'; quadra.classList.remove('jogando'); itens = []; faiscas = []; textos = [];
-    $('hTelaPausa').hidden = true; $('hPausa').hidden = true; mostrarRecordes(); $('tIni').hidden = false; desenhar(performance.now());
-  }
-  $('hPausa').onclick = pausar; $('hContinuar').onclick = continuar; $('hSair').onclick = sair;
-  // Se trocar de aba ou minimizar, pausa sozinho
-  document.addEventListener('visibilitychange', function(){ if (document.hidden) pausar(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { if (estado === 'jogando') pausar(); else if (estado === 'pausado') continuar(); } });
-
-  function jogar(m){
-    $('hPausa').hidden = false; $('hTelaPausa').hidden = true;
-    modo = m; rnd = m === 'desafio' ? gerador(hoje()) : Math.random;
-    nv = m === 'desafio' ? 1 : nivelEscolhido(); medir();
-    $('tIni').hidden = true; $('tFim').hidden = true; quadra.classList.add('jogando');
-    estado = 'jogando'; pts = 0; seq = 0; mult = 1; itens = []; faiscas = []; textos = []; faseAtual = -1;
-    inicio = ultimo = performance.now(); proxQueda = 0;
-    atualizarHud(); requestAnimationFrame(quadro);
-  }
-  function atualizarHud(){
-    $('hPts').textContent = pts;
-    var m = $('hMult'); m.textContent = 'x' + mult; m.classList.toggle('on', mult > 1);
-  }
-  function anunciarFase(i){
-    var f = $('fase'); f.textContent = 'Fase ' + (i + 1) + ': ' + FASES[i].nome;
-    f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
-  }
-
-  function quadro(t){
-    if (estado !== 'jogando') return;
-    var dt = Math.min(50, t - ultimo) / 1000; ultimo = t;
-    // O primeiro quadro pode chegar com horário um pouco antes do início: não deixa ficar negativo
-    var passou = Math.max(0, (t - inicio) / 1000), resta = Math.max(0, 30 - passou);
-    $('hTempo').textContent = Math.ceil(resta);
-    var fi = Math.min(2, Math.floor(passou / 10));
-    if (fi !== faseAtual) { faseAtual = fi; anunciarFase(fi); }
-    var alvoCor = FASES[fi].cor; fundo = fundo.map(function(v, k){ return v + (alvoCor[k] - v) * Math.min(1, dt * 2); });
-
-    // Nasce um produto novo: mais rápido e mais frequente com o tempo
-    var nivel = 1 + passou / 12;
-    if (passou * 1000 >= proxQueda && resta > 0.6) {
-      var cats = FASES[fi].cats, lista = porCat[cats[Math.floor(rnd() * cats.length)]];
-      var im = lista[Math.floor(rnd() * lista.length)], tam = Math.min(74, Math.max(48, W * 0.085));
-      var sorte = rnd(), dourado = sorte < 0.05, podre = !dourado && sorte < 0.05 + (0.06 + passou * 0.003) * AJUSTE[nv].podre;
-      itens.push({im: im, podre: podre && !!im.podre, dourado: dourado, xr: rnd(), y: -tam, v: (160 + rnd() * 80) * nivel * AJUSTE[nv].vel, r: rnd() * 6, vr: (rnd() - .5) * 3, tam: tam});
-      proxQueda = passou * 1000 + Math.max(260, 900 / nivel) * AJUSTE[nv].intervalo * (0.7 + rnd() * 0.6);
-    }
-
-    if (teclas.ArrowLeft) caixa.alvo -= 520 * dt; if (teclas.ArrowRight) caixa.alvo += 520 * dt;
-    caixa.alvo = Math.max(caixa.w / 2, Math.min(W - caixa.w / 2, caixa.alvo));
-    caixa.x += (caixa.alvo - caixa.x) * Math.min(1, dt * 14);
-    caixa.pulo = Math.max(0, caixa.pulo - dt * 5); tremer = Math.max(0, tremer - dt * 3);
-    var topoCaixa = H - caixa.h - 10;
-
-    for (var i = itens.length - 1; i >= 0; i--) {
-      var it = itens[i]; it.x = it.tam / 2 + it.xr * (W - it.tam); it.y += it.v * dt; it.r += it.vr * dt;
-      if (it.y > topoCaixa + 6 && it.y < topoCaixa + caixa.h * 0.45 && Math.abs(it.x - caixa.x) < caixa.w * 0.46) {
-        itens.splice(i, 1); pegou(it, topoCaixa); continue;
-      }
-      if (it.y > H + it.tam) {
-        itens.splice(i, 1);
-        if (!it.podre && seq > 0) { seq = 0; mult = 1; atualizarHud(); } // deixou um bom cair: zera a sequência
-      }
-    }
-    faiscas.forEach(function(f){ f.vy += 500 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vida -= dt * 1.8; });
-    faiscas = faiscas.filter(function(f){ return f.vida > 0; });
-    textos.forEach(function(x){ x.y -= 40 * dt; x.vida -= dt * 1.3; }); textos = textos.filter(function(x){ return x.vida > 0; });
-    desenhar(t);
-    if (resta <= 0) { fim(); return; }
-    requestAnimationFrame(quadro);
-  }
-
-  function pegou(it, y){
-    if (it.podre) {
-      pts = Math.max(0, pts - 3); seq = 0; mult = 1; tremer = calmo ? 0 : 1;
-      textos.push({txt: '-3 estragado!', x: it.x, y: y, cor: '#F08A7A', vida: 1});
-    } else {
-      seq++; mult = Math.min(3, 1 + Math.floor(seq / 5));
-      var ganho = (it.dourado ? 5 : 1) * mult; pts += ganho; caixa.pulo = 1;
-      textos.push({txt: '+' + ganho, x: it.x, y: y, cor: it.dourado ? '#FFD95A' : '#B8F36A', vida: 1});
-      if (it.dourado) for (var k = 0; k < 16; k++) { var a = Math.random() * Math.PI * 2, v = 80 + Math.random() * 180; faiscas.push({x: it.x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, vida: 1}); }
-      if (seq === 5 || seq === 10) textos.push({txt: 'Sequência! x' + mult, x: W / 2, y: H * 0.32, cor: '#B8F36A', vida: 1.4, grande: true});
-    }
-    atualizarHud();
-  }
-
-  function fim(){
-    estado = 'fim'; quadra.classList.remove('jogando'); $('hPausa').hidden = true;
-    var chave = modo === 'desafio' ? K_DIA : chaveNivel(K_LIVRE, nv), rec = ler(chave), novo = pts > rec; if (novo) gravar(chave, pts);
-    var med = null; for (var i = 0; i < MEDALHAS.length; i++) if (pts >= MEDALHAS[i][0]) { med = MEDALHAS[i]; break; }
-    var el = $('medalha'); el.hidden = !med; if (med) { el.className = 'medalha ' + med[1]; el.textContent = med[2].toUpperCase(); }
-    $('fimTit').textContent = pts === 0 ? 'Não pegou nenhum, tenta de novo!' : 'Você fez ' + pts + (pts === 1 ? ' ponto!' : ' pontos!');
-    // Quanto falta para a próxima medalha
-    var prox = null; for (var j = MEDALHAS.length - 1; j >= 0; j--) if (pts < MEDALHAS[j][0]) { prox = MEDALHAS[j]; break; }
-    $('fimFalta').textContent = prox ? 'Faltaram ' + (prox[0] - pts) + (prox[0] - pts === 1 ? ' ponto' : ' pontos') + ' para a medalha de ' + prox[2].toLowerCase() + '.' : 'Medalha de ouro! Agora deixa a gente encher a sua caixa de verdade.';
-    $('recFim').textContent = novo && rec ? 'Novo recorde! O anterior era ' + rec + '.' : (novo ? '' : 'Seu recorde' + (modo === 'desafio' ? ' hoje' : ' no ' + NIVEIS[nv]) + ': ' + rec);
-    $('compartilhar').hidden = pts === 0;
-    var a = $('fimPedir'); a.href = link('Olá! Fiz ' + pts + ' pontos no Enche a Caixa do site. Tenho um comércio e quero uma cotação.'); prepararLink(a);
-    $('tFim').hidden = false;
-  }
-
-  // Compartilhar o desafio do dia (no celular usa o compartilhar do sistema; senão, WhatsApp)
-  $('compartilhar').onclick = function(){ compartilhar('Fiz ' + pts + ' pontos ' + (modo === 'desafio' ? 'no desafio de hoje' : 'no nível ' + NIVEIS[nv]) + ' do Enche a Caixa da Naturalle. Duvido você passar: ' + LINK_JOGO); };
-
-  function desenhar(t){
-    ctx.save(); ctx.clearRect(0, 0, W, H);
-    // Fundo da fase
-    var g = ctx.createRadialGradient(W / 2, H * 0.3, 10, W / 2, H * 0.3, Math.max(W, H) * 0.8);
-    g.addColorStop(0, 'rgb(' + fundo.map(function(v){ return Math.round(v * 1.35); }).join(',') + ')');
-    g.addColorStop(1, 'rgb(' + fundo.map(function(v){ return Math.round(v * 0.55); }).join(',') + ')');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    if (tremer > 0) ctx.translate((Math.random() - .5) * 10 * tremer, (Math.random() - .5) * 6 * tremer);
-    itens.forEach(function(it){
-      if (!it.im.width) return;
-      ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(it.r);
-      var k = it.tam / Math.max(it.im.width, it.im.height), w = it.im.width * k, h = it.im.height * k;
-      if (it.dourado) { ctx.shadowColor = 'rgba(255,210,70,.95)'; ctx.shadowBlur = 24 + 8 * Math.sin(t / 120); }
-      ctx.drawImage(it.podre ? it.im.podre : (it.dourado && it.im.ouro ? it.im.ouro : it.im), -w / 2, -h / 2, w, h);
-      ctx.restore();
-    });
-    faiscas.forEach(function(f){ ctx.globalAlpha = Math.max(0, f.vida); ctx.fillStyle = '#FFD95A'; ctx.beginPath(); ctx.arc(f.x, f.y, 3, 0, Math.PI * 2); ctx.fill(); });
-    ctx.globalAlpha = 1;
-    if (caixaImg.complete && caixaImg.width) {
-      var k2 = caixa.w / caixaImg.width, h2 = caixaImg.height * k2, p = caixa.pulo;
-      ctx.save(); ctx.translate(caixa.x, H - 10); ctx.scale(1 + 0.06 * p, 1 - 0.06 * p);
-      ctx.drawImage(caixaImg, -caixa.w / 2, -h2, caixa.w, h2); ctx.restore();
-    }
-    textos.forEach(function(x){
-      ctx.globalAlpha = Math.max(0, Math.min(1, x.vida)); ctx.fillStyle = x.cor; ctx.textAlign = 'center';
-      ctx.font = '700 ' + (x.grande ? 30 : 20) + 'px Inter, system-ui, sans-serif'; ctx.fillText(x.txt, x.x, x.y);
-    });
-    ctx.restore();
-  }
-
-  $('jDesafio').onclick = function(){ jogar('desafio'); };
-  $('jLivre').onclick = function(){ jogar('livre'); };
-  $('denovo').onclick = function(){ mostrarRecordes(); $('tFim').hidden = true; $('tIni').hidden = false; };
-  medir();
-})();
-
-// ===== Confere o Pedido =====
-// Os produtos passam numa esteira; a pessoa toca só no que está no pedido do cliente.
-(function(){
-  var $ = function(id){ return document.getElementById(id); };
-  var quadra = $('cQuadra'), cv = $('cCv'), ctx = cv.getContext('2d');
+}
+// Cenas de produtos: cada categoria com sua cor, palavra gigante, caixa e peças soltas.
+// As imagens só baixam quando a pessoa chega perto da seção.
+function naturalleCenas(CENAS){
+  var $ = function(i){ return document.getElementById(i); };
+  var cena = $('cena'); if (!cena) return;
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var NOMES = {
-    'Frutas': ['Laranja', 'Banana', 'Melão', 'Abacaxi'],
-    'Verduras': ['Brócolis', 'Couve-flor', 'Repolho', 'Alface'],
-    'Legumes': ['Tomate', 'Abóbora', 'Milho', 'Chuchu'],
-    'Raízes': ['Batata', 'Cebola', 'Mandioca', 'Batata-doce'],
-    'Temperos': ['Salsa', 'Hortelã', 'Cebolinha', 'Louro'],
-    'Pimentas': ['Pimenta-de-cheiro', 'Pimenta-bode', 'Biquinho', 'Dedo-de-moça']
-  };
-  // Lista de todos os produtos, cada um com nome, imagem e versão estragada
-  var PRODUTOS = [];
-  CATS.forEach(function(c){ c.pecas.forEach(function(src, i){
-    var im = new Image(); im.onload = function(){ im.podre = estragar(im); }; im.src = src;
-    PRODUTOS.push({id: PRODUTOS.length, nome: NOMES[c.titulo][i], src: src, im: im});
-  }); });
-  var MEDALHAS = [[50, 'ouro', 'Ouro'], [30, 'prata', 'Prata'], [15, 'bronze', 'Bronze']];
-  var K_LIVRE = 'naturalle-confere-recorde', K_DIA = 'naturalle-confere-dia-' + hoje();
-  // vel: rapidez da esteira; espaco: distância entre produtos; certos: chance de vir algo do pedido
-  var AJUSTE = [{vel: 0.8, espaco: 1.0, certos: 0.8, podre: 0.03, extra: 0}, {vel: 1, espaco: 1.05, certos: 0.65, podre: 0.07, extra: 0}, {vel: 1.3, espaco: 0.95, certos: 0.5, podre: 0.11, extra: 1}];
-  var nivelEscolhido = seletorNivel('cNiveis', 'naturalle-confere', function(){ mostrarRecordes(); }), nv = 1;
-  function mostrarRecordes(){
-    var n = nivelEscolhido(), a = ler(K_DIA), b = ler(chaveNivel(K_LIVRE, n)), t = [];
-    if (a) t.push('Hoje no desafio: ' + a); if (b) t.push('Recorde no ' + NIVEIS[n] + ': ' + b);
-    $('cRecIni').textContent = t.join('  |  ');
-  }
-  mostrarRecordes();
+  var pc = matchMedia('(min-width:960px)').matches;
+  var cel = matchMedia('(max-width:760px)').matches;
+  var atual = -1, timer = null, ocupado = false, visivel = false, iniciado = false;
+  var WA = 'https://wa.me/5562999208054?text=';
+  // No celular as imagens aparecem menores, então usa as versões leves (-p.webp)
+  var src = function(s){ return cel ? s.replace(/\.webp$/, '-p.webp') : s; };
 
-  var W = 0, H = 0, dpr = 1, TEMPO = 40;
-  var estado = 'parado', modo = 'livre', rnd = Math.random;
-  var pts = 0, inicio = 0, ultimo = 0, proxItem = 0, numPedido = 0, pedido = [], tremer = 0, desloc = 0;
-  var itens = [], voando = [], textos = [];
-
-  function medir(){
-    var r = quadra.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
-    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    desenhar(0);
-  }
-  window.addEventListener('resize', medir); medir();
-  function tamanho(){ return Math.min(96, Math.max(62, W * 0.12)); }
-  function yEsteira(){ return H * 0.7; }
-
-  // Monta um pedido novo; cada pedido vem um pouco maior
-  function novoPedido(){
-    numPedido++; $('cNum').textContent = 'Pedido ' + numPedido;
-    var tipos = Math.min(4, 1 + Math.ceil(numPedido / 2) + AJUSTE[nv].extra), usados = {};
-    pedido = [];
-    while (pedido.length < tipos) {
-      var p = PRODUTOS[Math.floor(rnd() * PRODUTOS.length)];
-      if (usados[p.id]) continue; usados[p.id] = 1;
-      pedido.push({p: p, quer: 1 + Math.floor(rnd() * Math.min(3, 1 + numPedido / 2)), tem: 0});
-    }
-    mostrarTicket(true);
-  }
-  function mostrarTicket(novo){
-    var t = $('cTicket');
-    t.innerHTML = '<h4><span>Pedido do cliente</span><span>Nº ' + numPedido + '</span></h4><ul>' + pedido.map(function(l){
-      var ok = l.tem >= l.quer;
-      return '<li class="' + (ok ? 'ok' : '') + '"><img alt="" src="' + l.p.src + '">' + l.p.nome + ' <small>' + l.tem + ' de ' + l.quer + '</small></li>';
-    }).join('') + '</ul>';
-    if (novo) { t.classList.remove('pisca'); void t.offsetWidth; t.classList.add('pisca'); }
-  }
-  function falta(id){ for (var i = 0; i < pedido.length; i++) if (pedido[i].p.id === id && pedido[i].tem < pedido[i].quer) return pedido[i]; return null; }
-  function completo(){ return pedido.every(function(l){ return l.tem >= l.quer; }); }
-
-  // Toque na esteira: acha o produto mais perto do dedo
-  quadra.addEventListener('pointerdown', function(e){
-    if (estado !== 'jogando') return;
-    var r = quadra.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, melhor = null, dist = 1e9;
-    itens.forEach(function(it){ var d = Math.hypot(it.x - x, it.y - y); if (d < it.tam * 0.6 && d < dist) { melhor = it; dist = d; } });
-    if (melhor) tocar(melhor);
+  CENAS.forEach(function(c, i){
+    var b = document.createElement('button'); b.type = 'button';
+    b.setAttribute('aria-label', c.titulo); b.onclick = function(){ ir(i); };
+    $('cnPontos').appendChild(b);
   });
 
-  function tocar(it){
-    itens.splice(itens.indexOf(it), 1);
-    var linha = it.podre ? null : falta(it.p.id);
-    if (it.podre) { pts = Math.max(0, pts - 3); tremer = calmo ? 0 : 1; textos.push({txt: '-3 estragado!', x: it.x, y: it.y - 40, cor: '#F08A7A', vida: 1}); }
-    else if (linha) {
-      linha.tem++; pts++; textos.push({txt: '+1', x: it.x, y: it.y - 40, cor: '#B8F36A', vida: 1});
-      // O produto voa até o pedido
-      var tr = $('cTicket').getBoundingClientRect(), qr = quadra.getBoundingClientRect();
-      voando.push({im: it.p.im, x: it.x, y: it.y, tx: tr.left - qr.left + tr.width / 2, ty: tr.top - qr.top + tr.height / 2, k: 0, tam: it.tam});
-      mostrarTicket(false);
-      if (completo()) {
-        pts += 5; textos.push({txt: 'Pedido conferido! +5', x: W / 2, y: H * 0.5, cor: '#B8F36A', vida: 1.5, grande: true});
-        setTimeout(function(){ if (estado === 'jogando') novoPedido(); }, 450);
-      }
-    } else { pts = Math.max(0, pts - 2); tremer = calmo ? 0 : 0.6; textos.push({txt: '-2 fora do pedido', x: it.x, y: it.y - 40, cor: '#F08A7A', vida: 1}); }
-    $('cPts').textContent = pts;
+  function anima(el, kf, ms, atraso){
+    // Com "reduzir movimento" ligado: só troca com um esmaecer suave, sem voar nem girar
+    if (calmo) { kf = kf.map(function(k){ return {opacity: k.opacity === undefined ? 1 : k.opacity, offset: k.offset}; }); ms = 400; atraso = Math.min(atraso || 0, 150); }
+    return el.animate(kf, {duration: ms, delay: atraso || 0, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both'}).finished;
   }
 
-  var pausaEm = 0;
-  function pausar(){
-    if (estado !== 'jogando') return;
-    estado = 'pausado'; pausaEm = performance.now(); $('cPausa').hidden = true; $('cTelaPausa').hidden = false;
+  function montar(c, dir){
+    cena.style.backgroundColor = c.bg; cena.style.setProperty('--palavra', c.cor);
+    // Palavra gigante, letra por letra, no tamanho que cabe na tela
+    var pal = $('cnPalavra');
+    pal.style.fontSize = Math.min(cel ? 120 : 250, cena.clientWidth * 1.3 / c.palavra.length) + 'px';
+    pal.innerHTML = c.palavra.split('').map(function(l){ return '<span>' + l + '</span>'; }).join('');
+    [].forEach.call(pal.children, function(s, k){ anima(s, [{transform:'translateY(60%)', opacity:0}, {transform:'none', opacity:1}], 700, k * 35); });
+    // Caixa caindo com um leve giro
+    var im = document.createElement('img'); im.src = src(c.caixa); im.alt = 'Caixa de ' + c.titulo.toLowerCase(); im.decoding = 'async';
+    im.draggable = false; $('cnCaixa').innerHTML = ''; $('cnCaixa').appendChild(im); interagir(im, true);
+    anima(im, [{transform:'translate(' + (dir * 30) + '%,-25%) rotate(' + (dir * -18) + 'deg) scale(.75)', opacity:0},
+               {transform:'translate(0,3%) rotate(' + (dir * 2) + 'deg) scale(1.02)', opacity:1, offset:.7},
+               {transform:'none', opacity:1}], 950, 80);
+    // Peças soltas
+    var pecas = $('cnPecas'); pecas.innerHTML = '';
+    c.pecas.forEach(function(p, k){
+      var d = document.createElement('div'); d.className = 'peca'; d.dataset.prof = p[4];
+      var x = p[1], y = p[2]; if (!cel && k === 3) { x = '104%'; y = '46%'; } // no PC a 4ª peça vai para a direita, longe das setas
+      d.style.cssText = '--x:' + x + ';--y:' + y + ';--t:' + (cel ? parseInt(p[3]) * 0.48 + 'px' : p[3]) + ';--d:' + p[5] + 's';
+      d.innerHTML = '<i><img src="' + src(p[0]) + '" alt="" draggable="false"></i>'; pecas.appendChild(d);
+      interagir(d);
+      anima(d, [{transform:'scale(0) rotate(-90deg)', opacity:0}, {transform:'none', opacity:1}], 800, 260 + k * 110);
+    });
+    // Área das peças em volta da caixa (no celular, mais justa para nada sair da tela)
+    var cx = $('cnCaixa'), w = cx.offsetWidth, f = cel ? 0.12 : 0.15;
+    pecas.style.cssText = 'position:absolute;left:' + (cx.offsetLeft - w * f) + 'px;top:' + (cx.offsetTop - w * 0.1) + 'px;width:' + (w * (1 + 2 * f)) + 'px;height:' + (w * 1.2) + 'px;z-index:2';
+    // Texto e botão
+    var msg = encodeURIComponent('Olá! Quero pedir ' + c.titulo.toLowerCase() + '. Segue minha lista:');
+    $('cnTexto').innerHTML = '<span class="num">0' + (atual + 1) + ' / 0' + CENAS.length + '</span><h3>' + c.titulo + '</h3><p>' + c.texto +
+      '</p><a class="btn" href="' + WA + msg + '"' + (pc ? ' target="_blank" rel="noopener"' : '') + '>Pedir ' + c.titulo.toLowerCase() + ' no WhatsApp</a>';
+    [].forEach.call($('cnTexto').children, function(e, k){ anima(e, [{transform:'translateY(18px)', opacity:0}, {transform:'none', opacity:1}], 600, 200 + k * 80); });
+    [].forEach.call($('cnPontos').children, function(b, k){ b.classList.toggle('on', k === atual); b.setAttribute('aria-current', k === atual ? 'true' : 'false'); });
   }
-  function continuar(){
-    if (estado !== 'pausado') return;
-    var agora = performance.now(); inicio += agora - pausaEm; ultimo = agora;
-    estado = 'jogando'; $('cTelaPausa').hidden = true; $('cPausa').hidden = false;
-    requestAnimationFrame(quadro);
-  }
-  function sair(){
-    estado = 'parado'; itens = []; voando = []; textos = [];
-    $('cTelaPausa').hidden = true; $('cPausa').hidden = true; $('cTicket').hidden = true; mostrarRecordes(); $('cIni').hidden = false; desenhar(0);
-  }
-  $('cPausa').onclick = pausar; $('cContinuar').onclick = continuar; $('cSair').onclick = sair;
-  document.addEventListener('visibilitychange', function(){ if (document.hidden) pausar(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { if (estado === 'jogando') pausar(); else if (estado === 'pausado') continuar(); } });
 
-  function jogar(m){
-    $('cPausa').hidden = false; $('cTelaPausa').hidden = true;
-    modo = m; rnd = m === 'desafio' ? gerador(hoje() * 7 + 3) : Math.random;
-    nv = m === 'desafio' ? 1 : nivelEscolhido();
-    $('cIni').hidden = true; $('cFim').hidden = true; $('cTicket').hidden = false;
-    estado = 'jogando'; pts = 0; numPedido = 0; itens = []; voando = []; textos = []; tremer = 0;
-    $('cPts').textContent = '0'; $('cTempo').textContent = TEMPO;
-    inicio = ultimo = performance.now(); proxItem = 0;
-    novoPedido(); requestAnimationFrame(quadro);
-  }
 
-  function quadro(t){
-    if (estado !== 'jogando') return;
-    var dt = Math.min(50, t - ultimo) / 1000; ultimo = t;
-    var passou = Math.max(0, (t - inicio) / 1000), resta = Math.max(0, TEMPO - passou);
-    $('cTempo').textContent = Math.ceil(resta);
-    // A esteira acelera com o tempo e a cada pedido
-    var vel = W * (0.2 + passou * 0.004 + numPedido * 0.012) * AJUSTE[nv].vel, tam = tamanho();
-    desloc = (desloc + vel * dt) % 40;
-    if (passou * 1000 >= proxItem && resta > 0.5) {
-      // Na maioria das vezes vem algo que o pedido ainda precisa (depende do nível)
-      var faltando = pedido.filter(function(l){ return l.tem < l.quer; }), p;
-      if (faltando.length && rnd() < AJUSTE[nv].certos) p = faltando[Math.floor(rnd() * faltando.length)].p;
-      else p = PRODUTOS[Math.floor(rnd() * PRODUTOS.length)];
-      var podre = !!p.im.podre && rnd() < AJUSTE[nv].podre;
-      itens.push({p: p, podre: podre, x: W + tam, y: yEsteira() - tam * 0.35, tam: tam, bal: rnd() * 6});
-      proxItem = passou * 1000 + (tam * AJUSTE[nv].espaco / vel) * 1000 * (1 + rnd() * 0.5);
+  // Peças interativas: no PC dá para arrastar e jogar (volta para o lugar como um elástico);
+  // no celular, um toque faz a peça dar um pulinho.
+  var arrastando = false;
+  function interagir(d, caixa){
+    var img = caixa ? d : d.querySelector('img');
+    var camada = caixa ? $('cnCaixa') : $('cnPecas'); // quem sobe por cima do texto enquanto arrasta
+    var giro = caixa ? 0.5 : 1.6, forca = caixa ? 0.012 : 0.018;
+    if (!pc) {
+      d.addEventListener('click', function(){
+        if (calmo) return;
+        var k = caixa ? .4 : 1;
+        (caixa ? img.parentNode : img).animate([{transform:'none'}, {transform:'translateY(' + (-22 * k) + 'px) rotate(' + (16 * k) + 'deg) scale(' + (1 + .12 * k) + ')', offset:.4}, {transform:'translateY(' + (4 * k) + 'px) rotate(' + (-4 * k) + 'deg) scale(' + (1 - .03 * k) + ')', offset:.75}, {transform:'none'}], {duration:550, easing:'ease-out'});
+      });
+      return;
     }
-    itens.forEach(function(it){ it.x -= vel * dt; it.bal += dt * 3; });
-    itens = itens.filter(function(it){ return it.x > -it.tam; });
-    voando.forEach(function(v){ v.k = Math.min(1, v.k + dt * 2.8); });
-    voando = voando.filter(function(v){ return v.k < 1; });
-    textos.forEach(function(x){ x.y -= 40 * dt; x.vida -= dt * 1.3; }); textos = textos.filter(function(x){ return x.vida > 0; });
-    tremer = Math.max(0, tremer - dt * 3);
-    desenhar(t);
-    if (resta <= 0) { fim(); return; }
-    requestAnimationFrame(quadro);
+    var x = 0, y = 0, vx = 0, vy = 0, segurando = false, anim = null, ult = null, ox = 0, oy = 0;
+    function aplicar(){
+      d.style.translate = x + 'px ' + y + 'px';
+      d.style.rotate = Math.max(-35, Math.min(35, vx * giro)) + 'deg';
+    }
+    function mola(){
+      // Mola amortecida: puxa a peça de volta para o lugar dela
+      if (segurando) return;
+      vx += -x * forca; vy += -y * forca; vx *= 0.9; vy *= 0.9;
+      // Bate nas bordas da seção e volta
+      var r = cena.getBoundingClientRect(), b = d.getBoundingClientRect();
+      if (b.left < r.left && vx < 0 || b.right > r.right && vx > 0) vx = -vx * 0.6;
+      if (b.top < r.top && vy < 0 || b.bottom > r.bottom && vy > 0) vy = -vy * 0.6;
+      x += vx; y += vy; aplicar();
+      if (Math.abs(x) + Math.abs(y) + Math.abs(vx) + Math.abs(vy) > 0.3) anim = requestAnimationFrame(mola);
+      else { x = y = vx = vy = 0; aplicar(); d.classList.remove('solta'); anim = null; }
+    }
+    d.addEventListener('pointerdown', function(e){
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      e.preventDefault(); d.setPointerCapture(e.pointerId);
+      segurando = arrastando = true; cancelAnimationFrame(anim); clearInterval(timer);
+      ox = e.clientX - x; oy = e.clientY - y; ult = {x: e.clientX, y: e.clientY, t: performance.now()};
+      d.classList.add('pegando', 'solta'); camada.classList.add('arrastando');
+    });
+    d.addEventListener('pointermove', function(e){
+      if (!segurando) return;
+      var t = performance.now(), dt = Math.max(1, t - ult.t) / 16.7;
+      vx = (e.clientX - ult.x) / dt; vy = (e.clientY - ult.y) / dt; ult = {x: e.clientX, y: e.clientY, t: t};
+      x = e.clientX - ox; y = e.clientY - oy; aplicar();
+    });
+    function soltar(){
+      if (!segurando) return;
+      segurando = arrastando = false; d.classList.remove('pegando');
+      if (performance.now() - ult.t > 80) { vx = 0; vy = 0; } // parou antes de soltar: não joga
+      vx = Math.max(-60, Math.min(60, vx)); vy = Math.max(-60, Math.min(60, vy));
+      anim = requestAnimationFrame(mola);
+      setTimeout(function(){ if (!arrastando) camada.classList.remove('arrastando'); }, 900);
+    }
+    d.addEventListener('pointerup', soltar); d.addEventListener('pointercancel', soltar);
   }
 
-  function fim(){
-    estado = 'fim'; $('cTicket').hidden = true; $('cPausa').hidden = true;
-    var chave = modo === 'desafio' ? K_DIA : chaveNivel(K_LIVRE, nv), rec = ler(chave), novo = pts > rec; if (novo) gravar(chave, pts);
-    var med = null; for (var i = 0; i < MEDALHAS.length; i++) if (pts >= MEDALHAS[i][0]) { med = MEDALHAS[i]; break; }
-    var el = $('cMedalha'); el.hidden = !med; if (med) { el.className = 'medalha ' + med[1]; el.textContent = med[2].toUpperCase(); }
-    var conf = numPedido - (completo() ? 0 : 1);
-    $('cFimTit').textContent = 'Você fez ' + pts + (pts === 1 ? ' ponto' : ' pontos') + ' e conferiu ' + conf + (conf === 1 ? ' pedido!' : ' pedidos!');
-    var prox = null; for (var j = MEDALHAS.length - 1; j >= 0; j--) if (pts < MEDALHAS[j][0]) { prox = MEDALHAS[j]; break; }
-    $('cFimFalta').textContent = prox ? 'Faltaram ' + (prox[0] - pts) + (prox[0] - pts === 1 ? ' ponto' : ' pontos') + ' para a medalha de ' + prox[2].toLowerCase() + '.' : 'Medalha de ouro! Confere igual a gente.';
-    $('cRecFim').textContent = novo && rec ? 'Novo recorde! O anterior era ' + rec + '.' : (novo ? '' : 'Seu recorde' + (modo === 'desafio' ? ' hoje' : ' no ' + NIVEIS[nv]) + ': ' + rec);
-    $('cCompartilhar').hidden = pts === 0;
-    var a = $('cPedir'); a.href = link('Olá! Conferi ' + conf + ' pedidos no Confere o Pedido do site. Tenho um comércio e quero uma cotação.'); prepararLink(a);
-    $('cFim').hidden = false;
+  function ir(i, dir){
+    if (ocupado || i === atual || arrastando) return;
+    dir = dir || (i > atual ? 1 : -1); ocupado = true;
+    var velho = $('cnCaixa').firstChild, saidas = [];
+    if (velho) {
+      saidas.push(anima(velho, [{transform:'none', opacity:1}, {transform:'translate(' + (dir * -45) + '%,10%) rotate(' + (dir * 16) + 'deg) scale(.8)', opacity:0}], 550));
+      [].forEach.call($('cnPecas').children, function(p){ saidas.push(anima(p, [{opacity:1}, {transform:'scale(.2)', opacity:0}], 380)); });
+      [].forEach.call($('cnPalavra').children, function(s, k){ saidas.push(anima(s, [{transform:'none', opacity:1}, {transform:'translateY(-50%)', opacity:0}], 380, k * 20)); });
+      [].forEach.call($('cnTexto').children, function(e){ saidas.push(anima(e, [{opacity:1}, {opacity:0}], 250)); });
+    }
+    atual = i;
+    Promise.all(saidas).then(function(){ montar(CENAS[i], dir); setTimeout(function(){ ocupado = false; }, 700); });
+    reiniciar();
   }
-  $('cCompartilhar').onclick = function(){ compartilhar('Fiz ' + pts + ' pontos ' + (modo === 'desafio' ? 'no desafio de hoje' : 'no nível ' + NIVEIS[nv]) + ' do Confere o Pedido da Naturalle. Duvido você passar: ' + LINK_JOGO); };
+  function reiniciar(){
+    clearInterval(timer);
+    if (visivel) timer = setInterval(function(){ ir((atual + 1) % CENAS.length, 1); }, 6000);
+  }
+  $('cnProx').onclick = function(){ ir((atual + 1) % CENAS.length, 1); };
+  $('cnAnt').onclick = function(){ ir((atual - 1 + CENAS.length) % CENAS.length, -1); };
+  cena.addEventListener('mouseenter', function(){ clearInterval(timer); });
+  cena.addEventListener('mouseleave', reiniciar);
 
-  function desenhar(t){
-    ctx.save(); ctx.clearRect(0, 0, W, H);
-    if (tremer > 0) ctx.translate((Math.random() - .5) * 10 * tremer, (Math.random() - .5) * 6 * tremer);
-    // Esteira
-    var y = yEsteira(), alt = Math.max(36, tamanho() * 0.42);
-    ctx.fillStyle = '#0B1A10'; ctx.fillRect(0, y - 4, W, alt + 14);
-    ctx.fillStyle = '#1D3325'; ctx.fillRect(0, y, W, alt);
-    ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 3;
-    for (var x = -desloc; x < W + 40; x += 40) { ctx.beginPath(); ctx.moveTo(x, y + 4); ctx.lineTo(x + 14, y + alt - 4); ctx.stroke(); }
-    ctx.fillStyle = '#2C5537'; ctx.fillRect(0, y - 4, W, 4); ctx.fillRect(0, y + alt, W, 4);
-    // Produtos na esteira (balançam de leve)
-    itens.forEach(function(it){
-      var im = it.podre ? it.p.im.podre : it.p.im; if (!im || !it.p.im.width) return;
-      var k = it.tam / Math.max(it.p.im.width, it.p.im.height), w = it.p.im.width * k, h = it.p.im.height * k;
-      ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(Math.sin(it.bal) * 0.06);
-      ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(0, h * 0.42, w * 0.38, 6, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+  // Arrastar para o lado no celular
+  var x0 = null;
+  cena.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive: true});
+  cena.addEventListener('touchend', function(e){
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) (dx < 0 ? $('cnProx') : $('cnAnt')).onclick();
+  });
+
+  // Profundidade com o mouse (só no computador)
+  // Com "reduzir movimento" ligado (comum no Mac) o efeito continua, só que mais suave
+  var forcaMouse = calmo ? 0.5 : 1;
+  if (pc) {
+    cena.addEventListener('mousemove', function(e){
+      var r = cena.getBoundingClientRect(), mx = (e.clientX - r.left) / r.width - .5, my = (e.clientY - r.top) / r.height - .5;
+      requestAnimationFrame(function(){
+        [].forEach.call($('cnPecas').children, function(p){ var k = +p.dataset.prof * 36 * forcaMouse; p.firstChild.style.translate = (mx * k) + 'px ' + (my * k) + 'px'; });
+        $('cnCaixa').style.transform = 'translate(' + (mx * -10 * forcaMouse) + 'px,' + (my * -10 * forcaMouse) + 'px)';
+        $('cnPalavra').style.translate = (mx * 14 * forcaMouse) + 'px 0';
+      });
     });
-    // Produtos voando até o pedido
-    voando.forEach(function(v){
-      var e = 1 - Math.pow(1 - v.k, 3), x = v.x + (v.tx - v.x) * e, yy = v.y + (v.ty - v.y) * e - Math.sin(v.k * Math.PI) * 60;
-      var tam = v.tam * (1 - 0.6 * e), k = tam / Math.max(v.im.width, v.im.height);
-      ctx.globalAlpha = 1 - v.k * 0.6; ctx.drawImage(v.im, x - v.im.width * k / 2, yy - v.im.height * k / 2, v.im.width * k, v.im.height * k); ctx.globalAlpha = 1;
-    });
-    textos.forEach(function(x){
-      ctx.globalAlpha = Math.max(0, Math.min(1, x.vida)); ctx.fillStyle = x.cor; ctx.textAlign = 'center';
-      ctx.font = '700 ' + (x.grande ? 28 : 19) + 'px Inter, system-ui, sans-serif'; ctx.fillText(x.txt, x.x, x.y);
-    });
-    ctx.restore();
   }
 
-  $('cDesafio').onclick = function(){ jogar('desafio'); };
-  $('cLivre').onclick = function(){ jogar('livre'); };
-  $('cDenovo').onclick = function(){ mostrarRecordes(); $('cFim').hidden = true; $('cIni').hidden = false; };
-  $('cTicket').hidden = true;
-})();
+  // Só começa quando a seção chega perto; para de trocar quando sai da tela
+  function iniciar(){
+    if (iniciado) return; iniciado = true;
+    CENAS.forEach(function(c){ [c.caixa].concat(c.pecas.map(function(p){ return p[0]; })).forEach(function(s){ var i = new Image(); i.src = src(s); }); });
+    ir(0, 1);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(en){ if (en[0].isIntersecting) iniciar(); }, {rootMargin: '600px 0px'}).observe(cena);
+    new IntersectionObserver(function(en){ visivel = en[0].isIntersecting; if (visivel) reiniciar(); else clearInterval(timer); }, {threshold: 0.3}).observe(cena);
+  } else { visivel = true; iniciar(); }
+}
+naturalleForm();
+naturalleInterativo();
+naturalleCenas([{"palavra": "FRUTAS", "bg": "#3A1F08", "cor": "#FFD49A", "caixa": "img/cenas/caixa-frutas.webp", "titulo": "Frutas", "texto": "Laranja, banana, abacaxi, melão e o que mais tiver de bom na CEASA no dia.", "pecas": [["img/cenas/peca-frutas-1.webp", "4%", "16%", "150px", 1.3, 5], ["img/cenas/peca-frutas-2.webp", "92%", "8%", "120px", 0.8, 7], ["img/cenas/peca-frutas-3.webp", "98%", "78%", "140px", 1.5, 6], ["img/cenas/peca-frutas-4.webp", "2%", "82%", "110px", 0.6, 8]]}, {"palavra": "VERDURAS", "bg": "#0C2C16", "cor": "#BFE6A6", "caixa": "img/cenas/caixa-verduras.webp", "titulo": "Verduras", "texto": "Brócolis, couve-flor, repolho, alface e outras, escolhidas no dia da entrega.", "pecas": [["img/cenas/peca-verduras-1.webp", "4%", "16%", "150px", 1.3, 5], ["img/cenas/peca-verduras-2.webp", "92%", "8%", "120px", 0.8, 7], ["img/cenas/peca-verduras-3.webp", "98%", "78%", "140px", 1.5, 6], ["img/cenas/peca-verduras-4.webp", "2%", "82%", "110px", 0.6, 8]]}, {"palavra": "LEGUMES", "bg": "#33100B", "cor": "#F6B39A", "caixa": "img/cenas/caixa-legumes.webp", "titulo": "Legumes", "texto": "Tomate, abóbora cabotiá, milho verde, chuchu e tudo que tiver na CEASA no dia.", "pecas": [["img/cenas/peca-legumes-1.webp", "4%", "16%", "150px", 1.3, 5], ["img/cenas/peca-legumes-2.webp", "92%", "8%", "120px", 0.8, 7], ["img/cenas/peca-legumes-3.webp", "98%", "78%", "140px", 1.5, 6], ["img/cenas/peca-legumes-4.webp", "2%", "82%", "110px", 0.6, 8]]}, {"palavra": "RAÍZES", "bg": "#2B1E13", "cor": "#E8C9A0", "caixa": "img/cenas/caixa-raizes.webp", "titulo": "Raízes", "texto": "Batata, cebola, mandioca, batata-doce e outras, selecionadas uma por uma.", "pecas": [["img/cenas/peca-raizes-1.webp", "4%", "16%", "150px", 1.3, 5], ["img/cenas/peca-raizes-2.webp", "92%", "8%", "120px", 0.8, 7], ["img/cenas/peca-raizes-3.webp", "98%", "78%", "140px", 1.5, 6], ["img/cenas/peca-raizes-4.webp", "2%", "82%", "110px", 0.6, 8]]}, {"palavra": "TEMPEROS", "bg": "#082824", "cor": "#A9E3D3", "caixa": "img/cenas/caixa-temperos.webp", "titulo": "Temperos", "texto": "Cebolinha, salsa, hortelã, louro e outros, sempre fresquinhos.", "pecas": [["img/cenas/peca-temperos-1.webp", "4%", "16%", "150px", 1.3, 5], ["img/cenas/peca-temperos-2.webp", "92%", "8%", "120px", 0.8, 7], ["img/cenas/peca-temperos-3.webp", "98%", "78%", "140px", 1.5, 6], ["img/cenas/peca-temperos-4.webp", "2%", "82%", "110px", 0.6, 8]]}, {"palavra": "PIMENTAS", "bg": "#2C0811", "cor": "#FFB0A8", "caixa": "img/cenas/caixa-pimentas.webp", "titulo": "Pimentas", "texto": "De cheiro, bode, biquinho, dedo-de-moça e outras.", "pecas": [["img/cenas/peca-pimentas-1.webp", "4%", "16%", "150px", 1.3, 5], ["img/cenas/peca-pimentas-2.webp", "92%", "8%", "120px", 0.8, 7], ["img/cenas/peca-pimentas-3.webp", "98%", "78%", "140px", 1.5, 6], ["img/cenas/peca-pimentas-4.webp", "2%", "82%", "110px", 0.6, 8]]}]);
+naturalleCaixa({"pc": ["img/caixa/pc/000.webp", "img/caixa/pc/001.webp", "img/caixa/pc/002.webp", "img/caixa/pc/003.webp", "img/caixa/pc/004.webp", "img/caixa/pc/005.webp", "img/caixa/pc/006.webp", "img/caixa/pc/007.webp", "img/caixa/pc/008.webp", "img/caixa/pc/009.webp", "img/caixa/pc/010.webp", "img/caixa/pc/011.webp", "img/caixa/pc/012.webp", "img/caixa/pc/013.webp", "img/caixa/pc/014.webp", "img/caixa/pc/015.webp", "img/caixa/pc/016.webp", "img/caixa/pc/017.webp", "img/caixa/pc/018.webp", "img/caixa/pc/019.webp", "img/caixa/pc/020.webp", "img/caixa/pc/021.webp", "img/caixa/pc/022.webp", "img/caixa/pc/023.webp", "img/caixa/pc/024.webp", "img/caixa/pc/025.webp", "img/caixa/pc/026.webp", "img/caixa/pc/027.webp", "img/caixa/pc/028.webp", "img/caixa/pc/029.webp", "img/caixa/pc/030.webp", "img/caixa/pc/031.webp", "img/caixa/pc/032.webp", "img/caixa/pc/033.webp", "img/caixa/pc/034.webp", "img/caixa/pc/035.webp", "img/caixa/pc/036.webp", "img/caixa/pc/037.webp", "img/caixa/pc/038.webp", "img/caixa/pc/039.webp", "img/caixa/pc/040.webp", "img/caixa/pc/041.webp", "img/caixa/pc/042.webp", "img/caixa/pc/043.webp", "img/caixa/pc/044.webp", "img/caixa/pc/045.webp", "img/caixa/pc/046.webp", "img/caixa/pc/047.webp", "img/caixa/pc/048.webp", "img/caixa/pc/049.webp", "img/caixa/pc/050.webp", "img/caixa/pc/051.webp", "img/caixa/pc/052.webp", "img/caixa/pc/053.webp", "img/caixa/pc/054.webp", "img/caixa/pc/055.webp", "img/caixa/pc/056.webp", "img/caixa/pc/057.webp", "img/caixa/pc/058.webp", "img/caixa/pc/059.webp", "img/caixa/pc/060.webp", "img/caixa/pc/061.webp", "img/caixa/pc/062.webp", "img/caixa/pc/063.webp", "img/caixa/pc/064.webp", "img/caixa/pc/065.webp", "img/caixa/pc/066.webp", "img/caixa/pc/067.webp", "img/caixa/pc/068.webp", "img/caixa/pc/069.webp", "img/caixa/pc/070.webp", "img/caixa/pc/071.webp", "img/caixa/pc/072.webp", "img/caixa/pc/073.webp", "img/caixa/pc/074.webp", "img/caixa/pc/075.webp", "img/caixa/pc/076.webp", "img/caixa/pc/077.webp", "img/caixa/pc/078.webp", "img/caixa/pc/079.webp", "img/caixa/pc/080.webp", "img/caixa/pc/081.webp", "img/caixa/pc/082.webp", "img/caixa/pc/083.webp", "img/caixa/pc/084.webp", "img/caixa/pc/085.webp", "img/caixa/pc/086.webp", "img/caixa/pc/087.webp", "img/caixa/pc/088.webp", "img/caixa/pc/089.webp", "img/caixa/pc/090.webp", "img/caixa/pc/091.webp", "img/caixa/pc/092.webp", "img/caixa/pc/093.webp", "img/caixa/pc/094.webp", "img/caixa/pc/095.webp", "img/caixa/pc/096.webp", "img/caixa/pc/097.webp", "img/caixa/pc/098.webp", "img/caixa/pc/099.webp", "img/caixa/pc/100.webp", "img/caixa/pc/101.webp", "img/caixa/pc/102.webp", "img/caixa/pc/103.webp", "img/caixa/pc/104.webp", "img/caixa/pc/105.webp", "img/caixa/pc/106.webp", "img/caixa/pc/107.webp", "img/caixa/pc/108.webp", "img/caixa/pc/109.webp", "img/caixa/pc/110.webp", "img/caixa/pc/111.webp", "img/caixa/pc/112.webp", "img/caixa/pc/113.webp", "img/caixa/pc/114.webp", "img/caixa/pc/115.webp", "img/caixa/pc/116.webp", "img/caixa/pc/117.webp", "img/caixa/pc/118.webp", "img/caixa/pc/119.webp", "img/caixa/pc/120.webp", "img/caixa/pc/121.webp", "img/caixa/pc/122.webp", "img/caixa/pc/123.webp", "img/caixa/pc/124.webp", "img/caixa/pc/125.webp", "img/caixa/pc/126.webp", "img/caixa/pc/127.webp", "img/caixa/pc/128.webp", "img/caixa/pc/129.webp", "img/caixa/pc/130.webp", "img/caixa/pc/131.webp", "img/caixa/pc/132.webp", "img/caixa/pc/133.webp", "img/caixa/pc/134.webp", "img/caixa/pc/135.webp", "img/caixa/pc/136.webp", "img/caixa/pc/137.webp", "img/caixa/pc/138.webp", "img/caixa/pc/139.webp", "img/caixa/pc/140.webp", "img/caixa/pc/141.webp", "img/caixa/pc/142.webp", "img/caixa/pc/143.webp", "img/caixa/pc/144.webp", "img/caixa/pc/145.webp", "img/caixa/pc/146.webp", "img/caixa/pc/147.webp", "img/caixa/pc/148.webp", "img/caixa/pc/149.webp", "img/caixa/pc/150.webp", "img/caixa/pc/151.webp", "img/caixa/pc/152.webp", "img/caixa/pc/153.webp", "img/caixa/pc/154.webp", "img/caixa/pc/155.webp", "img/caixa/pc/156.webp", "img/caixa/pc/157.webp", "img/caixa/pc/158.webp", "img/caixa/pc/159.webp", "img/caixa/pc/160.webp"], "cel": ["img/caixa/cel/000.webp", "img/caixa/cel/001.webp", "img/caixa/cel/002.webp", "img/caixa/cel/003.webp", "img/caixa/cel/004.webp", "img/caixa/cel/005.webp", "img/caixa/cel/006.webp", "img/caixa/cel/007.webp", "img/caixa/cel/008.webp", "img/caixa/cel/009.webp", "img/caixa/cel/010.webp", "img/caixa/cel/011.webp", "img/caixa/cel/012.webp", "img/caixa/cel/013.webp", "img/caixa/cel/014.webp", "img/caixa/cel/015.webp", "img/caixa/cel/016.webp", "img/caixa/cel/017.webp", "img/caixa/cel/018.webp", "img/caixa/cel/019.webp", "img/caixa/cel/020.webp", "img/caixa/cel/021.webp", "img/caixa/cel/022.webp", "img/caixa/cel/023.webp", "img/caixa/cel/024.webp", "img/caixa/cel/025.webp", "img/caixa/cel/026.webp", "img/caixa/cel/027.webp", "img/caixa/cel/028.webp", "img/caixa/cel/029.webp", "img/caixa/cel/030.webp", "img/caixa/cel/031.webp", "img/caixa/cel/032.webp", "img/caixa/cel/033.webp", "img/caixa/cel/034.webp", "img/caixa/cel/035.webp", "img/caixa/cel/036.webp", "img/caixa/cel/037.webp", "img/caixa/cel/038.webp", "img/caixa/cel/039.webp", "img/caixa/cel/040.webp", "img/caixa/cel/041.webp", "img/caixa/cel/042.webp", "img/caixa/cel/043.webp", "img/caixa/cel/044.webp", "img/caixa/cel/045.webp", "img/caixa/cel/046.webp", "img/caixa/cel/047.webp", "img/caixa/cel/048.webp", "img/caixa/cel/049.webp", "img/caixa/cel/050.webp", "img/caixa/cel/051.webp", "img/caixa/cel/052.webp", "img/caixa/cel/053.webp", "img/caixa/cel/054.webp", "img/caixa/cel/055.webp", "img/caixa/cel/056.webp", "img/caixa/cel/057.webp", "img/caixa/cel/058.webp", "img/caixa/cel/059.webp", "img/caixa/cel/060.webp", "img/caixa/cel/061.webp", "img/caixa/cel/062.webp", "img/caixa/cel/063.webp", "img/caixa/cel/064.webp", "img/caixa/cel/065.webp", "img/caixa/cel/066.webp", "img/caixa/cel/067.webp", "img/caixa/cel/068.webp", "img/caixa/cel/069.webp", "img/caixa/cel/070.webp", "img/caixa/cel/071.webp", "img/caixa/cel/072.webp", "img/caixa/cel/073.webp", "img/caixa/cel/074.webp", "img/caixa/cel/075.webp", "img/caixa/cel/076.webp", "img/caixa/cel/077.webp", "img/caixa/cel/078.webp", "img/caixa/cel/079.webp", "img/caixa/cel/080.webp"]});
 </script>
 </body>
 </html>
